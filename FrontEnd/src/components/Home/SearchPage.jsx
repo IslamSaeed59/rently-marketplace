@@ -16,6 +16,8 @@ const SORTS = {
   price_high: { label: "Price: high to low", compare: (a, b) => getPrice(b).amount - getPrice(a).amount },
 };
 
+const PAGE_SIZE = 24;
+
 const SearchPage = () => {
   const [params, setParams] = useSearchParams();
   const keyword = params.get("q") || "";
@@ -26,6 +28,10 @@ const SearchPage = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState("newest");
+  const filterKey = [keyword, governorate, category, sort].join("|");
+  const [shown, setShown] = useState({ filterKey, count: PAGE_SIZE });
+  // A new search starts from the first page again.
+  const visible = shown.filterKey === filterKey ? shown.count : PAGE_SIZE;
 
   useEffect(() => {
     Promise.all([getAllProducts(), getAllCategories()])
@@ -129,7 +135,20 @@ const SearchPage = () => {
             </Link>
           </EmptyState>
         ) : (
-          <ProductGrid products={results} loading={loading} />
+          <>
+            <ProductGrid products={results.slice(0, visible)} loading={loading} />
+            {results.length > visible && (
+              <div className="mt-8 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShown({ filterKey, count: visible + PAGE_SIZE })}
+                  className="min-h-11 rounded-lg border border-line bg-white px-6 font-semibold hover:border-violet"
+                >
+                  Show more ({results.length - visible})
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

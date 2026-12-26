@@ -19,9 +19,9 @@ const Categories = () => {
   return (
     <section className="page pt-14">
       <h2 className="text-2xl font-bold">Browse by category</h2>
-      <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {loading
-          ? Array.from({ length: 6 }, (_, index) => (
+          ? Array.from({ length: 8 }, (_, index) => (
               <li key={index} className="h-28 animate-pulse rounded-2xl bg-tint" />
             ))
           : categories.map((category) => {
