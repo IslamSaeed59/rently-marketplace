@@ -1,7 +1,8 @@
 // Creates the tables, loads the demo data and, when DEMO_RESET_HOURS is set,
-// restores that data on a schedule.
+// restores that data on a schedule and whenever seed.sql changes.
 //
 //   npm run db:reset -- --yes    delete ALL data and load the seed again
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const mysql = require("mysql2/promise");
@@ -28,6 +29,13 @@ const readStatements = (file) =>
     .map((statement) => statement.trim())
     .filter(Boolean);
 
+// Line endings differ between Windows and the server, so they do not count.
+const seedVersion = () =>
+  crypto
+    .createHash("sha256")
+    .update(fs.readFileSync(path.join(__dirname, "seed.sql"), "utf8").replace(/\r\n/g, "\n"))
+    .digest("hex");
+
 const createDatabaseIfMissing = async () => {
   try {
     await pool.query("SELECT 1");
@@ -44,7 +52,10 @@ const resetData = async () => {
   await pool.transaction(async (db) => {
     for (const table of TABLES) await db.query(`DELETE FROM ${table}`);
     for (const statement of readStatements("seed.sql")) await db.query(statement);
-    await db.query("REPLACE INTO app_meta (name, value) VALUES ('last_reset', ?)", [Date.now()]);
+    await db.query("REPLACE INTO app_meta (name, value) VALUES ('last_reset', ?), ('seed_version', ?)", [
+      Date.now(),
+      seedVersion(),
+    ]);
   });
 };
 
@@ -62,8 +73,10 @@ const prepareDatabase = async () => {
 };
 
 const resetIfDue = async (io) => {
-  const [[row]] = await pool.query("SELECT value FROM app_meta WHERE name = 'last_reset'");
-  if (Date.now() - Number(row?.value || 0) < demoResetHours * HOUR) return;
+  const [rows] = await pool.query("SELECT name, value FROM app_meta");
+  const meta = Object.fromEntries(rows.map(({ name, value }) => [name, value]));
+  const isRecent = Date.now() - Number(meta.last_reset || 0) < demoResetHours * HOUR;
+  if (isRecent && meta.seed_version === seedVersion()) return;
 
   await resetData();
   io.disconnectSockets(true);

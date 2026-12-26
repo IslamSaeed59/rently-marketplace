@@ -10,9 +10,15 @@ const POINTS = [
 const AuthLayout = ({ title, text, children }) => (
   <div className="on-navy min-h-[80vh] bg-navy text-white">
     <div className="page grid gap-12 py-10 md:py-16 lg:grid-cols-2 lg:gap-24">
-      <div className="hidden lg:block lg:pt-16">
-        <p className="max-w-md text-4xl font-bold leading-tight">Rent anything, from people near you</p>
-        <ul className="mt-8 space-y-4 text-slate-300">
+      <div className="lg:pt-10">
+        <img
+          src="/logo-white.webp"
+          alt="Rently"
+          width="800"
+          height="404"
+          className="mx-auto w-56 lg:mx-0 lg:w-full lg:max-w-[450px]"
+        />
+        <ul className="mt-10 hidden space-y-4 text-slate-300 lg:block">
           {POINTS.map((point) => (
             <li key={point} className="flex items-center gap-3">
               <Check size={20} className="shrink-0 text-violet" aria-hidden="true" />
