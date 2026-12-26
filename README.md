@@ -2,9 +2,9 @@
 
 A rental marketplace where people rent out things they own, such as laptops, cameras and stage lights. A renter books an item, the money is held until the item comes back, and an admin settles any dispute.
 
-**Live demo:** _link added after the first deploy_
+**Live demo:** https://rently-marketplace.vercel.app
 
-On the login page, choose **Renter**, **Owner** or **Admin** to look around without signing up. The first visit can take up to a minute because the free server sleeps when nobody uses it.
+On the login page, choose **Renter**, **Owner** or **Admin** to look around without signing up. The first visit can be slow if the free server is asleep.
 
 > This is a demo. Payments are simulated, no ID card is requested, and all data is invented and reset regularly.
 
@@ -25,7 +25,7 @@ On the login page, choose **Renter**, **Owner** or **Admin** to look around with
 | Part | Built with | Hosted on |
 | --- | --- | --- |
 | Website | React 19, Vite, Tailwind CSS 4 | Vercel |
-| API and live chat | Node.js, Express 5, Socket.io | Render |
+| API and live chat | Node.js, Express 5, Socket.io | Railway |
 | Database | MySQL (mysql2) | TiDB Cloud |
 | Images | Cloudinary | Cloudinary |
 
@@ -78,8 +78,8 @@ npm run db:reset -- --yes
 
 1. **TiDB Cloud:** create a Starter cluster and copy the host, user and password. The port is 4000 and TLS is required (`DB_SSL=true`).
 2. **Cloudinary:** copy the cloud name, API key and API secret.
-3. **Render:** create a Blueprint from this repository. It reads [render.yaml](render.yaml) and asks for the values above.
-4. **Vercel:** import this repository, set the root directory to `FrontEnd`, and set `VITE_API_URL` to the Render address.
-5. **Render again:** set `CLIENT_URL` to the Vercel address.
+3. **Railway:** create a project from this repository, set the root directory to `/Backend`, and add the variables listed in [Backend/.env.example](Backend/.env.example). Railway fills in some of them from [render.yaml](render.yaml), which also works as a Render Blueprint.
+4. **Vercel:** import this repository, set the root directory to `FrontEnd`, and set `VITE_API_URL` to the Railway address.
+5. **Railway again:** set `CLIENT_URL` to the Vercel address.
 
 All variables are listed in [Backend/.env.example](Backend/.env.example) and [FrontEnd/.env.example](FrontEnd/.env.example).
