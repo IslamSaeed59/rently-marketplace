@@ -164,7 +164,7 @@ const AdminDisputes = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 p-4 md:p-8">
+    <div className="min-h-screen bg-surface p-4 md:p-8">
       {/* Header Section */}
       <div className="max-w-7xl mx-auto mb-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
@@ -173,38 +173,38 @@ const AdminDisputes = () => {
               <div className="p-2.5 bg-red-500 rounded-2xl shadow-lg shadow-red-500/20">
                 <ShieldAlert className="text-white" size={24} />
               </div>
-              <h1 className="text-3xl font-black text-[#050F2A] tracking-tight">Dispute Resolution</h1>
+              <h1 className="text-3xl font-bold text-navy tracking-tight">Dispute Resolution</h1>
             </div>
-            <p className="text-gray-500 font-medium ml-1">Manage escrow conflicts and security deposit distributions.</p>
+            <p className="text-muted font-medium ml-1">Manage escrow conflicts and security deposit distributions.</p>
           </div>
 
           {/* Stats Bar */}
           <div className="flex gap-4">
-            <div className="bg-white px-6 py-3 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-3">
+            <div className="bg-white px-6 py-3 rounded-2xl border border-line shadow-sm flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
               <div>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Active</p>
-                <p className="text-xl font-black text-[#050F2A] leading-none">{stats.active}</p>
+                <p className="text-xs font-bold text-muted first-letter:uppercase">Active</p>
+                <p className="text-xl font-bold text-navy leading-none">{stats.active}</p>
               </div>
             </div>
-            <div className="bg-white px-6 py-3 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-3">
+            <div className="bg-white px-6 py-3 rounded-2xl border border-line shadow-sm flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
               <div>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Resolved</p>
-                <p className="text-xl font-black text-[#050F2A] leading-none">{stats.resolved}</p>
+                <p className="text-xs font-bold text-muted first-letter:uppercase">Resolved</p>
+                <p className="text-xl font-bold text-navy leading-none">{stats.resolved}</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-2 mt-8 p-1.5 bg-gray-100/50 rounded-2xl w-fit">
+        <div className="flex gap-2 mt-8 p-1.5 bg-tint/50 rounded-2xl w-fit">
           <button 
             onClick={() => { setActiveTab("active"); setSelectedDispute(null); }}
             className={`px-8 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ${
               activeTab === "active" 
-                ? "bg-white text-[#050F2A] shadow-sm" 
-                : "text-gray-500 hover:text-[#050F2A]"
+                ? "bg-white text-navy shadow-sm" 
+                : "text-muted hover:text-navy"
             }`}
           >
             <AlertTriangle size={18} />
@@ -214,8 +214,8 @@ const AdminDisputes = () => {
             onClick={() => { setActiveTab("history"); setSelectedDispute(null); }}
             className={`px-8 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ${
               activeTab === "history" 
-                ? "bg-white text-[#050F2A] shadow-sm" 
-                : "text-gray-500 hover:text-[#050F2A]"
+                ? "bg-white text-navy shadow-sm" 
+                : "text-muted hover:text-navy"
             }`}
           >
             <History size={18} />
@@ -228,9 +228,9 @@ const AdminDisputes = () => {
         {/* List Section */}
         <div className={`${activeTab === "active" ? "lg:col-span-8" : "lg:col-span-12"} space-y-4`}>
           {loading ? (
-            <div className="bg-white/50 backdrop-blur-xl p-20 rounded-[2.5rem] border border-gray-100 flex flex-col items-center justify-center">
-              <div className="w-12 h-12 border-4 border-[#050F2A]/10 border-t-[#A78BFA] rounded-full animate-spin mb-4"></div>
-              <p className="text-gray-400 font-bold uppercase tracking-widest text-xs">Loading records...</p>
+            <div className="bg-white/50 backdrop-blur-xl p-20 rounded-2xl border border-line flex flex-col items-center justify-center">
+              <div className="w-12 h-12 border-4 border-navy/10 border-t-violet rounded-full animate-spin mb-4"></div>
+              <p className="text-muted font-bold first-letter:uppercase text-xs">Loading records...</p>
             </div>
           ) : filteredDisputes.length > 0 ? (
             <div className={activeTab === "history" ? "grid grid-cols-1 md:grid-cols-2 gap-4" : "space-y-4"}>
@@ -238,10 +238,10 @@ const AdminDisputes = () => {
                 <div 
                   key={dispute.id}
                   onClick={() => handleSelectDispute(dispute)}
-                  className={`group relative bg-white border p-6 rounded-[2rem] transition-all duration-300 ${
-                    activeTab === "active" ? "cursor-pointer hover:shadow-2xl hover:border-[#A78BFA]/30" : "cursor-default"
+                  className={`group relative bg-white border p-6 rounded-2xl transition-all duration-300 ${
+                    activeTab === "active" ? "cursor-pointer hover:shadow-2xl hover:border-violet/30" : "cursor-default"
                   } ${
-                    selectedDispute?.id === dispute.id ? "border-[#A78BFA] shadow-xl ring-1 ring-[#A78BFA]/20" : "border-gray-100 shadow-sm"
+                    selectedDispute?.id === dispute.id ? "border-violet shadow-xl ring-1 ring-violet/20" : "border-line shadow-sm"
                   }`}
                 >
                   <div className="flex items-start justify-between mb-6">
@@ -252,12 +252,12 @@ const AdminDisputes = () => {
                         {activeTab === "active" ? <AlertTriangle size={28} /> : <CheckCircle size={28} />}
                       </div>
                       <div>
-                        <h3 className="font-black text-[#050F2A] text-lg leading-tight">{dispute.product_name}</h3>
+                        <h3 className="font-bold text-navy text-lg leading-tight">{dispute.product_name}</h3>
                         <div className="flex items-center gap-2 mt-1">
-                          <span className="text-[10px] font-black text-[#A78BFA] bg-[#A78BFA]/10 px-2 py-0.5 rounded-md uppercase">
+                          <span className="text-xs font-bold text-violet-deep bg-violet/10 px-2 py-0.5 rounded-md first-letter:uppercase">
                             Rental ID: #{dispute.rental_id}
                           </span>
-                          <span className="text-[10px] font-medium text-gray-400 flex items-center gap-1">
+                          <span className="text-xs font-medium text-muted flex items-center gap-1">
                             <Clock size={10} />
                             {new Date(dispute.created_at).toLocaleDateString()}
                           </span>
@@ -265,25 +265,25 @@ const AdminDisputes = () => {
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-2xl font-black text-[#050F2A]">{dispute.deposit_paid} <span className="text-sm font-bold text-gray-400">EGP</span></p>
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Security Deposit</p>
+                      <p className="text-2xl font-bold text-navy">{dispute.deposit_paid} <span className="text-sm font-bold text-muted">EGP</span></p>
+                      <p className="text-xs font-bold text-muted first-letter:uppercase">Security Deposit</p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="bg-gray-50/80 p-4 rounded-2xl border border-gray-100/50">
+                    <div className="bg-surface p-4 rounded-2xl border border-line">
                       <div className="flex items-center gap-2 mb-2">
-                        <User size={14} className="text-[#A78BFA]" />
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-none">Seller (Plaintiff)</p>
+                        <User size={14} className="text-violet-deep" />
+                        <p className="text-xs font-bold text-muted first-letter:uppercase leading-none">Seller (Plaintiff)</p>
                       </div>
-                      <p className="text-sm font-black text-[#050F2A]">{dispute.seller_name}</p>
+                      <p className="text-sm font-bold text-navy">{dispute.seller_name}</p>
                     </div>
-                    <div className="bg-gray-50/80 p-4 rounded-2xl border border-gray-100/50">
+                    <div className="bg-surface p-4 rounded-2xl border border-line">
                       <div className="flex items-center gap-2 mb-2">
-                        <User size={14} className="text-[#A78BFA]" />
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-none">Buyer</p>
+                        <User size={14} className="text-violet-deep" />
+                        <p className="text-xs font-bold text-muted first-letter:uppercase leading-none">Buyer</p>
                       </div>
-                      <p className="text-sm font-black text-[#050F2A]">{dispute.buyer_name}</p>
+                      <p className="text-sm font-bold text-navy">{dispute.buyer_name}</p>
                     </div>
                   </div>
 
@@ -297,7 +297,7 @@ const AdminDisputes = () => {
                           ? "bg-red-50/30 border-red-100/50 group-hover:bg-red-50/50"
                           : "bg-emerald-50/30 border-emerald-100/50"
                       }`}>
-                        <p className={`text-[11px] font-black uppercase mb-2 flex items-center gap-2 ${
+                        <p className={`text-xs font-bold first-letter:uppercase mb-2 flex items-center gap-2 ${
                           activeTab === "active" ? "text-red-500" : "text-emerald-600"
                         }`}>
                           <Info size={14} />
@@ -314,7 +314,7 @@ const AdminDisputes = () => {
                         {/* Evidence images (only for active disputes) */}
                         {activeTab === "active" && images.length > 0 && (
                           <div className="mt-3">
-                            <p className="text-[10px] font-black text-red-400 uppercase tracking-widest mb-2">📷 Evidence Photos ({images.length})</p>
+                            <p className="text-xs font-bold text-red-400 first-letter:uppercase mb-2">📷 Evidence Photos ({images.length})</p>
                             <div className="grid grid-cols-4 gap-2">
                               {images.map((src, i) => (
                                 <a
@@ -340,14 +340,14 @@ const AdminDisputes = () => {
                         {activeTab === "history" && (
                           <div className="mt-4 pt-4 border-t border-emerald-100/50 flex gap-6">
                             <div>
-                              <p className="text-[9px] font-bold text-gray-400 uppercase">To Seller</p>
-                              <p className="text-sm font-black text-emerald-700">
+                              <p className="text-xs font-bold text-muted first-letter:uppercase">To Seller</p>
+                              <p className="text-sm font-bold text-emerald-700">
                                 {sellerAward !== null ? `${sellerAward} EGP` : "—"}
                               </p>
                             </div>
                             <div>
-                              <p className="text-[9px] font-bold text-gray-400 uppercase">To Buyer</p>
-                              <p className="text-sm font-black text-emerald-700">
+                              <p className="text-xs font-bold text-muted first-letter:uppercase">To Buyer</p>
+                              <p className="text-sm font-bold text-emerald-700">
                                 {buyerRefund !== null ? `${buyerRefund} EGP` : "—"}
                               </p>
                             </div>
@@ -361,12 +361,12 @@ const AdminDisputes = () => {
               ))}
             </div>
           ) : (
-            <div className="bg-white border border-dashed border-gray-200 rounded-[3rem] p-24 text-center">
-              <div className="w-24 h-24 bg-gray-50 text-gray-300 rounded-full flex items-center justify-center mx-auto mb-6">
+            <div className="bg-white border border-dashed border-line rounded-2xl p-24 text-center">
+              <div className="w-24 h-24 bg-surface text-gray-300 rounded-full flex items-center justify-center mx-auto mb-6">
                 <ShieldAlert size={48} />
               </div>
-              <h3 className="text-2xl font-black text-[#050F2A] mb-2">No Disputes Found</h3>
-              <p className="text-gray-400 font-medium">Everything seems to be running smoothly.</p>
+              <h3 className="text-2xl font-bold text-navy mb-2">No Disputes Found</h3>
+              <p className="text-muted font-medium">Everything seems to be running smoothly.</p>
             </div>
           )}
         </div>
@@ -374,24 +374,24 @@ const AdminDisputes = () => {
         {/* Resolution Panel Section */}
         {activeTab === "active" && (
           <div className="lg:col-span-4">
-            <div className="bg-[#050F2A] text-white p-8 md:p-10 rounded-[3rem] shadow-2xl shadow-[#050F2A]/30 sticky top-8 overflow-hidden relative group">
+            <div className="bg-navy text-white p-8 md:p-10 rounded-2xl shadow-2xl sticky top-8 overflow-hidden relative group">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 transition-transform group-hover:scale-110 duration-1000"></div>
               
-              <h2 className="text-2xl font-black mb-8 flex items-center gap-3 relative z-10">
-                <ArrowRightLeft className="text-[#A78BFA]" size={28} />
+              <h2 className="text-2xl font-bold mb-8 flex items-center gap-3 relative z-10">
+                <ArrowRightLeft className="text-violet-deep" size={28} />
                 Resolution Panel
               </h2>
 
               {selectedDispute ? (
                 <div className="space-y-8 relative z-10">
                   <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Total Available Escrow</p>
-                    <p className="text-3xl font-black text-white">{selectedDispute.deposit_paid} <span className="text-sm text-gray-400">EGP</span></p>
+                    <p className="text-xs font-bold text-muted first-letter:uppercase mb-1">Total Available Escrow</p>
+                    <p className="text-3xl font-bold text-white">{selectedDispute.deposit_paid} <span className="text-sm text-muted">EGP</span></p>
                   </div>
 
                   <div className="space-y-6">
                     <div>
-                      <label className="text-[11px] font-black text-[#A78BFA] uppercase tracking-[0.2em] mb-3 block">
+                      <label className="text-xs font-bold text-violet-deep first-letter:uppercase mb-3 block">
                         Refund to Buyer / استرداد للمشتري
                       </label>
                       <div className="relative group/input">
@@ -406,14 +406,14 @@ const AdminDisputes = () => {
                               amountToSeller: (parseFloat(selectedDispute.deposit_paid) - parseFloat(val || 0)).toFixed(2)
                             });
                           }}
-                          className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 px-8 text-white font-black text-xl focus:outline-none focus:border-[#A78BFA]/50 focus:bg-white/10 transition-all"
+                          className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 px-8 text-white font-bold text-xl focus:outline-none focus:border-violet/50 focus:bg-white/10 transition-all"
                         />
-                        <span className="absolute right-8 top-5 font-black text-white/20">EGP</span>
+                        <span className="absolute right-8 top-5 font-bold text-white/20">EGP</span>
                       </div>
                     </div>
 
                     <div>
-                      <label className="text-[11px] font-black text-[#A78BFA] uppercase tracking-[0.2em] mb-3 block">
+                      <label className="text-xs font-bold text-violet-deep first-letter:uppercase mb-3 block">
                         Award to Seller / تعويض للبائع
                       </label>
                       <div className="relative group/input">
@@ -428,28 +428,28 @@ const AdminDisputes = () => {
                               amountToBuyer: (parseFloat(selectedDispute.deposit_paid) - parseFloat(val || 0)).toFixed(2)
                             });
                           }}
-                          className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 px-8 text-white font-black text-xl focus:outline-none focus:border-[#A78BFA]/50 focus:bg-white/10 transition-all"
+                          className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 px-8 text-white font-bold text-xl focus:outline-none focus:border-violet/50 focus:bg-white/10 transition-all"
                         />
-                        <span className="absolute right-8 top-5 font-black text-white/20">EGP</span>
+                        <span className="absolute right-8 top-5 font-bold text-white/20">EGP</span>
                       </div>
                     </div>
 
                     <div>
-                      <label className="text-[11px] font-black text-[#A78BFA] uppercase tracking-[0.2em] mb-3 block">
+                      <label className="text-xs font-bold text-violet-deep first-letter:uppercase mb-3 block">
                         Admin Notes / ملاحظات الإدارة
                       </label>
                       <textarea 
                         placeholder="State the reason for this distribution..."
                         value={resolution.adminNotes}
                         onChange={(e) => setResolution({...resolution, adminNotes: e.target.value})}
-                        className="w-full bg-white/5 border border-white/10 rounded-3xl py-5 px-8 text-white text-sm focus:outline-none focus:border-[#A78BFA]/50 focus:bg-white/10 transition-all h-32 resize-none"
+                        className="w-full bg-white/5 border border-white/10 rounded-3xl py-5 px-8 text-white text-sm focus:outline-none focus:border-violet/50 focus:bg-white/10 transition-all h-32 resize-none"
                       />
                     </div>
                   </div>
 
                   <button 
                     onClick={handleResolve}
-                    className="w-full bg-white text-[#050F2A] font-black py-6 rounded-[1.5rem] hover:bg-[#A78BFA] hover:text-white transition-all duration-500 shadow-xl active:scale-95 flex items-center justify-center gap-3 group/btn"
+                    className="w-full bg-white text-navy font-bold py-6 rounded-2xl hover:bg-violet-deep hover:text-white transition-all duration-500 shadow-xl active:scale-95 flex items-center justify-center gap-3 group/btn"
                   >
                     Release Funds & Resolve
                     <ChevronRight className="group-hover:translate-x-1 transition-transform" size={20} />
@@ -460,7 +460,7 @@ const AdminDisputes = () => {
                   <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Filter size={32} className="text-white/20" />
                   </div>
-                  <p className="text-white/40 font-bold uppercase tracking-widest text-xs">Select a dispute</p>
+                  <p className="text-white/40 font-bold first-letter:uppercase text-xs">Select a dispute</p>
                   <p className="text-white/60 mt-2">Pick an item from the list to begin the resolution process.</p>
                 </div>
               )}

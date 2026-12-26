@@ -1,8 +1,9 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { forgotPassword, registerUser, verifyOtp } from "../../server/Api";
 import { saveSession } from "../../server/session";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
+import AuthLayout, { SubmitButton } from "./AuthLayout";
 
 const OTP = () => {
   const location = useLocation();
@@ -40,6 +41,14 @@ const OTP = () => {
     if (e.key === "Backspace" && index > 0 && otp[index] === "") {
       inputRefs.current[index - 1].focus();
     }
+  };
+
+  const handlePaste = (event) => {
+    const digits = event.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6).split("");
+    if (digits.length === 0) return;
+    event.preventDefault();
+    setOtp(otp.map((_, index) => digits[index] || ""));
+    inputRefs.current[Math.min(digits.length, 5)].focus();
   };
 
   const handleVerify = async (e) => {
@@ -89,75 +98,51 @@ const OTP = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#4A3E85] via-[#2D245B] to-[#0B0915] flex items-center justify-center p-4 sm:p-10 text-white">
-      <ToastContainer theme="dark" />
-      <div className="w-full max-w-6xl flex flex-col md:flex-row items-center gap-12 lg:gap-24">
-        {/* Left Side: Logo & Tagline */}
-        <div className="flex-1 flex flex-col items-center justify-center text-center">
-          <img
-            src="/Logo Main.png"
-            alt="Rently Logo"
-            className="w-full max-w-[450px] object-contain drop-shadow-2xl"
-          />
+    <AuthLayout
+      title="Enter the code"
+      text={
+        <>
+          {demoOtp ? "The code is for" : "We sent a code to"} <span className="font-medium text-white">{email}</span>
+        </>
+      }
+    >
+      {demoOtp && (
+        <div className="mb-6 rounded-lg border border-white/20 bg-white/5 p-4 text-sm">
+          <p className="text-slate-300">This demo does not send emails. Your code is</p>
+          <p className="mt-1 text-2xl font-bold">{demoOtp}</p>
         </div>
-
-        {/* Right Side: OTP Form */}
-        <div className="flex-1 w-full max-w-md bg-transparent">
-          <h1 className="text-3xl font-semibold mb-2 tracking-tight">
-            Enter verification code
-          </h1>
-          <p className="text-gray-400 text-sm mb-10 leading-relaxed">
-            {demoOtp ? "Please enter the code for" : "Please enter the code we just sent to email"} <br />
-            <span className="text-white font-medium">{email}</span>
-          </p>
-
-          {demoOtp && (
-            <div className="border border-white/15 bg-white/5 rounded-xl p-4 mb-8 text-sm">
-              <p className="text-gray-300">This demo does not send emails. Your code is</p>
-              <p className="text-2xl font-bold tracking-[0.3em] mt-1">{demoOtp}</p>
-            </div>
-          )}
-
-          <form onSubmit={handleVerify} className="space-y-8">
-            {/* OTP Input Boxes */}
-            <div className="flex justify-between gap-2 sm:gap-3">
-              {otp.map((data, index) => (
-                <input
-                  key={index}
-                  type="text"
-                  maxLength="1"
-                  value={data}
-                  ref={(el) => (inputRefs.current[index] = el)}
-                  onChange={(e) => handleChange(e.target, index)}
-                  onKeyDown={(e) => handleKeyDown(e, index)}
-                  className="w-full h-14 sm:h-16 bg-transparent border border-gray-600 rounded-xl text-center text-2xl font-bold focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all"
-                />
-              ))}
-            </div>
-
-            <div className="text-center space-y-2">
-              <p className="text-sm text-gray-400">Don't receive OTP?</p>
-              <button
-                type="button"
-                onClick={handleResend}
-                disabled={loading || !location.state}
-                className="text-white text-sm underline underline-offset-4 hover:text-gray-200 transition-colors"
-              >
-                Resend code
-              </button>
-            </div>
-
-            <button
-              disabled={loading}
-              type="submit"
-              className="w-full bg-[#B1A1FF] text-black font-semibold py-3.5 rounded-xl hover:bg-[#9a89f0] transition-all shadow-lg active:scale-[0.98] disabled:opacity-50 mt-4"
-            >
-              {loading ? "Verifying..." : "Verify"}
-            </button>
-          </form>
+      )}
+      <form onSubmit={handleVerify} className="space-y-6">
+        <div className="flex gap-2 sm:gap-3" onPaste={handlePaste}>
+          {otp.map((digit, index) => (
+            <input
+              key={index}
+              type="text"
+              inputMode="numeric"
+              autoComplete={index === 0 ? "one-time-code" : "off"}
+              aria-label={`Digit ${index + 1}`}
+              maxLength="1"
+              value={digit}
+              ref={(element) => {
+                inputRefs.current[index] = element;
+              }}
+              onChange={(event) => handleChange(event.target, index)}
+              onKeyDown={(event) => handleKeyDown(event, index)}
+              className="h-14 w-full min-w-0 border border-white/30 bg-white/5 text-center text-2xl font-bold"
+            />
+          ))}
         </div>
-      </div>
-    </div>
+        <SubmitButton disabled={loading}>{loading ? "Checking..." : "Verify"}</SubmitButton>
+        <button
+          type="button"
+          onClick={handleResend}
+          disabled={loading || !location.state}
+          className="mx-auto block min-h-11 px-3 text-sm underline underline-offset-4 hover:text-violet"
+        >
+          Get a new code
+        </button>
+      </form>
+    </AuthLayout>
   );
 };
 

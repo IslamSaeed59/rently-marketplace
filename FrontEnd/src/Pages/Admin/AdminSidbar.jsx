@@ -37,18 +37,18 @@ const AdminSidbar = () => {
   };
 
   return (
-    <aside className="w-72 h-screen bg-[#050F2A] flex flex-col border-r border-white/5 sticky top-0 overflow-y-auto">
+    <aside className="w-72 h-screen bg-navy flex flex-col border-r border-white/5 sticky top-0 overflow-y-auto">
       {/* Brand Section */}
       <div className="p-8">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#A78BFA] rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(167,139,250,0.3)]">
-            <span className="text-white font-black text-xl italic">R</span>
+          <div className="w-10 h-10 bg-violet rounded-xl flex items-center justify-center shadow-lg">
+            <span className="text-white font-bold text-xl italic">R</span>
           </div>
           <div>
-            <h1 className="text-white font-black text-xl tracking-tight">
-              RENTLY <span className="text-[#A78BFA]">PRO</span>
+            <h1 className="text-white font-bold text-xl tracking-tight">
+              RENTLY <span className="text-violet">PRO</span>
             </h1>
-            <p className="text-gray-500 text-[10px] font-bold tracking-widest uppercase">
+            <p className="text-gray-500 text-xs font-bold first-letter:uppercase">
               Management Suite
             </p>
           </div>
@@ -65,14 +65,14 @@ const AdminSidbar = () => {
               flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-300 group
               ${
                 isActive
-                  ? "bg-[#A78BFA] text-white shadow-[0_10px_20px_-5px_rgba(167,139,250,0.3)]"
+                  ? "bg-violet text-white shadow-lg"
                   : "text-gray-400 hover:bg-white/5 hover:text-white"
               }
             `}
           >
             <div className="flex items-center gap-3">
               <item.icon size={20} className="shrink-0" />
-              <span className="font-semibold text-[15px]">{item.name}</span>
+              <span className="font-semibold text-sm">{item.name}</span>
             </div>
             <ChevronRight
               size={14}
@@ -84,13 +84,13 @@ const AdminSidbar = () => {
 
       {/* Footer / User Profile */}
       <div className="p-4 mt-auto">
-        <div className="bg-white/5 rounded-[24px] p-4 border border-white/5">
+        <div className="bg-white/5 rounded-2xl p-4 border border-white/5">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#A78BFA] to-white/20 p-px">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-violet to-white/20 p-px">
               <img
                 src={user.profile_image || "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"}
                 alt="Admin"
-                className="w-full h-full rounded-full bg-[#050F2A] object-cover"
+                className="w-full h-full rounded-full bg-navy object-cover"
               />
             </div>
             <div className="flex-1 min-w-0">

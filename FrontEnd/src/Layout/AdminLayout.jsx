@@ -4,7 +4,7 @@ import AdminSidbar from "../Pages/Admin/AdminSidbar";
 
 const AdminLayout = () => {
   return (
-    <div className="flex bg-[#F8FAFC] min-h-screen">
+    <div className="flex bg-surface min-h-screen">
       {/* Sidebar - Fixed width */}
       <AdminSidbar />
 

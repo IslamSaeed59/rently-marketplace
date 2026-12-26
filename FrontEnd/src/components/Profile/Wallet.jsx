@@ -39,51 +39,51 @@ const Wallet = () => {
       title: "Top Up Wallet",
       customClass: {
         popup: "rounded-3xl p-4 md:p-6",
-        title: "text-2xl font-black text-[#050F2A]",
+        title: "text-2xl font-bold text-navy",
         confirmButton:
-          "bg-[#050F2A] text-white rounded-xl font-bold px-8 py-3.5 hover:bg-opacity-90 transition-all outline-none mx-2",
+          "bg-navy text-white rounded-xl font-bold px-8 py-3.5 hover:bg-opacity-90 transition-all outline-none mx-2",
         cancelButton:
-          "bg-gray-100 text-gray-800 rounded-xl font-bold px-8 py-3.5 hover:bg-gray-200 transition-all outline-none mx-2",
+          "bg-tint text-gray-800 rounded-xl font-bold px-8 py-3.5 hover:bg-gray-200 transition-all outline-none mx-2",
       },
       buttonsStyling: false,
       html: `
         <div class="space-y-6 text-left font-sans mt-6">
           <!-- Instruction Block -->
-          <div class="bg-gradient-to-br from-[#B1A1FF]/10 to-[#B1A1FF]/5 p-5 rounded-2xl border border-[#B1A1FF]/20">
-            <h3 class="font-bold text-[#050F2A] mb-2 flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#B1A1FF]"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          <div class="bg-gradient-to-br from-violet/10 to-violet/5 p-5 rounded-2xl border border-violet/20">
+            <h3 class="font-bold text-navy mb-2 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-violet-deep"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
               Simulated top-up
             </h3>
-            <p class="text-sm text-gray-600 leading-relaxed">This is a demo. No real money is involved, so do not send a transfer to anyone. Pick any amount and it is added to your demo wallet.</p>
+            <p class="text-sm text-muted leading-relaxed">This is a demo. No real money is involved, so do not send a transfer to anyone. Pick any amount and it is added to your demo wallet.</p>
           </div>
 
           <!-- Form Fields -->
           <div class="space-y-4">
             <div>
-              <label class="block text-sm font-bold text-[#050F2A] mb-1.5">Amount</label>
+              <label class="block text-sm font-bold text-navy mb-1.5">Amount</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400 font-bold">EGP</span>
-                <input id="deposit-amount" type="number" min="1" class="pl-14 block w-full rounded-xl border-gray-200 shadow-sm border p-3.5 focus:border-[#B1A1FF] focus:ring focus:ring-[#B1A1FF]/20 transition-all outline-none font-medium text-[#050F2A]" placeholder="0.00">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-muted font-bold">EGP</span>
+                <input id="deposit-amount" type="number" min="1" class="pl-14 block w-full rounded-xl border-line shadow-sm border p-3.5 focus:border-violet focus:ring focus:ring-violet/20 transition-all outline-none font-medium text-navy" placeholder="0.00">
               </div>
             </div>
             
             <div>
-              <label class="block text-sm font-bold text-[#050F2A] mb-1.5">Payment method (simulated)</label>
+              <label class="block text-sm font-bold text-navy mb-1.5">Payment method (simulated)</label>
               <div class="relative">
-                <select id="deposit-method" class="block w-full rounded-xl border-gray-200 shadow-sm border p-3.5 focus:border-[#B1A1FF] focus:ring focus:ring-[#B1A1FF]/20 transition-all outline-none bg-white font-medium text-[#050F2A] appearance-none cursor-pointer">
+                <select id="deposit-method" class="block w-full rounded-xl border-line shadow-sm border p-3.5 focus:border-violet focus:ring focus:ring-violet/20 transition-all outline-none bg-white font-medium text-navy appearance-none cursor-pointer">
                   <option value="Vodafone Cash">Vodafone Cash</option>
                   <option value="InstaPay">InstaPay</option>
                 </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-muted">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
               </div>
             </div>
 
             <div>
-              <label class="block text-sm font-bold text-[#050F2A] mb-1.5">Reference (any text)</label>
-              <input id="deposit-phone" type="text" class="block w-full rounded-xl border-gray-200 shadow-sm border p-3.5 focus:border-[#B1A1FF] focus:ring focus:ring-[#B1A1FF]/20 transition-all outline-none font-medium text-[#050F2A]" value="Demo top-up">
-              <p class="text-[11px] text-gray-500 mt-2 ml-1 flex items-center gap-1 font-medium">
+              <label class="block text-sm font-bold text-navy mb-1.5">Reference (any text)</label>
+              <input id="deposit-phone" type="text" class="block w-full rounded-xl border-line shadow-sm border p-3.5 focus:border-violet focus:ring focus:ring-violet/20 transition-all outline-none font-medium text-navy" value="Demo top-up">
+              <p class="text-xs text-muted mt-2 ml-1 flex items-center gap-1 font-medium">
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
                 Do not enter a real phone or account number
               </p>
@@ -157,7 +157,7 @@ const Wallet = () => {
       title: "Request Withdrawal",
       html: `
         <div class="space-y-4 text-left">
-          <p class="text-sm text-gray-500">Available Balance: <span class="font-bold text-black">${walletData?.wallet?.available_balance || 0} EGP</span></p>
+          <p class="text-sm text-muted">Available Balance: <span class="font-bold text-black">${walletData?.wallet?.available_balance || 0} EGP</span></p>
           <div>
             <label class="block text-sm font-medium text-gray-700">Amount (EGP)</label>
             <input id="swal-amount" type="number" min="1" max="${walletData?.wallet?.available_balance || 0}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500" placeholder="0.00">
@@ -247,53 +247,53 @@ const Wallet = () => {
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4">
-      <h1 className="text-3xl font-black text-[#050F2A] mb-8 flex items-center gap-3">
-        <WalletIcon className="text-[#B1A1FF]" size={32} />
+      <h1 className="text-3xl font-bold text-navy mb-8 flex items-center gap-3">
+        <WalletIcon className="text-violet-deep" size={32} />
         My Wallet
       </h1>
 
       {/* Balances */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex flex-col justify-between">
+        <div className="bg-white rounded-2xl p-6 border border-line shadow-sm flex flex-col justify-between">
           <div>
-            <p className="text-gray-500 font-medium mb-1">Available Balance</p>
-            <h2 className="text-4xl font-black text-[#050F2A]">
+            <p className="text-muted font-medium mb-1">Available Balance</p>
+            <h2 className="text-4xl font-bold text-navy">
               {wallet?.available_balance || "0.00"} EGP
             </h2>
           </div>
           <div className="flex gap-4 mt-6">
             <button
               onClick={handleDeposit}
-              className="flex-1 bg-[#B1A1FF] text-white py-3 px-6 rounded-xl font-bold hover:bg-opacity-90 transition-all shadow-lg shadow-[#B1A1FF]/20"
+              className="flex-1 bg-violet-deep text-white py-3 px-6 rounded-xl font-bold hover:bg-opacity-90 transition-all shadow-lg"
             >
               Add Funds
             </button>
             <button
               onClick={handleWithdrawal}
               disabled={!wallet || wallet.available_balance <= 0}
-              className="flex-1 bg-[#050F2A] text-white py-3 px-6 rounded-xl font-bold hover:bg-opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex-1 bg-navy text-white py-3 px-6 rounded-xl font-bold hover:bg-opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               Withdraw
             </button>
           </div>
         </div>
 
-        <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 flex flex-col justify-center">
+        <div className="bg-surface rounded-2xl p-6 border border-line flex flex-col justify-center">
           <div className="flex items-center gap-2 mb-2 text-orange-500">
             <Clock size={20} />
             <p className="font-medium">Pending Escrow</p>
           </div>
-          <h2 className="text-3xl font-black text-gray-800">
+          <h2 className="text-3xl font-bold text-gray-800">
             {wallet?.pending_balance || "0.00"} EGP
           </h2>
           <div className="mt-2 space-y-2">
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               Funds held securely in escrow. They will be transferred to your
               available balance (minus 10% commission) once the rental period
               ends successfully.
             </p>
             <div className="bg-orange-50/50 p-3 rounded-xl border border-orange-100">
-              <p className="text-[11px] text-orange-700 leading-relaxed font-medium">
+              <p className="text-xs text-orange-700 leading-relaxed font-medium">
                 <strong>Note:</strong> Funds only appear here after the buyer
                 completes the payment for an accepted booking request.
               </p>
@@ -303,16 +303,16 @@ const Wallet = () => {
       </div>
 
       {/* Transactions History */}
-      <h2 className="text-xl font-bold text-[#050F2A] mb-4">
+      <h2 className="text-xl font-bold text-navy mb-4">
         Transaction History
       </h2>
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden mb-10">
+      <div className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden mb-10">
         {transactions && transactions.length > 0 ? (
           <div className="divide-y divide-gray-100">
             {transactions.map((tx) => (
               <div
                 key={tx.id}
-                className="p-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
+                className="p-4 flex items-center justify-between hover:bg-surface transition-colors"
               >
                 <div className="flex items-center gap-4">
                   <div
@@ -337,17 +337,17 @@ const Wallet = () => {
                     )}
                   </div>
                   <div>
-                    <p className="font-bold text-[#050F2A] capitalize">
+                    <p className="font-bold text-navy capitalize">
                       {tx.type.replace(/_/g, " ")}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted">
                       {new Date(tx.created_at).toLocaleString()}
                     </p>
-                    <p className="text-sm text-gray-600">{tx.description}</p>
+                    <p className="text-sm text-muted">{tx.description}</p>
                   </div>
                 </div>
                 <div
-                  className={`font-black ${
+                  className={`font-bold ${
                     [
                       "deposit_escrow",
                       "escrow_release",
@@ -370,17 +370,17 @@ const Wallet = () => {
             ))}
           </div>
         ) : (
-          <div className="p-8 text-center text-gray-500">
+          <div className="p-8 text-center text-muted">
             No transactions yet.
           </div>
         )}
       </div>
 
       {/* Withdrawal Requests */}
-      <h2 className="text-xl font-bold text-[#050F2A] mb-4">
+      <h2 className="text-xl font-bold text-navy mb-4">
         Withdrawal Requests
       </h2>
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
         {withdrawals && withdrawals.length > 0 ? (
           <div className="divide-y divide-gray-100">
             {withdrawals.map((req) => (
@@ -389,13 +389,13 @@ const Wallet = () => {
                 className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div>
-                  <p className="font-bold text-[#050F2A]">
+                  <p className="font-bold text-navy">
                     {req.amount} EGP via {req.method}
                   </p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted">
                     Details: {req.account_details}
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-muted">
                     {new Date(req.created_at).toLocaleString()}
                   </p>
                 </div>
@@ -420,7 +420,7 @@ const Wallet = () => {
             ))}
           </div>
         ) : (
-          <div className="p-8 text-center text-gray-500">
+          <div className="p-8 text-center text-muted">
             No withdrawal requests.
           </div>
         )}

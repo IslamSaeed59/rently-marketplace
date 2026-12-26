@@ -169,28 +169,28 @@ const Chat = () => {
   );
 
   return (
-    <div className="flex h-screen bg-[#FDFDFF] pt-24 pb-6 px-6 md:px-20 overflow-hidden">
+    <div className="flex h-screen bg-surface pt-24 pb-6 px-6 md:px-20 overflow-hidden">
       {/* Sidebar */}
       <div
-        className={`flex-col bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden w-full md:w-80 lg:w-96 ${activeChat ? "hidden md:flex" : "flex"}`}
+        className={`flex-col bg-white rounded-3xl shadow-sm border border-line overflow-hidden w-full md:w-80 lg:w-96 ${activeChat ? "hidden md:flex" : "flex"}`}
       >
         <div className="p-6">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-black text-[#050F2A]">Messages</h2>
-            <button className="p-2 hover:bg-gray-50 rounded-xl transition-colors">
-              <MoreVertical size={20} className="text-gray-400" />
+            <h2 className="text-2xl font-bold text-navy">Messages</h2>
+            <button className="p-2 hover:bg-surface rounded-xl transition-colors">
+              <MoreVertical size={20} className="text-muted" />
             </button>
           </div>
 
           <div className="relative mb-6">
             <Search
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
               size={18}
             />
             <input
               type="text"
               placeholder="Search conversations..."
-              className="w-full bg-[#F8F9FF] border-none rounded-2xl py-3.5 pl-12 pr-4 text-sm font-bold text-[#050F2A] outline-none focus:ring-2 ring-[#A78BFA]/20 transition-all"
+              className="w-full bg-surface border-none rounded-2xl py-3.5 pl-12 pr-4 text-sm font-bold text-navy outline-none focus:ring-2 ring-violet/20 transition-all"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -202,10 +202,10 @@ const Chat = () => {
             <button
               key={chat.id}
               onClick={() => handleSelectChat(chat)}
-              className={`w-full flex items-center gap-4 p-4 rounded-[1.5rem] transition-all duration-300 ${activeChat?.id === chat.id ? "bg-[#A78BFA] text-white shadow-lg shadow-[#A78BFA]/20" : "hover:bg-gray-50"}`}
+              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 ${activeChat?.id === chat.id ? "bg-violet-deep text-white shadow-lg" : "hover:bg-surface"}`}
             >
               <div className="relative">
-                <div className="w-14 h-14 rounded-2xl bg-gray-100 overflow-hidden flex-shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-tint overflow-hidden flex-shrink-0">
                   <img
                     src={`https://ui-avatars.com/api/?name=${chat.other_user_firstname}+${chat.other_user_lastname}&background=random`}
                     alt="User"
@@ -218,12 +218,12 @@ const Chat = () => {
               <div className="flex-1 text-left min-w-0">
                 <div className="flex items-center justify-between mb-1">
                   <span
-                    className={`font-black truncate ${activeChat?.id === chat.id ? "text-white" : "text-[#050F2A]"}`}
+                    className={`font-bold truncate ${activeChat?.id === chat.id ? "text-white" : "text-navy"}`}
                   >
                     {chat.other_user_firstname} {chat.other_user_lastname}
                   </span>
                   <span
-                    className={`text-[10px] font-bold ${activeChat?.id === chat.id ? "text-white/70" : "text-gray-400"}`}
+                    className={`text-xs font-bold ${activeChat?.id === chat.id ? "text-white/70" : "text-muted"}`}
                   >
                     {chat.last_message_at
                       ? new Date(chat.last_message_at).toLocaleTimeString([], {
@@ -234,14 +234,14 @@ const Chat = () => {
                   </span>
                 </div>
                 <p
-                  className={`text-sm font-medium truncate ${activeChat?.id === chat.id ? "text-white/80" : "text-gray-500"}`}
+                  className={`text-sm font-medium truncate ${activeChat?.id === chat.id ? "text-white/80" : "text-muted"}`}
                 >
                   {chat.last_message || "No messages yet"}
                 </p>
               </div>
 
               {chat.unread_count > 0 && activeChat?.id !== chat.id && (
-                <div className="w-5 h-5 bg-[#A78BFA] text-white text-[10px] font-bold flex items-center justify-center rounded-full">
+                <div className="w-5 h-5 bg-violet-deep text-white text-xs font-bold flex items-center justify-center rounded-full">
                   {chat.unread_count}
                 </div>
               )}
@@ -250,7 +250,7 @@ const Chat = () => {
 
           {filteredConversations.length === 0 && !loading && (
             <div className="text-center py-12">
-              <p className="text-gray-400 font-bold">No conversations found</p>
+              <p className="text-muted font-bold">No conversations found</p>
             </div>
           )}
         </div>
@@ -258,20 +258,20 @@ const Chat = () => {
 
       {/* Main Chat Area */}
       <div
-        className={`flex-1 flex flex-col bg-white md:ml-8 rounded-3xl shadow-sm border border-gray-100 overflow-hidden ${!activeChat ? "hidden md:flex" : "flex"}`}
+        className={`flex-1 flex flex-col bg-white md:ml-8 rounded-3xl shadow-sm border border-line overflow-hidden ${!activeChat ? "hidden md:flex" : "flex"}`}
       >
         {activeChat ? (
           <>
             {/* Header */}
-            <div className="p-6 border-b border-gray-50 flex items-center justify-between">
+            <div className="p-6 border-b border-line flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setActiveChat(null)}
-                  className="md:hidden p-2 hover:bg-gray-50 rounded-xl"
+                  className="md:hidden p-2 hover:bg-surface rounded-xl"
                 >
                   <ChevronLeft size={24} />
                 </button>
-                <div className="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden">
+                <div className="w-12 h-12 rounded-xl bg-tint overflow-hidden">
                   <img
                     src={`https://ui-avatars.com/api/?name=${activeChat.other_user_firstname}+${activeChat.other_user_lastname}&background=random`}
                     alt="User"
@@ -279,7 +279,7 @@ const Chat = () => {
                   />
                 </div>
                 <div>
-                  <h3 className="font-black text-[#050F2A]">
+                  <h3 className="font-bold text-navy">
                     {activeChat.other_user_firstname}{" "}
                     {activeChat.other_user_lastname}
                   </h3>
@@ -288,7 +288,7 @@ const Chat = () => {
                       size={8}
                       className="fill-green-500 text-green-500"
                     />
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                    <span className="text-xs font-bold text-muted first-letter:uppercase">
                       Active Now
                     </span>
                   </div>
@@ -301,14 +301,14 @@ const Chat = () => {
                     onClick={() =>
                       navigate(`/product/${activeChat.product_id}`)
                     }
-                    className="bg-[#050F2A] text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 hover:opacity-90 transition-all"
+                    className="bg-navy text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 hover:opacity-90 transition-all"
                   >
                     <ImageIcon size={14} />
                     Item Details
                   </button>
                 )}
-                <button className="p-2.5 hover:bg-gray-50 rounded-xl transition-colors">
-                  <MoreVertical size={20} className="text-gray-400" />
+                <button className="p-2.5 hover:bg-surface rounded-xl transition-colors">
+                  <MoreVertical size={20} className="text-muted" />
                 </button>
               </div>
             </div>
@@ -321,7 +321,7 @@ const Chat = () => {
               {/* Product Context Card (Optional top sticky or first message) */}
               {activeChat.product_id && (
                 <div className="flex justify-center mb-8">
-                  <div className="bg-[#F8F9FF] border border-gray-100 rounded-[2rem] p-4 flex items-center gap-4 max-w-md w-full">
+                  <div className="bg-surface border border-line rounded-2xl p-4 flex items-center gap-4 max-w-md w-full">
                     <div className="w-20 h-20 rounded-2xl bg-white p-2 flex-shrink-0">
                       <img
                         src={
@@ -332,17 +332,17 @@ const Chat = () => {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-black text-[#050F2A] truncate mb-1">
+                      <h4 className="font-bold text-navy truncate mb-1">
                         {activeChat.product_name}
                       </h4>
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                      <p className="text-xs font-bold text-muted first-letter:uppercase mb-2">
                         Reference Item
                       </p>
                       <button
                         onClick={() =>
                           navigate(`/product/${activeChat.product_id}`)
                         }
-                        className="text-[#A78BFA] text-xs font-black hover:underline"
+                        className="text-violet-deep text-xs font-bold hover:underline"
                       >
                         View Product
                       </button>
@@ -362,14 +362,14 @@ const Chat = () => {
                       className={`max-w-[70%] ${isMine ? "order-2" : "order-1"}`}
                     >
                       <div
-                        className={`p-4 rounded-2xl text-sm font-medium ${isMine ? "bg-[#A78BFA] text-white rounded-tr-none shadow-lg shadow-[#A78BFA]/10" : "bg-[#F3F4F6] text-[#050F2A] rounded-tl-none"}`}
+                        className={`p-4 rounded-2xl text-sm font-medium ${isMine ? "bg-violet-deep text-white rounded-tr-none shadow-lg" : "bg-surface text-navy rounded-tl-none"}`}
                       >
                         {msg.message_text}
                       </div>
                       <div
                         className={`mt-2 flex items-center gap-2 ${isMine ? "justify-end" : "justify-start"}`}
                       >
-                        <span className="text-[10px] font-bold text-gray-400">
+                        <span className="text-xs font-bold text-muted">
                           {new Date(msg.created_at).toLocaleTimeString([], {
                             hour: "2-digit",
                             minute: "2-digit",
@@ -378,7 +378,7 @@ const Chat = () => {
                         {isMine && (
                           <div
                             className={
-                              msg.is_read ? "text-blue-500" : "text-gray-400"
+                              msg.is_read ? "text-blue-500" : "text-muted"
                             }
                           >
                             {msg.is_read ? (
@@ -397,22 +397,22 @@ const Chat = () => {
             </div>
 
             {/* Input Area */}
-            <div className="p-6 border-t border-gray-50 bg-white">
+            <div className="p-6 border-t border-line bg-white">
               <form
                 onSubmit={handleSendMessage}
-                className="flex items-center gap-4 bg-[#F8F9FF] rounded-2xl p-2 pl-4"
+                className="flex items-center gap-4 bg-surface rounded-2xl p-2 pl-4"
               >
                 <input
                   type="text"
                   placeholder="Type your message..."
-                  className="flex-1 bg-transparent border-none outline-none py-3 text-sm font-bold text-[#050F2A]"
+                  className="flex-1 bg-transparent border-none outline-none py-3 text-sm font-bold text-navy"
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                 />
                 <button
                   type="submit"
                   disabled={!newMessage.trim()}
-                  className="w-12 h-12 bg-[#050F2A] text-white rounded-xl flex items-center justify-center hover:bg-[#A78BFA] transition-all disabled:opacity-50 active:scale-95"
+                  className="w-12 h-12 bg-navy text-white rounded-xl flex items-center justify-center hover:bg-violet-deep transition-all disabled:opacity-50 active:scale-95"
                 >
                   <Send size={20} />
                 </button>
@@ -421,13 +421,13 @@ const Chat = () => {
           </>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-12">
-            <div className="w-32 h-32 bg-[#F8F9FF] rounded-full flex items-center justify-center mb-8">
-              <MessageSquare size={48} className="text-[#A78BFA]" />
+            <div className="w-32 h-32 bg-surface rounded-full flex items-center justify-center mb-8">
+              <MessageSquare size={48} className="text-violet-deep" />
             </div>
-            <h3 className="text-2xl font-black text-[#050F2A] mb-4">
+            <h3 className="text-2xl font-bold text-navy mb-4">
               Your Inbox
             </h3>
-            <p className="text-gray-400 max-w-sm font-bold">
+            <p className="text-muted max-w-sm font-bold">
               Select a conversation to start chatting with buyers or sellers
               about premium rentals.
             </p>

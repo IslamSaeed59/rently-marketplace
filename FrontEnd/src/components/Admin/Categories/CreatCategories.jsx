@@ -64,21 +64,21 @@ const CreatCategories = () => {
         <div>
           <button 
             onClick={() => navigate("/admin/categories")}
-            className="flex items-center gap-2 text-gray-500 hover:text-[#050F2A] transition-colors mb-2 font-bold text-sm"
+            className="flex items-center gap-2 text-muted hover:text-navy transition-colors mb-2 font-bold text-sm"
           >
             <ChevronLeft size={16} /> Back to Categories
           </button>
-          <h1 className="text-3xl font-black text-[#050F2A]">Create New Category</h1>
+          <h1 className="text-3xl font-bold text-navy">Create New Category</h1>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-8">
+        <div className="bg-white rounded-2xl p-8 border border-line shadow-sm space-y-8">
           {/* Main Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-2">
-              <label className="text-sm font-bold text-[#050F2A] flex items-center gap-2">
-                <Info size={14} className="text-[#A78BFA]" /> Category Name
+              <label className="text-sm font-bold text-navy flex items-center gap-2">
+                <Info size={14} className="text-violet-deep" /> Category Name
               </label>
               <input
                 required
@@ -87,13 +87,13 @@ const CreatCategories = () => {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="e.g. Real Estate"
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/20 focus:bg-white transition-all font-medium"
+                className="w-full bg-surface border border-line rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-violet/20 focus:bg-white transition-all font-medium"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-bold text-[#050F2A] flex items-center gap-2">
-                <LinkIcon size={14} className="text-[#A78BFA]" /> URL Slug
+              <label className="text-sm font-bold text-navy flex items-center gap-2">
+                <LinkIcon size={14} className="text-violet-deep" /> URL Slug
               </label>
               <input
                 required
@@ -102,13 +102,13 @@ const CreatCategories = () => {
                 value={formData.slug}
                 onChange={handleChange}
                 placeholder="real-estate"
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/20 focus:bg-white transition-all font-medium"
+                className="w-full bg-surface border border-line rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-violet/20 focus:bg-white transition-all font-medium"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-bold text-[#050F2A] flex items-center gap-2">
-                <LayoutGrid size={14} className="text-[#A78BFA]" /> Lucide Icon Name
+              <label className="text-sm font-bold text-navy flex items-center gap-2">
+                <LayoutGrid size={14} className="text-violet-deep" /> Lucide Icon Name
               </label>
               <input
                 type="text"
@@ -116,22 +116,22 @@ const CreatCategories = () => {
                 value={formData.icon}
                 onChange={handleChange}
                 placeholder="Home, Car, Camera..."
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/20 focus:bg-white transition-all font-medium"
+                className="w-full bg-surface border border-line rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-violet/20 focus:bg-white transition-all font-medium"
               />
-              <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider pl-1">
+              <p className="text-xs text-muted font-bold first-letter:uppercase pl-1">
                 Use any name from Lucide React library
               </p>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-bold text-[#050F2A] flex items-center gap-2">
-                <LayoutGrid size={14} className="text-[#A78BFA]" /> Parent Category
+              <label className="text-sm font-bold text-navy flex items-center gap-2">
+                <LayoutGrid size={14} className="text-violet-deep" /> Parent Category
               </label>
               <select
                 name="parent_id"
                 value={formData.parent_id}
                 onChange={handleChange}
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/20 focus:bg-white transition-all font-medium appearance-none"
+                className="w-full bg-surface border border-line rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-violet/20 focus:bg-white transition-all font-medium appearance-none"
               >
                 <option value="">None (Top Level)</option>
                 {categories.map(cat => (
@@ -147,14 +147,14 @@ const CreatCategories = () => {
           <button
             type="button"
             onClick={() => navigate("/admin/categories")}
-            className="px-8 py-4 rounded-2xl font-bold text-gray-500 hover:bg-gray-100 transition-all"
+            className="px-8 py-4 rounded-2xl font-bold text-muted hover:bg-tint transition-all"
           >
             Cancel
           </button>
           <button
             disabled={loading}
             type="submit"
-            className="bg-[#050F2A] text-white px-10 py-4 rounded-2xl font-bold flex items-center gap-2 hover:bg-black transition-all shadow-[0_10px_20px_rgba(5,15,42,0.2)] active:scale-95 disabled:opacity-50"
+            className="bg-navy text-white px-10 py-4 rounded-2xl font-bold flex items-center gap-2 hover:bg-black transition-all shadow-lg active:scale-95 disabled:opacity-50"
           >
             <Save size={18} />
             {loading ? "Creating..." : "Save Category"}

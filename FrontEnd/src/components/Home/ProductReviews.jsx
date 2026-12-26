@@ -68,7 +68,7 @@ const ProductReviews = ({ productId, sellerId }) => {
 
   const handleDelete = async (id) => {
     const result = await Swal.fire({
-      title: "Delete comment?",
+      title: "Delete this review?",
       text: "This action cannot be undone.",
       icon: "warning",
       showCancelButton: true,
@@ -87,41 +87,49 @@ const ProductReviews = ({ productId, sellerId }) => {
     }
   };
 
-  const renderStars = (rating, setRating = null) => {
-    return (
-      <div className="flex gap-0.5">
+  const renderStars = (rating, setRating = null) =>
+    setRating ? (
+      <div className="flex" role="group" aria-label="Rating">
         {[1, 2, 3, 4, 5].map((star) => (
-          <Star
+          <button
             key={star}
-            size={setRating ? 20 : 12}
-            className={`${star <= rating ? "fill-yellow-400 text-yellow-400" : "text-gray-200"} ${setRating ? "cursor-pointer transition-transform hover:scale-110" : ""}`}
-            onClick={() => setRating && setRating(star)}
-          />
+            type="button"
+            aria-label={`${star} ${star === 1 ? "star" : "stars"}`}
+            aria-pressed={star === rating}
+            onClick={() => setRating(star)}
+            className="flex h-11 w-9 items-center justify-center"
+          >
+            <Star size={22} className={star <= rating ? "fill-amber-400 text-amber-400" : "text-slate-400"} />
+          </button>
         ))}
       </div>
+    ) : (
+      <span className="flex gap-0.5" role="img" aria-label={`${rating} out of 5`}>
+        {[1, 2, 3, 4, 5].map((star) => (
+          <Star key={star} size={14} className={star <= rating ? "fill-amber-400 text-amber-400" : "text-slate-300"} />
+        ))}
+      </span>
     );
-  };
 
   return (
-    <div className="mt-16 max-w-[850px] mx-auto border-t border-gray-100 pt-12 px-4">
-      <div className="flex items-center gap-4 mb-8">
-        <h2 className="text-xl font-bold text-[#050F2A]">
-          {reviews.length} Comments
-        </h2>
-      </div>
+    <section>
+      <h2 className="mb-6 text-xl font-bold">
+        {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+      </h2>
 
-      {/* Modern Input Section (YouTube Style) */}
+      {/* New review */}
       <div className="flex gap-4 mb-12">
-        <div className="w-10 h-10 rounded-full bg-gray-100 overflow-hidden flex-shrink-0">
+        <div className="w-10 h-10 rounded-full bg-tint overflow-hidden flex-shrink-0">
           {currentUser.profile_image ? (
             <img
               src={
                 getImageUrl(currentUser.profile_image)
               }
+              alt=""
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-gray-400 bg-gray-50">
+            <div className="w-full h-full flex items-center justify-center text-muted bg-surface">
               <UserIcon size={20} />
             </div>
           )}
@@ -129,19 +137,20 @@ const ProductReviews = ({ productId, sellerId }) => {
         <div className="flex-1">
           <input
             type="text"
-            placeholder="Add a comment..."
+            placeholder="Write a review..."
+            aria-label="Write a review"
             value={newReview.comment}
             onFocus={() => setIsInputFocused(true)}
             onChange={(e) =>
               setNewReview({ ...newReview, comment: e.target.value })
             }
-            className="w-full border-b border-gray-200 py-1 text-sm focus:outline-none focus:border-[#050F2A] transition-colors bg-transparent placeholder-gray-500"
+            className="w-full border-b border-line py-1 text-sm focus:outline-none focus:border-navy transition-colors bg-transparent placeholder-gray-500"
           />
           {isInputFocused && (
             <div className="flex flex-col mt-4 animate-in fade-in slide-in-from-top-2 duration-300">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+                  <span className="text-xs font-bold text-muted first-letter:uppercase">
                     Rate:
                   </span>
                   {renderStars(newReview.rating, (val) =>
@@ -154,7 +163,7 @@ const ProductReviews = ({ productId, sellerId }) => {
                       setIsInputFocused(false);
                       setNewReview({ rating: 5, comment: "" });
                     }}
-                    className="px-4 py-2 text-sm font-bold text-[#050F2A] hover:bg-gray-100 rounded-full transition-colors"
+                    className="px-4 py-2 text-sm font-bold text-navy hover:bg-tint rounded-full transition-colors"
                   >
                     Cancel
                   </button>
@@ -163,11 +172,11 @@ const ProductReviews = ({ productId, sellerId }) => {
                     disabled={!newReview.comment.trim() || submitting}
                     className={`px-4 py-2 text-sm font-bold rounded-full transition-all ${
                       newReview.comment.trim()
-                        ? "bg-[#050F2A] text-white shadow-md hover:bg-[#050F2A]/90"
-                        : "bg-gray-100 text-gray-400 cursor-not-allowed"
+                        ? "bg-navy text-white shadow-md hover:bg-navy/90"
+                        : "bg-tint text-muted cursor-not-allowed"
                     }`}
                   >
-                    {submitting ? "Posting..." : "Comment"}
+                    {submitting ? "Posting..." : "Post review"}
                   </button>
                 </div>
               </div>
@@ -180,44 +189,45 @@ const ProductReviews = ({ productId, sellerId }) => {
       <div className="space-y-8">
         {loading ? (
           <div className="py-10 text-center">
-            <div className="w-6 h-6 border-2 border-[#050F2A]/10 border-t-[#050F2A] rounded-full animate-spin mx-auto"></div>
+            <div className="w-6 h-6 border-2 border-navy/10 border-t-navy rounded-full animate-spin mx-auto"></div>
           </div>
         ) : reviews.length > 0 ? (
           reviews.map((review) => (
             <div key={review.id} className="group flex gap-4">
-              <div className="w-10 h-10 rounded-full bg-gray-100 overflow-hidden flex-shrink-0 border border-gray-50">
+              <div className="w-10 h-10 rounded-full bg-tint overflow-hidden flex-shrink-0 border border-line">
                 {review.user_image ? (
                   <img
                     src={
                       getImageUrl(review.user_image)
                     }
-                    className="w-full h-full object-cover"
+                    alt=""
+              className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-400">
+                  <div className="w-full h-full flex items-center justify-center text-muted">
                     <UserIcon size={18} />
                   </div>
                 )}
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[13px] font-bold text-[#050F2A] hover:underline cursor-pointer">
-                    @{review.Firstname.toLowerCase()}
-                    {review.LastName.toLowerCase()}
+                  <span className="text-sm font-bold text-navy">
+                    {review.Firstname} {review.LastName}
                   </span>
-                  <span className="text-[11px] text-gray-400 font-medium">
+                  <span className="text-xs text-muted font-medium">
                     {new Date(review.created_at).toLocaleDateString()}
                   </span>
                   {renderStars(review.rating)}
                 </div>
-                <p className="text-[14px] text-gray-800 leading-normal mb-2 pr-8">
+                <p className="text-sm text-gray-800 leading-normal mb-2 pr-8">
                   {review.comment}
                 </p>
-                <div className="flex items-center gap-4 text-[12px] font-bold text-gray-500">
+                <div className="flex items-center gap-4 text-xs font-bold text-muted">
                   {(currentUser.id === sellerId || isAdmin) && (
                     <button
                       onClick={() => handleDelete(review.id)}
-                      className="text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 ml-auto"
+                      aria-label="Delete this review"
+                      className="ml-auto flex h-11 w-11 items-center justify-center text-muted hover:text-red-600"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -227,18 +237,18 @@ const ProductReviews = ({ productId, sellerId }) => {
             </div>
           ))
         ) : (
-          <div className="py-20 text-center border-y border-gray-50">
+          <div className="py-20 text-center border-y border-line">
             <MessageSquareText
               size={32}
               className="mx-auto text-gray-200 mb-2"
             />
-            <p className="text-gray-400 text-sm font-medium">
-              No comments yet. Start the conversation!
+            <p className="text-muted text-sm font-medium">
+              No reviews yet.
             </p>
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

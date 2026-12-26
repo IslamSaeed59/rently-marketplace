@@ -1,27 +1,11 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { registerUser } from "../../server/Api";
-import { toast, ToastContainer } from "react-toastify";
+import { isStrongPassword } from "../../utils/password";
+import AuthLayout, { Field, SubmitButton } from "./AuthLayout";
 import GoogleButton from "./GoogleButton";
-import "react-toastify/dist/ReactToastify.css";
-import Swal from "sweetalert2";
-
-const months = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-const days = Array.from({ length: 31 }, (_, i) => i + 1);
-const years = Array.from({ length: 2025 - 1950 + 1 }, (_, i) => 2025 - i);
+import PasswordRules from "./PasswordRules";
 
 const SingUp = () => {
   const navigate = useNavigate();
@@ -31,351 +15,108 @@ const SingUp = () => {
     Email: "",
     PhoneNumber: "",
     Password: "",
-    year: "",
-    day: "",
-    month: "",
+    DateofBrith: "",
     Gender: "",
   });
-
+  const [left, setLeft] = useState({});
   const [loading, setLoading] = useState(false);
-  const [touched, setTouched] = useState({});
 
-  const passwordRequirements = [
-    { label: "At least 6 characters", test: (p) => p.length >= 6 },
-    { label: "At least 1 uppercase letter", test: (p) => /[A-Z]/.test(p) },
-    { label: "At least 1 lowercase letter", test: (p) => /[a-z]/.test(p) },
-    { label: "At least 1 number", test: (p) => /[0-9]/.test(p) },
-    { label: "At least 1 symbol", test: (p) => /[!@#$%^&*(),.?":{}|<>]/.test(p) },
-  ];
+  const errors = {
+    Email: formData.Email.toLowerCase().endsWith("@gmail.com") ? "" : "Use a @gmail.com address",
+    PhoneNumber: formData.PhoneNumber.length === 11 ? "" : "Use 11 digits, for example 01012345678",
+  };
+  const errorFor = (name) => (left[name] && formData[name] ? errors[name] : "");
 
-  const isEmailValid = formData.Email.toLowerCase().endsWith("@gmail.com");
-  const isPhoneValid = formData.PhoneNumber.length === 11;
-  const isPasswordValid = passwordRequirements.every((req) => req.test(formData.Password));
+  const handleChange = ({ target: { name, value } }) =>
+    setFormData({ ...formData, [name]: name === "PhoneNumber" ? value.replace(/\D/g, "").slice(0, 11) : value });
+  const handleBlur = ({ target }) => setLeft({ ...left, [target.name]: true });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setTouched({ ...touched, [name]: true });
-
-    if (name === "PhoneNumber") {
-      const cleaned = value.replace(/\D/g, "").slice(0, 11);
-      setFormData({ ...formData, [name]: cleaned });
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const problem =
+      errors.Email ||
+      errors.PhoneNumber ||
+      (!isStrongPassword(formData.Password) && "The password is missing something from the list");
+    if (problem) {
+      setLeft({ Email: true, PhoneNumber: true });
+      toast.error(problem);
       return;
     }
-    setFormData({ ...formData, [name]: value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
     setLoading(true);
-
     try {
-      // Validate Email
-      if (!formData.Email.toLowerCase().endsWith("@gmail.com")) {
-        toast.error("Email must be a @gmail.com address");
-        setLoading(false);
-        return;
-      }
-
-      // Validate Phone Number
-      if (formData.PhoneNumber.length !== 11) {
-        toast.error("Phone number must be exactly 11 digits");
-        setLoading(false);
-        return;
-      }
-
-      // Validate Password
-      const password = formData.Password;
-      if (password.length < 6) {
-        toast.error("Password must be at least 6 characters long");
-        setLoading(false);
-        return;
-      }
-      if (!/[A-Z]/.test(password)) {
-        toast.error("Password must contain at least one uppercase letter");
-        setLoading(false);
-        return;
-      }
-      if (!/[a-z]/.test(password)) {
-        toast.error("Password must contain at least one lowercase letter");
-        setLoading(false);
-        return;
-      }
-      if (!/[0-9]/.test(password)) {
-        toast.error("Password must contain at least one number");
-        setLoading(false);
-        return;
-      }
-      if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-        toast.error("Password must contain at least one symbol");
-        setLoading(false);
-        return;
-      }
-
-      // Validate Gender
-      if (!formData.Gender) {
-        toast.error("Please select your gender");
-        setLoading(false);
-        return;
-      }
-
-      const DateofBrith = `${formData.year}-${formData.month.padStart(2, "0")}-${formData.day.padStart(2, "0")}`;
-
-      const payload = {
-        Firstname: formData.Firstname,
-        LastName: formData.LastName,
-        Email: formData.Email,
-        PhoneNumber: formData.PhoneNumber,
-        Password: formData.Password,
-        DateofBrith,
-        Gender: formData.Gender,
-      };
-
-      Swal.fire({
-        title: 'Creating Account...',
-        html: 'Please wait while we set up your account.',
-        imageUrl: '/Logo Main.png',
-        imageWidth: 150,
-        imageAlt: 'Loading...',
-        showConfirmButton: false,
-        allowOutsideClick: false,
-        background: '#2D245B',
-        color: '#fff',
-        customClass: {
-          image: 'animate-pulse drop-shadow-2xl'
-        }
+      const response = await registerUser(formData);
+      navigate("/verify-otp", {
+        state: { email: formData.Email, userData: formData, demoOtp: response.demo_otp },
       });
-
-      const response = await registerUser(payload);
-      Swal.close();
-      toast.success(response.message || "OTP sent to your email!");
-
-      // Navigate to OTP page with data
-      setTimeout(() => {
-        navigate("/verify-otp", {
-          state: {
-            email: formData.Email,
-            userData: payload,
-            demoOtp: response.demo_otp,
-          },
-        });
-      }, 1000);
     } catch (error) {
-      Swal.close();
       toast.error(error.message || "Registration failed");
-    } finally {
       setLoading(false);
     }
   };
 
+  const fieldProps = (name) => ({
+    name,
+    required: true,
+    value: formData[name],
+    onChange: handleChange,
+    onBlur: handleBlur,
+    error: errorFor(name),
+  });
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#4A3E85] via-[#2D245B] to-[#0B0915] flex items-center justify-center p-4 sm:p-10">
-      <ToastContainer theme="dark" />
-      <div className="w-full max-w-6xl flex flex-col md:flex-row items-center gap-12 lg:gap-24">
-        {/* Left Side */}
-        <div className="flex-1 flex flex-col items-center justify-center text-center">
-          <img
-            src="/Logo Main.png"
-            alt="Rently Logo"
-            className="w-full max-w-[450px] object-contain drop-shadow-2xl"
-          />
+    <AuthLayout title="Create an account">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="First name" autoComplete="given-name" {...fieldProps("Firstname")} />
+          <Field label="Last name" autoComplete="family-name" {...fieldProps("LastName")} />
         </div>
-
-        {/* Right Side */}
-        <div className="flex-1 w-full max-w-md bg-transparent text-white">
-          <h1 className="text-4xl font-semibold mb-10 tracking-tight">
-            Create an account
-          </h1>
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-4">
-              <input
-                required
-                name="Firstname"
-                value={formData.Firstname}
-                onChange={handleChange}
-                type="text"
-                placeholder="First Name"
-                className="w-full bg-transparent border-b border-gray-600 py-2 focus:outline-none focus:border-white transition-colors placeholder:text-gray-500"
-              />
-              <input
-                required
-                name="LastName"
-                value={formData.LastName}
-                onChange={handleChange}
-                type="text"
-                placeholder="Last Name"
-                className="w-full bg-transparent border-b border-gray-600 py-2 focus:outline-none focus:border-white transition-colors placeholder:text-gray-500"
-              />
-              <div className="space-y-1">
-                <input
-                  required
-                  name="Email"
-                  value={formData.Email}
-                  onChange={handleChange}
-                  type="email"
-                  placeholder="Email Address"
-                  className={`w-full bg-transparent border-b ${touched.Email && !isEmailValid ? "border-red-500" : "border-gray-600"} py-2 focus:outline-none focus:border-white transition-colors placeholder:text-gray-500`}
-                />
-                {touched.Email && !isEmailValid && formData.Email && (
-                  <p className="text-xs text-red-400">Must be a @gmail.com address</p>
-                )}
-              </div>
-              <div className="space-y-1">
-                <input
-                  required
-                  name="PhoneNumber"
-                  value={formData.PhoneNumber}
-                  onChange={handleChange}
-                  type="tel"
-                  placeholder="Phone Number"
-                  className={`w-full bg-transparent border-b ${touched.PhoneNumber && !isPhoneValid ? "border-red-500" : "border-gray-600"} py-2 focus:outline-none focus:border-white transition-colors placeholder:text-gray-500`}
-                />
-                {touched.PhoneNumber && !isPhoneValid && formData.PhoneNumber && (
-                  <p className="text-xs text-red-400">Must be 11 digits</p>
-                )}
-              </div>
-              <div className="space-y-2">
-                <input
-                  required
-                  name="Password"
-                  value={formData.Password}
-                  onChange={handleChange}
-                  type="password"
-                  placeholder="Password"
-                  className={`w-full bg-transparent border-b ${touched.Password && !isPasswordValid ? "border-red-500" : "border-gray-600"} py-2 focus:outline-none focus:border-white transition-colors placeholder:text-gray-500`}
-                />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mt-2">
-                  {passwordRequirements.map((req, index) => {
-                    const met = req.test(formData.Password);
-                    return (
-                      <div key={index} className="flex items-center gap-2">
-                        <div className={`w-1.5 h-1.5 rounded-full ${met ? "bg-green-400" : "bg-gray-600"}`} />
-                        <span className={`text-[10px] ${met ? "text-green-400" : "text-gray-400"}`}>
-                          {req.label}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Date of Birth */}
-            <div className="space-y-2">
-              <label className="text-sm text-gray-400">Date of Birth</label>
-              <div className="flex gap-4">
-                <select
-                  required
-                  name="year"
-                  value={formData.year}
-                  onChange={handleChange}
-                  className="flex-1 bg-white text-black rounded-lg py-2 px-3 text-sm focus:outline-none"
-                >
-                  <option value="">YYYY</option>
-                  {years.map((year) => (
-                    <option key={year} value={year}>
-                      {year}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  required
-                  name="day"
-                  value={formData.day}
-                  onChange={handleChange}
-                  className="flex-1 bg-white text-black rounded-lg py-2 px-3 text-sm focus:outline-none"
-                >
-                  <option value="">DD</option>
-                  {days.map((day) => (
-                    <option key={day} value={day}>
-                      {day}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  required
-                  name="month"
-                  value={formData.month}
-                  onChange={handleChange}
-                  className="flex-1 bg-white text-black rounded-lg py-2 px-3 text-sm focus:outline-none"
-                >
-                  <option value="">MM</option>
-                  {months.map((month, index) => (
-                    <option key={month} value={index + 1}>
-                      {month}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Gender */}
-            <div className="space-y-2">
-              <label className="text-sm text-gray-400">Gender</label>
-              <div className="flex gap-8 items-center pt-1">
-                <label className="flex items-center gap-2 cursor-pointer group">
-                  <div
-                    className={`w-5 h-5 rounded-full border-2 border-gray-400 flex items-center justify-center group-hover:border-white transition-all ${formData.Gender === "Male" ? "border-white" : ""}`}
-                  >
-                    <input
-                      type="radio"
-                      name="Gender"
-                      value="Male"
-                      className="hidden"
-                      onChange={handleChange}
-                    />
-                    {formData.Gender === "Male" && (
-                      <div className="w-2.5 h-2.5 bg-white rounded-full"></div>
-                    )}
-                  </div>
-                  <span className="text-gray-300">Male</span>
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer group">
-                  <div
-                    className={`w-5 h-5 rounded-full border-2 border-gray-400 flex items-center justify-center group-hover:border-white transition-all ${formData.Gender === "Female" ? "border-white" : ""}`}
-                  >
-                    <input
-                      type="radio"
-                      name="Gender"
-                      value="Female"
-                      className="hidden"
-                      onChange={handleChange}
-                    />
-                    {formData.Gender === "Female" && (
-                      <div className="w-2.5 h-2.5 bg-white rounded-full"></div>
-                    )}
-                  </div>
-                  <span className="text-gray-300">Female</span>
-                </label>
-              </div>
-            </div>
-
-            {/* Buttons */}
-            <div className="space-y-4 pt-4">
-              <button
-                disabled={loading}
-                type="submit"
-                className="w-full bg-[#B1A1FF] text-black font-semibold py-3 rounded-lg hover:bg-[#9a89f0] transition-colors shadow-lg active:scale-[0.98] disabled:opacity-50"
-              >
-                {loading ? "Creating Account..." : "Create Account"}
-              </button>
-
-              <GoogleButton label="Sign up with Google" disabled={loading} />
-            </div>
-
-            <p className="text-center text-sm text-gray-400 mt-6">
-              Already have account?{" "}
-              <a
-                href="/login"
-                className="text-white underline underline-offset-4 hover:text-gray-200"
-              >
-                Log in
-              </a>
-            </p>
-          </form>
+        <Field label="Email" type="email" autoComplete="email" {...fieldProps("Email")} />
+        <Field label="Phone number" type="tel" autoComplete="tel-national" {...fieldProps("PhoneNumber")} />
+        <div>
+          <Field label="Password" type="password" autoComplete="new-password" {...fieldProps("Password")} />
+          <PasswordRules value={formData.Password} />
         </div>
-      </div>
-    </div>
+        <Field
+          label="Date of birth"
+          type="date"
+          min="1930-01-01"
+          max={new Date().toISOString().slice(0, 10)}
+          autoComplete="bday"
+          style={{ colorScheme: "dark" }}
+          {...fieldProps("DateofBrith")}
+        />
+        <fieldset>
+          <legend className="mb-1.5 text-sm font-medium">Gender</legend>
+          <div className="grid grid-cols-2 gap-3">
+            {["Male", "Female"].map((gender) => (
+              <label
+                key={gender}
+                className="flex h-12 cursor-pointer items-center gap-3 rounded-lg border border-white/30 bg-white/5 px-4 has-checked:border-violet"
+              >
+                <input
+                  type="radio"
+                  name="Gender"
+                  required
+                  value={gender}
+                  checked={formData.Gender === gender}
+                  onChange={handleChange}
+                  className="h-4 w-4 accent-violet"
+                />
+                {gender}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <SubmitButton disabled={loading}>{loading ? "Creating your account..." : "Create account"}</SubmitButton>
+        <GoogleButton label="Sign up with Google" disabled={loading} />
+        <p className="text-center text-sm text-slate-300">
+          Already have an account?{" "}
+          <Link to="/login" className="text-white underline underline-offset-4 hover:text-violet">
+            Log in
+          </Link>
+        </p>
+      </form>
+    </AuthLayout>
   );
 };
 

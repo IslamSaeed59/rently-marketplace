@@ -43,9 +43,9 @@ const WakingBanner = () => {
   return (
     <div
       role="status"
-      className="fixed top-20 left-4 right-4 sm:right-auto sm:max-w-sm z-[1000] bg-[#050F2A] text-white rounded-2xl shadow-2xl px-5 py-4 flex items-center gap-4"
+      className="fixed top-20 left-4 right-4 sm:right-auto sm:max-w-sm z-[1000] bg-navy text-white rounded-2xl shadow-2xl px-5 py-4 flex items-center gap-4"
     >
-      <span className="w-6 h-6 shrink-0 rounded-full border-2 border-[#B1A1FF] border-t-transparent animate-spin" />
+      <span className="w-6 h-6 shrink-0 rounded-full border-2 border-violet border-t-transparent animate-spin" />
       <div>
         <p className="font-bold text-sm">The server is waking up</p>
         <p className="text-xs text-gray-300 mt-0.5">

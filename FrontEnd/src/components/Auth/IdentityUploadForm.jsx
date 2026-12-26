@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { verifyId } from "../../server/Api";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { Upload, AlertCircle } from "lucide-react";
 import Swal from "sweetalert2";
 
@@ -34,9 +34,9 @@ const IdentityUploadForm = () => {
         icon: 'error',
         title: 'Missing Files',
         text: 'Please upload both the front and back of your ID card.',
-        background: '#2D245B',
+        background: '#050F2A',
         color: '#fff',
-        confirmButtonColor: '#B1A1FF',
+        confirmButtonColor: '#6D4AE0',
       });
       return;
     }
@@ -46,9 +46,9 @@ const IdentityUploadForm = () => {
         icon: 'error',
         title: 'Invalid ID',
         text: 'Please enter a valid 14-digit National ID.',
-        background: '#2D245B',
+        background: '#050F2A',
         color: '#fff',
-        confirmButtonColor: '#B1A1FF',
+        confirmButtonColor: '#6D4AE0',
       });
       return;
     }
@@ -57,16 +57,10 @@ const IdentityUploadForm = () => {
     Swal.fire({
       title: 'Verifying...',
       html: 'Please wait while we verify your identity.',
-      imageUrl: '/Logo Main.png',
-      imageWidth: 150,
-      imageAlt: 'Loading...',
       showConfirmButton: false,
       allowOutsideClick: false,
-      background: '#2D245B',
+      background: '#050F2A',
       color: '#fff',
-      customClass: {
-        image: 'animate-pulse drop-shadow-2xl'
-      }
     });
 
     const formData = new FormData();
@@ -93,9 +87,9 @@ const IdentityUploadForm = () => {
           icon: 'warning',
           title: 'Verification Status',
           text: response.message,
-          background: '#2D245B',
+          background: '#050F2A',
           color: '#fff',
-          confirmButtonColor: '#B1A1FF',
+          confirmButtonColor: '#6D4AE0',
         });
       }
     } catch (error) {
@@ -108,22 +102,21 @@ const IdentityUploadForm = () => {
         icon: 'error',
         title: 'Error Occurred',
         text: errorMessage,
-        background: '#2D245B',
+        background: '#050F2A',
         color: '#fff',
-        confirmButtonColor: '#B1A1FF',
+        confirmButtonColor: '#6D4AE0',
       });
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#4A3E85] via-[#2D245B] to-[#0B0915] flex items-center justify-center p-4 sm:p-10 text-white">
-      <ToastContainer theme="dark" />
+    <div className="min-h-screen bg-navy flex items-center justify-center p-4 sm:p-10 text-white">
       <div className="w-full max-w-4xl bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-[#B1A1FF] to-white bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold mb-4">
             Identity Verification
           </h1>
-          <p className="text-gray-400 max-w-md mx-auto">
+          <p className="text-slate-300 max-w-md mx-auto">
             For your safety and the safety of others, please enter your National ID and upload a clear picture of your ID card. The data will be automatically verified to ensure your identity.
           </p>
         </div>
@@ -144,7 +137,7 @@ const IdentityUploadForm = () => {
               onChange={(e) =>
                 setIdNumber(e.target.value.replace(/\D/g, "").slice(0, 14))
               }
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-[#B1A1FF] focus:ring-1 focus:ring-[#B1A1FF] transition-all text-left"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-violet focus:ring-1 focus:ring-violet transition-all text-left"
               dir="ltr"
               maxLength={14}
             />
@@ -153,12 +146,12 @@ const IdentityUploadForm = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Front ID Upload */}
             <div className="space-y-4">
-              <label className="block text-sm font-medium text-gray-300 mb-2 text-left">
+              <p className="block text-sm font-medium text-gray-300 mb-2 text-left">
                 Front of ID
-              </label>
-              <div
-                onClick={() => document.getElementById("id_front").click()}
-                className="relative h-56 border-2 border-dashed border-white/20 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-[#B1A1FF] hover:bg-white/5 transition-all overflow-hidden group"
+              </p>
+              <label
+                htmlFor="id_front"
+                className="relative h-56 border-2 border-dashed border-white/20 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-violet hover:bg-white/5 transition-all overflow-hidden group"
               >
                 {previews.id_front ? (
                   <img
@@ -168,8 +161,8 @@ const IdentityUploadForm = () => {
                   />
                 ) : (
                   <>
-                    <Upload className="text-4xl text-gray-500 mb-3 group-hover:text-[#B1A1FF] transition-colors" />
-                    <span className="text-gray-500 text-sm">
+                    <Upload className="text-4xl text-slate-300 mb-3 group-hover:text-violet transition-colors" />
+                    <span className="text-slate-300 text-sm">
                       Click to upload the front of the ID
                     </span>
                   </>
@@ -178,21 +171,21 @@ const IdentityUploadForm = () => {
                   type="file"
                   id="id_front"
                   name="id_front"
-                  className="hidden"
+                  className="sr-only"
                   onChange={handleFileChange}
                   accept="image/*"
                 />
-              </div>
+              </label>
             </div>
 
             {/* Back ID Upload */}
             <div className="space-y-4">
-              <label className="block text-sm font-medium text-gray-300 mb-2 text-left">
+              <p className="block text-sm font-medium text-gray-300 mb-2 text-left">
                 Back of ID
-              </label>
-              <div
-                onClick={() => document.getElementById("id_back").click()}
-                className="relative h-56 border-2 border-dashed border-white/20 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-[#B1A1FF] hover:bg-white/5 transition-all overflow-hidden group"
+              </p>
+              <label
+                htmlFor="id_back"
+                className="relative h-56 border-2 border-dashed border-white/20 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-violet hover:bg-white/5 transition-all overflow-hidden group"
               >
                 {previews.id_back ? (
                   <img
@@ -202,8 +195,8 @@ const IdentityUploadForm = () => {
                   />
                 ) : (
                   <>
-                    <Upload className="text-4xl text-gray-500 mb-3 group-hover:text-[#B1A1FF] transition-colors" />
-                    <span className="text-gray-500 text-sm">
+                    <Upload className="text-4xl text-slate-300 mb-3 group-hover:text-violet transition-colors" />
+                    <span className="text-slate-300 text-sm">
                       Click to upload the back of the ID
                     </span>
                   </>
@@ -212,11 +205,11 @@ const IdentityUploadForm = () => {
                   type="file"
                   id="id_back"
                   name="id_back"
-                  className="hidden"
+                  className="sr-only"
                   onChange={handleFileChange}
                   accept="image/*"
                 />
-              </div>
+              </label>
             </div>
           </div>
 
@@ -230,7 +223,7 @@ const IdentityUploadForm = () => {
           <div className="flex justify-center pt-4">
             <button
               type="submit"
-              className="bg-[#B1A1FF] text-black font-bold py-4 px-16 rounded-xl hover:bg-[#9a89f0] transition-all shadow-[0_0_20px_rgba(177,161,255,0.3)] active:scale-[0.98] flex items-center gap-3"
+              className="bg-violet text-black font-bold py-4 px-16 rounded-xl hover:bg-violet-pale transition-all shadow-lg active:scale-[0.98] flex items-center gap-3"
             >
               Submit for Verification
             </button>

@@ -53,16 +53,16 @@ const CheckOut = () => {
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-6">
-          <Info size={40} className="text-gray-400" />
+        <div className="w-20 h-20 bg-tint rounded-full flex items-center justify-center mb-6">
+          <Info size={40} className="text-muted" />
         </div>
-        <h1 className="text-2xl font-black text-[#050F2A] mb-2">No Booking Data</h1>
-        <p className="text-gray-500 mb-8 max-w-md">
+        <h1 className="text-2xl font-bold text-navy mb-2">No Booking Data</h1>
+        <p className="text-muted mb-8 max-w-md">
           It seems like you reached this page directly. Please go back to the product details to start a booking.
         </p>
         <Link 
           to="/" 
-          className="bg-[#050F2A] text-white font-bold py-3 px-8 rounded-xl hover:opacity-90 transition-opacity"
+          className="bg-navy text-white font-bold py-3 px-8 rounded-xl hover:opacity-90 transition-opacity"
         >
           Back to Home
         </Link>
@@ -111,17 +111,17 @@ const CheckOut = () => {
   const mainImage = getImageUrl(product.images?.[0]?.image_url);
 
   return (
-    <div className="min-h-screen bg-[#FBFBFE] pb-20">
+    <div className="min-h-screen bg-surface pb-20">
       {/* Header */}
-      <div className="bg-white border-b border-gray-100 sticky top-0 z-40">
+      <div className="bg-white border-b border-line sticky top-0 z-40">
         <div className="max-w-[1100px] mx-auto px-6 py-4 flex items-center gap-4">
           <button 
             onClick={() => navigate(-1)}
-            className="p-2 hover:bg-gray-50 rounded-full transition-colors"
+            className="p-2 hover:bg-surface rounded-full transition-colors"
           >
-            <ChevronLeft size={24} className="text-[#050F2A]" />
+            <ChevronLeft size={24} className="text-navy" />
           </button>
-          <h1 className="text-xl font-black text-[#050F2A]">Confirm and Pay</h1>
+          <h1 className="text-xl font-bold text-navy">Confirm and Pay</h1>
         </div>
       </div>
 
@@ -131,19 +131,19 @@ const CheckOut = () => {
           <div className="flex-1 space-y-8">
             {/* Trip Details */}
             <section>
-              <h2 className="text-2xl font-black text-[#050F2A] mb-6">Your Rental</h2>
+              <h2 className="text-2xl font-bold text-navy mb-6">Your Rental</h2>
               
               <div className="space-y-6">
                 {/* Dates */}
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="font-bold text-[#050F2A] mb-1">Dates</h3>
-                    <p className="text-gray-500 text-[15px]">
+                    <h3 className="font-bold text-navy mb-1">Dates</h3>
+                    <p className="text-muted text-sm">
                       {formatDate(rentalDates.start)} 
                       {rentalDates.end && ` - ${formatDate(rentalDates.end)}`}
                     </p>
                   </div>
-                  <button onClick={() => navigate(-1)} className="text-[#050F2A] font-bold text-sm underline hover:text-gray-600">
+                  <button onClick={() => navigate(-1)} className="text-navy font-bold text-sm underline hover:text-gray-600">
                     Edit
                   </button>
                 </div>
@@ -152,12 +152,12 @@ const CheckOut = () => {
                 {rentalType === "hourly" && (
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-bold text-[#050F2A] mb-1">Time</h3>
-                      <p className="text-gray-500 text-[15px]">
+                      <h3 className="font-bold text-navy mb-1">Time</h3>
+                      <p className="text-muted text-sm">
                         Pick-up: {pickupTime} • Return: {returnTime}
                       </p>
                     </div>
-                    <button onClick={() => navigate(-1)} className="text-[#050F2A] font-bold text-sm underline hover:text-gray-600">
+                    <button onClick={() => navigate(-1)} className="text-navy font-bold text-sm underline hover:text-gray-600">
                       Edit
                     </button>
                   </div>
@@ -166,8 +166,8 @@ const CheckOut = () => {
                 {/* Rental Type */}
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="font-bold text-[#050F2A] mb-1">Rental Type</h3>
-                    <p className="text-gray-500 text-[15px] capitalize">
+                    <h3 className="font-bold text-navy mb-1">Rental Type</h3>
+                    <p className="text-muted text-sm capitalize">
                       {rentalType}
                     </p>
                   </div>
@@ -175,23 +175,23 @@ const CheckOut = () => {
               </div>
             </section>
 
-            <hr className="border-gray-100" />
+            <hr className="border-line" />
 
             {/* Payment Method */}
             <section>
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-black text-[#050F2A]">Payment Method</h2>
+                <h2 className="text-2xl font-bold text-navy">Payment Method</h2>
               </div>
               
-              <div className="bg-white border border-gray-200 rounded-2xl p-6 flex items-center gap-4 shadow-sm">
-                <div className="w-12 h-12 bg-[#F8FAFC] rounded-xl flex items-center justify-center text-[#050F2A]">
-                  <Wallet size={24} className="text-[#A78BFA]" />
+              <div className="bg-white border border-line rounded-2xl p-6 flex items-center gap-4 shadow-sm">
+                <div className="w-12 h-12 bg-surface rounded-xl flex items-center justify-center text-navy">
+                  <Wallet size={24} className="text-violet-deep" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#050F2A]">
+                  <h4 className="font-bold text-navy">
                     Rently Wallet Balance
                   </h4>
-                  <p className="text-sm text-gray-500">Funds will be held in escrow until rental is complete</p>
+                  <p className="text-sm text-muted">Funds will be held in escrow until rental is complete</p>
                 </div>
                 <div className="ml-auto">
                   <CheckCircle2 size={20} className="text-green-500" />
@@ -199,7 +199,7 @@ const CheckOut = () => {
               </div>
             </section>
 
-            <hr className="border-gray-100" />
+            <hr className="border-line" />
             
             {/* Seller info & Safety */}
             <section className="bg-blue-50/50 rounded-2xl p-6 border border-blue-100">
@@ -208,8 +208,8 @@ const CheckOut = () => {
                   <ShieldCheck size={28} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#050F2A] mb-1">Rently Protection</h4>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <h4 className="font-bold text-navy mb-1">Rently Protection</h4>
+                  <p className="text-sm text-muted leading-relaxed">
                     We're here for you. Every rental includes support and protection against unexpected issues. 
                     The seller will review your request and confirm within 24 hours.
                   </p>
@@ -242,10 +242,10 @@ const CheckOut = () => {
 
           {/* Right Column: Price Summary Card */}
           <div className="w-full lg:w-[400px]">
-            <div className="bg-white border border-gray-200 rounded-3xl p-8 shadow-xl shadow-gray-200/50 sticky top-28">
+            <div className="bg-white border border-line rounded-3xl p-8 shadow-xl sticky top-28">
               {/* Product Info */}
               <div className="flex gap-4 mb-8">
-                <div className="w-24 h-24 bg-[#F8FAFC] rounded-xl overflow-hidden flex-shrink-0 border border-gray-100 p-2">
+                <div className="w-24 h-24 bg-surface rounded-xl overflow-hidden flex-shrink-0 border border-line p-2">
                   <img 
                     src={mainImage} 
                     alt={product.name} 
@@ -253,43 +253,43 @@ const CheckOut = () => {
                   />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                  <p className="text-xs font-bold text-muted first-letter:uppercase mb-1">
                     {product.category_name}
                   </p>
-                  <h3 className="font-black text-[#050F2A] leading-tight">
+                  <h3 className="font-bold text-navy leading-tight">
                     {product.name}
                   </h3>
                   <div className="flex items-center gap-1 mt-1">
-                    <MapPin size={12} className="text-gray-400" />
-                    <span className="text-[12px] text-gray-500">{product.location}</span>
+                    <MapPin size={12} className="text-muted" />
+                    <span className="text-xs text-muted">{product.location}</span>
                   </div>
                 </div>
               </div>
 
-              <hr className="border-gray-100 mb-6" />
+              <hr className="border-line mb-6" />
 
               {/* Price Breakdown */}
-              <h4 className="text-lg font-black text-[#050F2A] mb-4">Price details</h4>
+              <h4 className="text-lg font-bold text-navy mb-4">Price details</h4>
               <div className="space-y-4 mb-8">
-                <div className="flex justify-between text-[15px]">
-                  <span className="text-gray-500">Rental Fee ({rentalType})</span>
-                  <span className="font-bold text-[#050F2A]">{totalPrice} EGP</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted">Rental Fee ({rentalType})</span>
+                  <span className="font-bold text-navy">{totalPrice} EGP</span>
                 </div>
-                <div className="flex justify-between text-[15px]">
-                  <span className="text-gray-500 underline decoration-dotted">Service fee</span>
-                  <span className="font-bold text-[#050F2A]">0 EGP</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted underline decoration-dotted">Service fee</span>
+                  <span className="font-bold text-navy">0 EGP</span>
                 </div>
-                <div className="flex justify-between text-[15px]">
-                  <span className="text-gray-500 underline decoration-dotted">Security deposit</span>
-                  <span className="font-bold text-[#050F2A]">{product.deposit_amount || 0} EGP</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted underline decoration-dotted">Security deposit</span>
+                  <span className="font-bold text-navy">{product.deposit_amount || 0} EGP</span>
                 </div>
               </div>
 
-              <hr className="border-gray-100 mb-6" />
+              <hr className="border-line mb-6" />
 
               <div className="flex justify-between items-center mb-8">
-                <span className="text-lg font-black text-[#050F2A]">Total (EGP)</span>
-                <span className="text-2xl font-black text-[#050F2A]">
+                <span className="text-lg font-bold text-navy">Total (EGP)</span>
+                <span className="text-2xl font-bold text-navy">
                   {totalAmount} EGP
                 </span>
               </div>
@@ -298,10 +298,10 @@ const CheckOut = () => {
               <button
                 onClick={handleConfirmBooking}
                 disabled={isSubmitting || (walletBalance !== null && !hasEnoughBalance)}
-                className={`w-full font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] ${
+                className={`w-full font-bold py-4 rounded-2xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] ${
                   isSubmitting || (walletBalance !== null && !hasEnoughBalance)
-                    ? "bg-gray-200 text-gray-400 cursor-not-allowed" 
-                    : "bg-[#050F2A] text-white hover:opacity-90 shadow-lg"
+                    ? "bg-gray-200 text-muted cursor-not-allowed" 
+                    : "bg-navy text-white hover:opacity-90 shadow-lg"
                 }`}
               >
                 {isSubmitting ? (
@@ -317,7 +317,7 @@ const CheckOut = () => {
                 )}
               </button>
 
-              <p className="text-center text-[12px] text-gray-400 mt-6 px-4">
+              <p className="text-center text-xs text-muted mt-6 px-4">
                 By clicking the button above, you agree to our <span className="underline cursor-pointer">Terms of Service</span> and <span className="underline cursor-pointer">Rental Policy</span>.
               </p>
             </div>

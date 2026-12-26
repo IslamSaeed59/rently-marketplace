@@ -29,10 +29,10 @@ const TermsOfUse = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50/30 font-sans pb-20">
+    <div className="min-h-screen bg-surface font-sans pb-20">
       <div className="max-w-4xl mx-auto px-6 pt-8">
         {/* Breadcrumb */}
-        <div className="flex items-center text-[12px] text-gray-500 mb-10 font-medium tracking-wide">
+        <div className="flex items-center text-xs text-muted mb-10 font-medium">
           <Link to="/" className="hover:text-gray-900 transition-colors">
             Home
           </Link>
@@ -41,28 +41,28 @@ const TermsOfUse = () => {
         </div>
 
         {/* Header */}
-        <div className="bg-[#0F172A] rounded-3xl p-10 mb-8 overflow-hidden relative group">
+        <div className="bg-navy rounded-3xl p-10 mb-8 overflow-hidden relative group">
            <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full -ml-16 -mb-16 transition-transform group-hover:scale-110"></div>
            <div className="relative z-10">
               <div className="w-12 h-12 bg-white/10 text-white rounded-xl flex items-center justify-center mb-6 border border-white/10">
                  <FileText size={24} />
               </div>
-              <h1 className="text-3xl lg:text-4xl font-black text-white mb-4">Terms Of Use</h1>
-              <p className="text-gray-400 font-medium">Last Updated: {lastUpdated}</p>
+              <h1 className="text-3xl lg:text-4xl font-bold text-white mb-4">Terms Of Use</h1>
+              <p className="text-muted font-medium">Last Updated: {lastUpdated}</p>
            </div>
         </div>
 
         {/* Content */}
-        <div className="bg-white rounded-3xl p-10 border border-gray-100 shadow-sm space-y-12">
+        <div className="bg-white rounded-3xl p-10 border border-line shadow-sm space-y-12">
            {sections.map((section, idx) => (
              <div key={idx} className="space-y-4">
-                <h2 className="text-xl font-bold text-[#0F172A] flex items-center gap-3">
-                   <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-[#0F172A] text-xs font-black">
+                <h2 className="text-xl font-bold text-navy flex items-center gap-3">
+                   <div className="w-8 h-8 bg-tint rounded-lg flex items-center justify-center text-navy text-xs font-bold">
                       {idx + 1}
                    </div>
                    {section.title}
                 </h2>
-                <p className="text-gray-600 leading-relaxed font-medium text-[15px] pl-11">
+                <p className="text-muted leading-relaxed font-medium text-sm pl-11">
                    {section.content}
                 </p>
              </div>
@@ -81,12 +81,12 @@ const TermsOfUse = () => {
               </div>
            </div>
 
-           <div className="pt-10 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-2 text-gray-500 text-sm font-medium">
+           <div className="pt-10 border-t border-line flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex items-center gap-2 text-muted text-sm font-medium">
                  <Info size={16} />
                  <span>Need clarification on any of these terms?</span>
               </div>
-              <Link to="/contact" className="text-[#0F172A] font-bold text-sm hover:underline">
+              <Link to="/contact" className="text-navy font-bold text-sm hover:underline">
                  Contact Support
               </Link>
            </div>

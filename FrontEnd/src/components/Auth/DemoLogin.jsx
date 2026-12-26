@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ChevronRight, LayoutDashboard, PackageOpen, ShoppingBag } from "lucide-react";
 import { toast } from "react-toastify";
 import { demoLogin } from "../../server/Api";
 import { homePathFor, saveSession } from "../../server/session";
 
 const ACCOUNTS = [
-  { id: "renter", label: "Renter" },
-  { id: "owner", label: "Owner" },
-  { id: "admin", label: "Admin (view only)" },
+  { id: "renter", label: "Renter", text: "Book an item and pay", icon: ShoppingBag },
+  { id: "owner", label: "Owner", text: "Accept requests and earn", icon: PackageOpen },
+  { id: "admin", label: "Admin", text: "Look around the dashboard, view only", icon: LayoutDashboard },
 ];
 
 const DemoLogin = () => {
@@ -27,22 +28,27 @@ const DemoLogin = () => {
   };
 
   return (
-    <div className="border border-white/15 bg-white/5 rounded-xl p-4 mb-10">
-      <p className="text-sm font-semibold">Try the demo without signing up</p>
-      <div className="flex flex-wrap gap-2 mt-3">
-        {ACCOUNTS.map(({ id, label }) => (
+    <section aria-label="Demo accounts">
+      <h2 className="mb-3 font-semibold">Try it without signing up</h2>
+      <div className="space-y-2">
+        {ACCOUNTS.map(({ id, label, text, icon: Icon }) => (
           <button
             key={id}
             type="button"
             disabled={loading !== null}
             onClick={() => handleLogin(id)}
-            className="border border-[#B1A1FF] text-[#B1A1FF] text-sm font-semibold py-2 px-4 rounded hover:bg-[#B1A1FF] hover:text-black transition-colors disabled:opacity-50"
+            className="flex w-full items-center gap-4 border border-white/20 bg-white/5 px-4 py-3 text-left transition-colors hover:border-violet disabled:opacity-50"
           >
-            {loading === id ? "Opening..." : label}
+            <Icon size={20} className="shrink-0 text-violet" aria-hidden="true" />
+            <span className="flex-1">
+              <span className="block font-semibold">{loading === id ? "Opening..." : label}</span>
+              <span className="block text-sm text-slate-300">{text}</span>
+            </span>
+            <ChevronRight size={18} className="shrink-0 text-slate-300" aria-hidden="true" />
           </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

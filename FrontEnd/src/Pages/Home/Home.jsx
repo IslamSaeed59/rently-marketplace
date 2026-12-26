@@ -1,18 +1,15 @@
-import React from "react";
 import Hero from "../../components/Home/Hero";
 import Categories from "../../components/Home/Categories";
-import MostSearched from "../../components/Home/MostSearched";
-import OurProducts from "../../components/Home/OurProducts";
+import FeaturedProducts from "../../components/Home/FeaturedProducts";
+import HowItWorks from "../../components/Home/HowItWorks";
 
-const Home = () => {
-  return (
-    <>
-      <Hero />
-      <Categories />
-      <MostSearched />
-      <OurProducts />
-    </>
-  );
-};
+const Home = () => (
+  <>
+    <Hero />
+    <Categories />
+    <FeaturedProducts />
+    <HowItWorks />
+  </>
+);
 
 export default Home;

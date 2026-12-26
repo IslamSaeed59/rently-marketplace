@@ -1,15 +1,15 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  Search,
   Menu,
   X,
   LogOut,
   Home,
   Phone,
   Info,
+  LayoutGrid,
+  Plus,
   ChevronRight,
-  ShoppingCart,
   User,
   Bell,
   ShieldCheck,
@@ -100,10 +100,10 @@ const Navbar = () => {
   };
 
   return (
-    <header className="w-full sticky top-0 z-[100] shadow-sm">
+    <header className="on-navy w-full sticky top-0 z-[100]">
       {/* Main Navigation Bar */}
-      <nav className="w-full bg-[#050F2A]">
-        <div className="container mx-auto px-4 lg:px-8 h-[76px] flex justify-between items-center gap-8">
+      <nav className="w-full bg-navy">
+        <div className="page h-[76px] flex justify-between items-center gap-8">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
             <Link to="/" className="block">
@@ -119,6 +119,7 @@ const Navbar = () => {
           <ul className="hidden lg:flex gap-7 ml-2">
             {[
               { label: "Home", href: "/" },
+              { label: "Browse", href: "/search" },
               { label: "Contact", href: "/contact" },
               { label: "About", href: "/about" },
               ...(isAdmin ? [{ label: "Admin", href: "/admin" }] : []),
@@ -126,7 +127,7 @@ const Navbar = () => {
               <li key={label}>
                 <Link
                   to={href}
-                  className="text-[14px] font-medium no-underline text-white/85 hover:text-white transition-all duration-[220ms] ease-[cubic-bezier(.4,0,.2,1)]"
+                  className="text-sm font-medium no-underline text-white/85 hover:text-white transition-all duration-[220ms] ease-[cubic-bezier(.4,0,.2,1)]"
                 >
                   {label}
                 </Link>
@@ -134,39 +135,39 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* Search Bar */}
-          <div className="hidden lg:flex flex-1 max-w-[340px] ml-auto relative"></div>
-
           {/* Desktop Right Side (Auth & Actions) */}
-          <div className="hidden lg:flex items-center gap-5 ml-3">
+          <div className="hidden lg:flex items-center gap-1 ml-auto">
             {isLoggedIn ? (
               <>
                 <Link
                   to="/chat"
-                  className="flex text-white/80 hover:text-white transition-all duration-[220ms] ease-[cubic-bezier(.4,0,.2,1)] relative"
-                  title="Messages"
+                  className="relative flex h-11 w-11 items-center justify-center text-white/80 hover:text-white"
+                  aria-label={unreadCount > 0 ? `Messages, ${unreadCount} unread` : "Messages"}
                 >
                   <MessageSquare size={18} />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-[#050F2A]">
+                    <span className="absolute top-0.5 right-0.5 bg-red-600 text-white text-xs font-bold h-5 min-w-5 px-1 flex items-center justify-center rounded-full">
                       {unreadCount}
                     </span>
                   )}
                 </Link>
                 <Link
                   to="/profile"
-                  className="flex text-white/80 hover:text-white transition-all duration-[220ms] ease-[cubic-bezier(.4,0,.2,1)]"
+                  aria-label="Your profile"
+                  className="flex h-11 w-11 items-center justify-center text-white/80 hover:text-white"
                 >
                   <User size={18} />
                 </Link>
                 <div className="relative">
                   <button
                     onClick={() => setShowNotifs(!showNotifs)}
-                    className={`flex transition-all duration-[220ms] ${showNotifs ? "text-white" : "text-white/80 hover:text-white"}`}
+                    aria-label="Notifications"
+                    aria-expanded={showNotifs}
+                    className={`relative flex h-11 w-11 items-center justify-center ${showNotifs ? "text-white" : "text-white/80 hover:text-white"}`}
                   >
                     <Bell size={18} />
                     {notifications.filter(n => !n.is_read).length > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-[#B8A0FF] text-[#050F2A] text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-[#050F2A]">
+                      <span className="absolute top-0.5 right-0.5 bg-violet text-navy text-xs font-bold h-5 min-w-5 px-1 flex items-center justify-center rounded-full">
                         {notifications.filter(n => !n.is_read).length}
                       </span>
                     )}
@@ -177,20 +178,21 @@ const Navbar = () => {
                     <>
                       <div className="fixed inset-0 z-40" onClick={() => setShowNotifs(false)}></div>
                       <div className="absolute right-0 mt-4 w-80 bg-white rounded-2xl shadow-2xl z-50 overflow-hidden border border-gray-100 animate-in fade-in slide-in-from-top-2">
-                        <div className="p-4 bg-[#050F2A] text-white flex justify-between items-center">
+                        <div className="p-4 bg-navy text-white flex justify-between items-center">
                           <h3 className="font-bold text-sm">Notifications</h3>
-                          <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-widest font-bold">New</span>
+                          
                         </div>
                         <div className="max-h-96 overflow-y-auto">
                           {notifications.length === 0 ? (
-                            <div className="p-8 text-center text-gray-400">
+                            <div className="p-8 text-center text-muted">
                               <Bell size={32} className="mx-auto mb-2 opacity-20" />
                               <p className="text-sm">No notifications yet</p>
                             </div>
                           ) : (
                             notifications.slice(0, 5).map((notif) => (
-                              <div 
-                                key={notif.id || Math.random()} 
+                              <button
+                                type="button"
+                                key={notif.id || notif.created_at} 
                                 onClick={async () => {
                                   if (!notif.is_read && notif.id) {
                                     await markAsRead(notif.id);
@@ -203,31 +205,31 @@ const Navbar = () => {
                                   if (notif.type === 'rental_request') navigate('/profile/booking-requests');
                                   else if (notif.type.startsWith('request_')) navigate('/profile/my-rentals');
                                 }}
-                                className={`p-4 border-b border-gray-50 hover:bg-gray-50 cursor-pointer transition-colors flex gap-3 ${!notif.is_read ? 'bg-blue-50/40' : 'bg-white'}`}
+                                className={`p-4 border-b border-gray-50 hover:bg-gray-50 w-full text-left transition-colors flex gap-3 ${!notif.is_read ? 'bg-tint' : 'bg-white'}`}
                               >
                                 <div className="w-10 h-10 rounded-full bg-gray-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
                                   {notif.sender_image ? (
-                                    <img src={getImageUrl(notif.sender_image)} className="w-full h-full object-cover" />
+                                    <img src={getImageUrl(notif.sender_image)} alt="" className="w-full h-full object-cover" />
                                   ) : (
-                                    <User size={16} className="text-gray-400" />
+                                    <User size={16} className="text-muted" />
                                   )}
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                  <p className="text-[13px] text-[#050F2A] leading-snug mb-1">
+                                  <p className="text-sm text-navy leading-snug mb-1">
                                     <span className="font-bold">{notif.sender_name}</span> {notif.message}
                                   </p>
-                                  <span className="text-[10px] text-gray-400">
-                                    {new Date(notif.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                  <span className="text-xs text-muted">
+                                    {new Date(notif.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                                   </span>
                                 </div>
-                                {!notif.is_read && <div className="w-2 h-2 bg-[#B8A0FF] rounded-full self-center"></div>}
-                              </div>
+                                {!notif.is_read && <div className="w-2 h-2 bg-violet rounded-full self-center"></div>}
+                              </button>
                             ))
                           )}
                         </div>
                         {notifications.length > 0 && (
                           <button 
-                            className="w-full py-3 text-center text-[12px] font-bold text-[#050F2A] bg-gray-50 hover:bg-gray-100 transition-colors"
+                            className="w-full py-3 text-center text-xs font-bold text-navy bg-gray-50 hover:bg-gray-100 transition-colors"
                             onClick={() => {
                               // Link to a full notifications page if needed
                               setShowNotifs(false);
@@ -244,47 +246,48 @@ const Navbar = () => {
                 <div className="w-[1px] h-4 bg-white/20 mx-1"></div>
                 <button
                   onClick={handleLogout}
-                  title="Log Out"
-                  className="flex text-white/80 hover:text-red-400 transition-all duration-[220ms] ease-[cubic-bezier(.4,0,.2,1)]"
+                  aria-label="Log out"
+                  className="flex h-11 w-11 items-center justify-center text-white/80 hover:text-white"
                 >
                   <LogOut size={18} />
                 </button>
 
                 <button
                   onClick={() => navigate("/products/create")}
-                  className="ml-2 bg-[#B8A0FF] text-[#050F2A] px-5 py-2 rounded-[24px] text-[13px] font-bold hover:opacity-90 transition-all shadow-sm active:scale-95"
+                  className="ml-2 bg-violet text-navy px-5 py-2 rounded-2xl text-sm font-bold hover:opacity-90 transition-all shadow-sm active:scale-95"
                 >
-                  Add Products
+                  List an item
                 </button>
               </>
             ) : (
               <div className="flex items-center gap-4">
                 <Link
                   to="/login"
-                  className="text-[14px] font-medium text-white/85 hover:text-white transition-colors"
+                  className="text-sm font-medium text-white/85 hover:text-white transition-colors"
                 >
-                  Login
+                  Log in
                 </Link>
                 <Link
                   to="/signup"
-                  className="bg-white text-[#050F2A] px-5 py-2 rounded-[24px] text-[13px] font-bold hover:bg-gray-100 transition-all shadow-sm"
+                  className="bg-white text-navy px-5 py-2 rounded-2xl text-sm font-bold hover:bg-gray-100 transition-all shadow-sm"
                 >
-                  Sign Up
+                  Sign up
                 </Link>
               </div>
             )}
           </div>
 
           {/* Mobile Hamburger Button */}
-          <div className="lg:hidden flex items-center gap-4 ml-auto">
+          <div className="lg:hidden flex items-center ml-auto">
             {isLoggedIn && (
-              <Link to="/profile" className="text-white/80 hover:text-white">
+              <Link to="/profile" aria-label="Your profile" className="flex h-11 w-11 items-center justify-center text-white/80 hover:text-white">
                 <User size={20} />
               </Link>
             )}
             <button
               onClick={() => setIsOpen(true)}
-              className="text-white/80 hover:text-white transition-colors active:scale-95"
+              aria-label="Open the menu"
+              className="flex h-11 w-11 items-center justify-center text-white/80 hover:text-white transition-colors active:scale-95"
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -303,8 +306,8 @@ const Navbar = () => {
 
       {/* Drawer Panel */}
       <div
-        className={`lg:hidden fixed top-0 right-0 z-[70] h-screen w-[88%] max-w-[400px] bg-[#050F2A] shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`lg:hidden fixed top-0 right-0 z-[70] h-screen w-[88%] max-w-[400px] bg-navy shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
+          isOpen ? "translate-x-0" : "translate-x-full invisible"
         }`}
       >
         {/* Drawer Header */}
@@ -312,7 +315,8 @@ const Navbar = () => {
           <img src="/LOOGO.png" alt="Logo" className="h-30 w-auto" />
           <button
             onClick={() => setIsOpen(false)}
-            className="p-2 bg-white/5 hover:bg-white/10 rounded-full transition-colors"
+            aria-label="Close the menu"
+            className="p-2.5 bg-white/5 hover:bg-white/10 rounded-full transition-colors"
           >
             <X className="w-6 h-6 text-white/80" />
           </button>
@@ -351,6 +355,30 @@ const Navbar = () => {
             <ChevronRight className="w-5 h-5 text-white/40 group-hover:text-white/80 transition-colors" />
           </Link>
           <Link
+            to="/search"
+            className="flex items-center justify-between px-4 py-4 text-white/85 hover:bg-white/10 hover:text-white rounded-2xl transition-colors group"
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="flex items-center gap-4 font-semibold text-base">
+              <LayoutGrid className="w-5 h-5 text-white/60 group-hover:text-white" />
+              Browse
+            </div>
+            <ChevronRight className="w-5 h-5 text-white/40 group-hover:text-white/80 transition-colors" />
+          </Link>
+          {isLoggedIn && (
+          <Link
+            to="/products/create"
+            className="flex items-center justify-between px-4 py-4 text-white/85 hover:bg-white/10 hover:text-white rounded-2xl transition-colors group"
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="flex items-center gap-4 font-semibold text-base">
+              <Plus className="w-5 h-5 text-white/60 group-hover:text-white" />
+              List an item
+            </div>
+            <ChevronRight className="w-5 h-5 text-white/40 group-hover:text-white/80 transition-colors" />
+          </Link>
+          )}
+          <Link
             to="/contact"
             className="flex items-center justify-between px-4 py-4 text-white/85 hover:bg-white/10 hover:text-white rounded-2xl transition-colors group"
             onClick={() => setIsOpen(false)}
@@ -384,7 +412,7 @@ const Navbar = () => {
               </div>
               <div className="flex items-center gap-2">
                 {unreadCount > 0 && (
-                  <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                     {unreadCount}
                   </span>
                 )}
@@ -396,7 +424,7 @@ const Navbar = () => {
           {isAdmin && (
             <Link
               to="/admin"
-              className="flex items-center justify-between px-4 py-4 text-[#A78BFA] hover:bg-white/10 rounded-2xl transition-colors group"
+              className="flex items-center justify-between px-4 py-4 text-violet hover:bg-white/10 rounded-2xl transition-colors group"
               onClick={() => setIsOpen(false)}
             >
               <div className="flex items-center gap-4 font-bold text-base">
@@ -409,14 +437,14 @@ const Navbar = () => {
         </nav>
 
         {/* Bottom Action Buttons */}
-        <div className="flex-shrink-0 px-4 py-5 border-t border-white/10 bg-[#050F2A]">
+        <div className="flex-shrink-0 px-4 py-5 border-t border-white/10 bg-navy">
           {isLoggedIn ? (
             <button
               onClick={handleLogout}
               className="w-full flex items-center justify-center gap-3 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white py-4 rounded-xl font-bold text-base transition-all active:scale-95 border border-red-500/20"
             >
               <LogOut className="w-5 h-5" />
-              Logout
+              Log out
             </button>
           ) : (
             <div className="flex flex-col gap-3">
@@ -425,14 +453,14 @@ const Navbar = () => {
                 className="flex items-center justify-center py-4 bg-white/10 text-white hover:bg-white/20 rounded-xl font-bold transition-all active:scale-95 border border-white/10"
                 onClick={() => setIsOpen(false)}
               >
-                Login
+                Log in
               </Link>
               <Link
                 to="/signup"
-                className="flex items-center justify-center py-4 bg-white text-[#050F2A] hover:bg-gray-100 rounded-xl font-bold shadow-md transition-all active:scale-95"
+                className="flex items-center justify-center py-4 bg-white text-navy hover:bg-gray-100 rounded-xl font-bold shadow-md transition-all active:scale-95"
                 onClick={() => setIsOpen(false)}
               >
-                Sign Up
+                Sign up
               </Link>
             </div>
           )}

@@ -87,7 +87,7 @@ const ProfileIndex = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[80vh]">
-        <Loader2 className="w-12 h-12 animate-spin text-[#0F172A]" />
+        <Loader2 className="w-12 h-12 animate-spin text-navy" />
       </div>
     );
   }
@@ -97,7 +97,7 @@ const ProfileIndex = () => {
       <div className="max-w-2xl mx-auto flex flex-col items-center">
         {/* Profile Info */}
         <div className="flex flex-col items-center mb-10">
-          <div className="w-[140px] h-[140px] rounded-full bg-[#526077] flex items-center justify-center overflow-hidden shadow-sm mb-5">
+          <div className="w-[140px] h-[140px] rounded-full bg-muted flex items-center justify-center overflow-hidden shadow-sm mb-5">
             {profile?.profile_image ? (
               <img
                 src={profile.profile_image}
@@ -112,10 +112,10 @@ const ProfileIndex = () => {
               />
             )}
           </div>
-          <h1 className="text-[26px] font-bold text-[#0F172A] tracking-tight mb-1">
+          <h1 className="text-2xl font-bold text-navy tracking-tight mb-1">
             {profile?.Firstname || "Your"} {profile?.LastName || "Name"}
           </h1>
-          <p className="text-[15px] text-[#334155] font-semibold">
+          <p className="text-sm text-muted font-semibold">
             {profile?.Email || "email@example.com"}
           </p>
         </div>
@@ -128,24 +128,24 @@ const ProfileIndex = () => {
               <Link
                 key={index}
                 to={item.path}
-                className="flex items-center justify-between py-5 border-b-[1.5px] border-gray-200 hover:border-transparent hover:bg-white hover:-translate-y-1 hover:-translate-x-1 hover:shadow-lg rounded-xl transition-all duration-300 ease-out px-4 group"
+                className="flex items-center justify-between py-5 border-b-[1.5px] border-line hover:border-transparent hover:bg-white hover:-translate-y-1 hover:-translate-x-1 hover:shadow-lg rounded-xl transition-all duration-300 ease-out px-4 group"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-full bg-[#0F172A] flex items-center justify-center shadow-sm">
+                  <div className="w-11 h-11 rounded-full bg-navy flex items-center justify-center shadow-sm">
                     {item.icon}
                   </div>
                   <div>
-                    <h3 className="text-[15px] font-extrabold text-[#0F172A] mb-0.5">
+                    <h3 className="text-sm font-bold text-navy mb-0.5">
                       {item.title}
                     </h3>
-                    <p className="text-[13px] text-gray-400 font-medium">
+                    <p className="text-sm text-muted font-medium">
                       {item.description}
                     </p>
                   </div>
                 </div>
                 <ChevronRight
                   size={18}
-                  className="text-gray-400 group-hover:text-gray-700 transition-colors"
+                  className="text-muted group-hover:text-gray-700 transition-colors"
                 />
               </Link>
             ))}
@@ -165,7 +165,7 @@ const ProfileIndex = () => {
                 strokeWidth={2.5}
               />
             </div>
-            <span className="text-[15px] font-bold text-red-500">Log Out</span>
+            <span className="text-sm font-bold text-red-500">Log Out</span>
           </button>
         </div>
       </div>

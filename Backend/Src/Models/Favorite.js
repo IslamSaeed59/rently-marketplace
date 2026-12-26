@@ -19,14 +19,21 @@ const Favorite = {
 
   findByUserId: async (userId) => {
     const [rows] = await pool.query(
-      `SELECT f.*, p.name, p.description, p.location, p.price_per_day, p.price_per_hour, 
-       (SELECT image_url FROM product_images WHERE product_id = p.id LIMIT 1) as main_image
+      `SELECT f.*, p.name, p.description, p.location, p.is_available,
+       p.price_per_hour, p.price_per_day, p.price_per_week, p.price_per_month,
+       (SELECT image_url FROM product_images WHERE product_id = p.id ORDER BY is_primary DESC, sort_order LIMIT 1) as main_image,
+       (SELECT ROUND(AVG(r.rating), 1) FROM product_reviews r WHERE r.product_id = p.id) AS rating_avg,
+       (SELECT COUNT(*) FROM product_reviews r WHERE r.product_id = p.id) AS rating_count
        FROM favorites f
        JOIN products p ON f.product_id = p.id
        WHERE f.user_id = ?`,
       [userId]
     );
-    return rows;
+    return rows.map((row) => ({
+      ...row,
+      rating_avg: row.rating_avg === null ? null : Number(row.rating_avg),
+      rating_count: Number(row.rating_count),
+    }));
   },
 
   isFavorite: async (userId, productId) => {

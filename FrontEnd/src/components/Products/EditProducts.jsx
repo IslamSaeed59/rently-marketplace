@@ -156,21 +156,21 @@ const EditProducts = () => {
     );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-surface">
       <main className="flex-1 py-10 px-20 max-w-[960px] mx-auto w-full">
         <button
           onClick={handleNavigation}
-          className="flex items-center gap-2 text-[#64748B] hover:text-[#050F2A] mb-6 transition-colors"
+          className="flex items-center gap-2 text-muted hover:text-navy mb-6 transition-colors"
         >
           <ArrowLeft size={18} />
           <span>Back to Inventory</span>
         </button>
 
-        <h1 className="text-2xl font-bold mb-8 text-[#050F2A]">Edit Product</h1>
+        <h1 className="text-2xl font-bold mb-8 text-navy">Edit Product</h1>
 
         {/* Drop Zone */}
         <div
-          className="border-2 border-dashed rounded-[16px] text-center cursor-pointer mb-6 px-10 py-12 transition-all duration-[220ms] hover:border-[#6366F1]"
+          className="border-2 border-dashed rounded-2xl text-center cursor-pointer mb-6 px-10 py-12 transition-all duration-[220ms] hover:border-violet-deep"
           style={{
             borderColor: "#6366F1",
             background: "rgba(99, 102, 241, 0.04)",
@@ -183,10 +183,10 @@ const EditProducts = () => {
           >
             <CloudUpload size={24} />
           </div>
-          <h3 className="text-[16px] font-semibold mb-1 text-[#050F2A]">
+          <h3 className="text-base font-semibold mb-1 text-navy">
             Drag and drop your photos here
           </h3>
-          <p className="text-[13px] text-[#64748B]">
+          <p className="text-sm text-muted">
             Or click to browse files (Up to 10 images)
           </p>
           <input
@@ -204,7 +204,7 @@ const EditProducts = () => {
           {images.map((img, i) => (
             <div
               key={i}
-              className="relative group w-[100px] h-[100px] rounded-[12px] border-2 flex items-center justify-center overflow-hidden"
+              className="relative group w-[100px] h-[100px] rounded-lg border-2 flex items-center justify-center overflow-hidden"
               style={{
                 background: "rgba(99, 102, 241, 0.1)",
                 borderColor: "rgba(99, 102, 241, 0.2)",
@@ -229,7 +229,7 @@ const EditProducts = () => {
           {images.length < 10 && (
             <button
               onClick={() => fileInputRef.current.click()}
-              className="w-[100px] h-[100px] rounded-[12px] border-2 border-dashed flex items-center justify-center text-[22px] cursor-pointer bg-white transition-all duration-[220ms] hover:border-[#6366F1] hover:text-[#4F46E5]"
+              className="w-[100px] h-[100px] rounded-lg border-2 border-dashed flex items-center justify-center text-xl cursor-pointer bg-white transition-all duration-[220ms] hover:border-violet-deep hover:text-violet-deep"
               style={{ borderColor: "#CBD5E1", color: "#64748B" }}
             >
               <Plus size={24} />
@@ -239,12 +239,12 @@ const EditProducts = () => {
 
         {/* Form Section */}
         <div
-          className="bg-white rounded-[16px] px-10 py-8 mb-8"
+          className="bg-white rounded-2xl px-10 py-8 mb-8"
           style={{ boxShadow: "0 4px 20px rgba(0,0,0,0.05)" }}
         >
           <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-[14px] font-semibold mb-2 text-[#334155]">
+              <label className="block text-sm font-semibold mb-2 text-muted">
                 Product Title
               </label>
               <input
@@ -252,18 +252,18 @@ const EditProducts = () => {
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 rounded-[12px] border border-[#E2E8F0] focus:border-[#6366F1] outline-none transition-all"
+                className="w-full px-4 py-3 rounded-lg border border-line focus:border-violet-deep outline-none transition-all"
               />
             </div>
             <div>
-              <label className="block text-[14px] font-semibold mb-2 text-[#334155]">
+              <label className="block text-sm font-semibold mb-2 text-muted">
                 Category
               </label>
               <select
                 name="category_id"
                 value={formData.category_id}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 rounded-[12px] border border-[#E2E8F0] focus:border-[#6366F1] outline-none transition-all"
+                className="w-full px-4 py-3 rounded-lg border border-line focus:border-violet-deep outline-none transition-all"
               >
                 <option value="">Select Category</option>
                 {categories.map((cat) => (
@@ -276,7 +276,7 @@ const EditProducts = () => {
           </div>
 
           <div className="mb-6">
-            <label className="block text-[14px] font-semibold mb-2 text-[#334155]">
+            <label className="block text-sm font-semibold mb-2 text-muted">
               Description
             </label>
             <textarea
@@ -284,13 +284,13 @@ const EditProducts = () => {
               value={formData.description}
               onChange={handleInputChange}
               rows={4}
-              className="w-full px-4 py-3 rounded-[12px] border border-[#E2E8F0] focus:border-[#6366F1] outline-none transition-all resize-none"
+              className="w-full px-4 py-3 rounded-lg border border-line focus:border-violet-deep outline-none transition-all resize-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-[14px] font-semibold mb-2 text-[#334155]">
+              <label className="block text-sm font-semibold mb-2 text-muted">
                 Price (EGP)
               </label>
               <input
@@ -298,25 +298,25 @@ const EditProducts = () => {
                 name="price"
                 value={formData.price}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 rounded-[12px] border border-[#E2E8F0] focus:border-[#6366F1] outline-none transition-all"
+                className="w-full px-4 py-3 rounded-lg border border-line focus:border-violet-deep outline-none transition-all"
                 placeholder="0.00"
               />
             </div>
             <div>
-              <label className="block text-[14px] font-semibold mb-2 text-[#334155]">
+              <label className="block text-sm font-semibold mb-2 text-muted">
                 Location & Pickup
               </label>
               <div className="relative">
                 <MapPin
                   size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#94A3B8]"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
                 />
                 <input
                   type="text"
                   name="location"
                   value={formData.location}
                   onChange={handleInputChange}
-                  className="w-full pl-12 pr-4 py-3 rounded-[12px] border border-[#E2E8F0] focus:border-[#6366F1] outline-none transition-all"
+                  className="w-full pl-12 pr-4 py-3 rounded-lg border border-line focus:border-violet-deep outline-none transition-all"
                 />
               </div>
             </div>
@@ -324,7 +324,7 @@ const EditProducts = () => {
 
           <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-[14px] font-semibold mb-2 text-[#334155]">
+              <label className="block text-sm font-semibold mb-2 text-muted">
                 Security Deposit (EGP)
               </label>
               <input
@@ -332,7 +332,7 @@ const EditProducts = () => {
                 name="deposit_amount"
                 value={formData.deposit_amount}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 rounded-[12px] border border-[#E2E8F0] focus:border-[#6366F1] outline-none transition-all"
+                className="w-full px-4 py-3 rounded-lg border border-line focus:border-violet-deep outline-none transition-all"
               />
             </div>
             <div className="flex items-end gap-6 pb-3">
@@ -344,7 +344,7 @@ const EditProducts = () => {
                   onChange={handleInputChange}
                   className="w-4 h-4"
                 />
-                <span className="text-[14px] font-medium text-[#334155]">
+                <span className="text-sm font-medium text-muted">
                   Available for rent
                 </span>
               </label>
@@ -356,7 +356,7 @@ const EditProducts = () => {
                   onChange={handleInputChange}
                   className="w-4 h-4"
                 />
-                <span className="text-[14px] font-medium text-[#334155]">
+                <span className="text-sm font-medium text-muted">
                   Publicly Visible
                 </span>
               </label>
@@ -364,7 +364,7 @@ const EditProducts = () => {
           </div>
 
           <div>
-            <label className="block text-[14px] font-semibold mb-3 text-[#334155]">
+            <label className="block text-sm font-semibold mb-3 text-muted">
               Rental Price Basis
             </label>
             <div className="flex gap-8">
@@ -381,10 +381,10 @@ const EditProducts = () => {
                     onChange={() => setDuration(d)}
                     className="peer sr-only"
                   />
-                  <div className="w-5 h-5 border-2 border-[#CBD5E1] rounded-full peer-checked:border-[#050F2A] transition-all relative flex items-center justify-center">
-                    <div className="w-2.5 h-2.5 bg-[#050F2A] rounded-full scale-0 peer-checked:scale-100 transition-all"></div>
+                  <div className="w-5 h-5 border-2 border-line rounded-full peer-checked:border-navy transition-all relative flex items-center justify-center">
+                    <div className="w-2.5 h-2.5 bg-navy rounded-full scale-0 peer-checked:scale-100 transition-all"></div>
                   </div>
-                  <span className="text-[15px] font-medium text-[#475569] group-hover:text-[#050F2A] transition-colors">
+                  <span className="text-sm font-medium text-muted group-hover:text-navy transition-colors">
                     {d.charAt(0).toUpperCase() + d.slice(1)}
                   </span>
                 </label>
@@ -396,7 +396,7 @@ const EditProducts = () => {
         <button
           onClick={handleSubmit}
           disabled={updating}
-          className="w-full md:w-auto md:px-24 block mx-auto font-bold text-[18px] rounded-[12px] py-4 cursor-pointer transition-all duration-[220ms] hover:-translate-y-1 disabled:opacity-70 disabled:cursor-not-allowed"
+          className="w-full md:w-auto md:px-24 block mx-auto font-bold text-lg rounded-lg py-4 cursor-pointer transition-all duration-[220ms] hover:-translate-y-1 disabled:opacity-70 disabled:cursor-not-allowed"
           style={{
             background: "#050F2A",
             color: "#FFFFFF",

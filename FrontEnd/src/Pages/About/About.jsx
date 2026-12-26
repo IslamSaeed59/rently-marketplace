@@ -61,7 +61,7 @@ const About = () => {
     <div className="min-h-screen bg-white font-sans pb-20">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-8">
         {/* Breadcrumb */}
-        <div className="flex items-center text-[12px] text-gray-500 mb-12 font-medium tracking-wide">
+        <div className="flex items-center text-xs text-muted mb-12 font-medium">
           <Link to="/" className="hover:text-gray-900 transition-colors">
             Home
           </Link>
@@ -72,15 +72,15 @@ const About = () => {
         {/* Hero Section */}
         <div className="flex flex-col lg:flex-row items-center gap-12 mb-24">
           <div className="lg:w-1/2 space-y-6">
-            <h1 className="text-4xl lg:text-5xl font-black text-[#0F172A] leading-tight">
+            <h1 className="text-4xl lg:text-5xl font-bold text-navy leading-tight">
               Our Story
             </h1>
-            <p className="text-gray-600 leading-relaxed text-[15px]">
+            <p className="text-muted leading-relaxed text-sm">
               Launched in 2026, Rently is Egypt’s premier online rental marketplace with an active presence in Cairo. 
               Supported by a wide range of tailored marketing, data and service solutions, Rently has 10,500 sellers 
               and 300 brands and serves 3 millions users across the region.
             </p>
-            <p className="text-gray-600 leading-relaxed text-[15px]">
+            <p className="text-muted leading-relaxed text-sm">
               Rently has more than 1 Million products to offer, growing at a very fast pace. Rently offers a diverse 
               assortment in categories ranging from consumer electronics to household goods, beauty, fashion, 
               medical equipment, and accessories.
@@ -108,21 +108,21 @@ const About = () => {
            ].map((stat, idx) => (
              <div 
                key={idx} 
-               className={`p-8 rounded-2xl border ${stat.active ? 'bg-[#0F172A] text-white border-transparent shadow-xl' : 'bg-white text-[#0F172A] border-gray-100 hover:border-indigo-100 shadow-sm'} transition-all text-center group cursor-default`}
+               className={`p-8 rounded-2xl border ${stat.active ? 'bg-navy text-white border-transparent shadow-xl' : 'bg-white text-navy border-line hover:border-indigo-100 shadow-sm'} transition-all text-center group cursor-default`}
              >
                 <div className={`w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-6 transition-transform group-hover:scale-110 ${stat.active ? 'bg-white/10' : 'bg-indigo-50 text-indigo-600'}`}>
                    <stat.icon size={28} />
                 </div>
-                <h3 className="text-3xl font-black mb-2 tracking-tight">
+                <h3 className="text-3xl font-bold mb-2 tracking-tight">
                   <Counter target={stat.value} suffix={stat.suffix} />
                 </h3>
-                <p className={`text-[13px] font-medium ${stat.active ? 'text-gray-400' : 'text-gray-500'}`}>{stat.label}</p>
+                <p className={`text-sm font-medium ${stat.active ? 'text-muted' : 'text-muted'}`}>{stat.label}</p>
              </div>
            ))}
         </div>
 
         {/* Features Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-20 py-12 border-t border-gray-100">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-20 py-12 border-t border-line">
            {[
              { 
                icon: Truck, 
@@ -141,11 +141,11 @@ const About = () => {
              },
            ].map((feature, idx) => (
              <div key={idx} className="text-center group">
-                <div className="w-16 h-16 bg-gray-100 rounded-full mx-auto flex items-center justify-center mb-6 border-[8px] border-white ring-2 ring-gray-100 group-hover:bg-[#0F172A] group-hover:text-white transition-all duration-300">
+                <div className="w-16 h-16 bg-tint rounded-full mx-auto flex items-center justify-center mb-6 border-[8px] border-white ring-2 ring-gray-100 group-hover:bg-navy group-hover:text-white transition-all duration-300">
                    <feature.icon size={24} />
                 </div>
-                <h3 className="text-sm font-black mb-2 tracking-wide uppercase">{feature.title}</h3>
-                <p className="text-[12px] text-gray-500 font-medium">{feature.desc}</p>
+                <h3 className="text-sm font-bold mb-2 first-letter:uppercase">{feature.title}</h3>
+                <p className="text-xs text-muted font-medium">{feature.desc}</p>
              </div>
            ))}
         </div>

@@ -84,7 +84,7 @@ const Products = () => {
 
   if (loading)
     return (
-      <div className="flex justify-center items-center h-64 text-[#050F2A]">
+      <div className="flex justify-center items-center h-64 text-navy">
         Loading products...
       </div>
     );
@@ -94,16 +94,16 @@ const Products = () => {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-[#050F2A]">
+          <h1 className="text-3xl font-bold text-navy">
             Product Inventory
           </h1>
-          <p className="text-[#64748B] mt-1">
+          <p className="text-muted mt-1">
             Manage your listings, prices, and availability
           </p>
         </div>
         <Link
           to="/products/create"
-          className="flex items-center gap-2 bg-[#050F2A] text-white px-6 py-3 rounded-[12px] font-semibold hover:-translate-y-1 transition-all shadow-lg active:scale-95"
+          className="flex items-center gap-2 bg-navy text-white px-6 py-3 rounded-lg font-semibold hover:-translate-y-1 transition-all shadow-lg active:scale-95"
         >
           <Plus size={20} />
           <span>Add New Product</span>
@@ -111,17 +111,17 @@ const Products = () => {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-white p-4 rounded-[16px] border border-[#E2E8F0] mb-6 flex flex-col md:flex-row gap-4 items-center">
+      <div className="bg-white p-4 rounded-2xl border border-line mb-6 flex flex-col md:flex-row gap-4 items-center">
         <div className="relative flex-1 w-full">
           <Search
             size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#94A3B8]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
           />
           <input
             type="text"
             name="name"
             placeholder="Search product name..."
-            className="w-full pl-12 pr-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] focus:outline-none focus:border-[#050F2A] transition-all"
+            className="w-full pl-12 pr-4 py-2.5 bg-surface border border-line rounded-lg focus:outline-none focus:border-navy transition-all"
             value={filters.name}
             onChange={handleFilterChange}
           />
@@ -130,13 +130,13 @@ const Products = () => {
         <div className="relative flex-1 w-full">
           <Search
             size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#94A3B8]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
           />
           <input
             type="text"
             name="seller_name"
             placeholder="Search seller name..."
-            className="w-full pl-12 pr-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] focus:outline-none focus:border-[#050F2A] transition-all"
+            className="w-full pl-12 pr-4 py-2.5 bg-surface border border-line rounded-lg focus:outline-none focus:border-navy transition-all"
             value={filters.seller_name}
             onChange={handleFilterChange}
           />
@@ -145,7 +145,7 @@ const Products = () => {
         <div className="relative flex-1 w-full">
           <select
             name="category_id"
-            className="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] focus:outline-none focus:border-[#050F2A] transition-all text-[#64748B] appearance-none"
+            className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg focus:outline-none focus:border-navy transition-all text-muted appearance-none"
             value={filters.category_id}
             onChange={handleFilterChange}
           >
@@ -160,7 +160,7 @@ const Products = () => {
 
         <button 
           onClick={handleApplyFilters}
-          className="flex items-center gap-2 px-6 py-2.5 bg-[#050F2A] text-white rounded-[10px] hover:bg-[#0f172a] transition-colors whitespace-nowrap font-medium"
+          className="flex items-center gap-2 px-6 py-2.5 bg-navy text-white rounded-lg hover:bg-navy transition-colors whitespace-nowrap font-medium"
         >
           <Filter size={18} />
           <span>Apply Filters</span>
@@ -168,40 +168,40 @@ const Products = () => {
       </div>
 
       {/* Table Container */}
-      <div className="bg-white rounded-[16px] border border-[#E2E8F0] overflow-hidden shadow-sm">
+      <div className="bg-white rounded-2xl border border-line overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F8FAFC] border-bottom border-[#E2E8F0]">
-                <th className="px-6 py-4 text-[13px] font-bold text-[#64748B] uppercase tracking-wider">
+              <tr className="bg-surface border-bottom border-line">
+                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
                   Product & Seller
                 </th>
-                <th className="px-6 py-4 text-[13px] font-bold text-[#64748B] uppercase tracking-wider">
+                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
                   Category
                 </th>
-                <th className="px-6 py-4 text-[13px] font-bold text-[#64748B] uppercase tracking-wider">
+                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
                   Rate
                 </th>
-                <th className="px-6 py-4 text-[13px] font-bold text-[#64748B] uppercase tracking-wider">
+                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
                   Deposit
                 </th>
-                <th className="px-6 py-4 text-[13px] font-bold text-[#64748B] uppercase tracking-wider">
+                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
                   Location
                 </th>
-                <th className="px-6 py-4 text-[13px] font-bold text-[#64748B] uppercase tracking-wider">
+                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
                   Status
                 </th>
-                <th className="px-6 py-4 text-[13px] font-bold text-[#64748B] uppercase tracking-wider text-right">
+                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase text-right">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F5F9]">
+            <tbody className="divide-y divide-surface">
               {products.length === 0 ? (
                 <tr>
                   <td
                     colSpan="7"
-                    className="px-6 py-20 text-center text-[#94A3B8]"
+                    className="px-6 py-20 text-center text-muted"
                   >
                     No products found matching your search.
                   </td>
@@ -210,12 +210,12 @@ const Products = () => {
                 products.map((product) => (
                   <tr
                     key={product.id}
-                    className="hover:bg-[#FBFCFE] transition-colors group"
+                    className="hover:bg-surface transition-colors group"
                   >
                     {/* Product, Image & Seller */}
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-[10px] bg-[#F1F5F9] overflow-hidden flex-shrink-0 border border-[#E2E8F0]">
+                        <div className="w-14 h-14 rounded-lg bg-surface overflow-hidden flex-shrink-0 border border-line">
                           <img
                             src={
                               getImageUrl(product.primary_image)
@@ -225,17 +225,17 @@ const Products = () => {
                           />
                         </div>
                         <div>
-                          <p className="font-bold text-[#050F2A] group-hover:text-[#4F46E5] transition-colors">
+                          <p className="font-bold text-navy group-hover:text-violet-deep transition-colors">
                             {product.name}
                           </p>
-                          <p className="text-[12px] text-[#94A3B8] mb-1">
+                          <p className="text-xs text-muted mb-1">
                             ID: #{product.id.toString().padStart(5, "0")}
                           </p>
-                          <p className="text-[12px] text-[#64748B]">
-                            <span className="font-medium text-[#475569]">
+                          <p className="text-xs text-muted">
+                            <span className="font-medium text-muted">
                               {product.seller_name || "Unknown"}
                             </span>
-                            <span className="text-[#94A3B8] ml-1">
+                            <span className="text-muted ml-1">
                               (Seller ID: #{product.seller_id})
                             </span>
                           </p>
@@ -245,7 +245,7 @@ const Products = () => {
 
                     {/* Category */}
                     <td className="px-6 py-4">
-                      <span className="text-[14px] text-[#475569] bg-[#F1F5F9] px-2.5 py-1 rounded-full font-medium">
+                      <span className="text-sm text-muted bg-surface px-2.5 py-1 rounded-full font-medium">
                         {product.category_name || "Uncategorized"}
                       </span>
                     </td>
@@ -253,7 +253,7 @@ const Products = () => {
                     {/* Rate */}
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
-                        <span className="font-bold text-[#050F2A]">
+                        <span className="font-bold text-navy">
                           {product.price_per_hour ||
                             product.price_per_day ||
                             product.price_per_week ||
@@ -261,7 +261,7 @@ const Products = () => {
                             "0"}{" "}
                           EGP
                         </span>
-                        <span className="text-[12px] text-[#94A3B8]">
+                        <span className="text-xs text-muted">
                           {product.price_per_hour
                             ? "/hour"
                             : product.price_per_day
@@ -276,7 +276,7 @@ const Products = () => {
                     </td>
 
                     {/* Deposit */}
-                    <td className="px-6 py-4 text-[#475569] font-medium">
+                    <td className="px-6 py-4 text-muted font-medium">
                       {product.deposit_amount
                         ? `${product.deposit_amount} EGP`
                         : "No Deposit"}
@@ -284,8 +284,8 @@ const Products = () => {
 
                     {/* Location */}
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-1.5 text-[14px] text-[#64748B]">
-                        <MapPin size={14} className="text-[#94A3B8]" />
+                      <div className="flex items-center gap-1.5 text-sm text-muted">
+                        <MapPin size={14} className="text-muted" />
                         <span className="line-clamp-1 max-w-[150px]">
                           {product.location || "N/A"}
                         </span>
@@ -297,20 +297,20 @@ const Products = () => {
                       <div className="flex flex-col gap-1.5">
                         <div className="flex items-center gap-2">
                           <div
-                            className={`w-2 h-2 rounded-full ${product.is_active ? "bg-[#16A34A]" : "bg-[#EF4444]"}`}
+                            className={`w-2 h-2 rounded-full ${product.is_active ? "bg-green-700" : "bg-red-600"}`}
                           ></div>
                           <span
-                            className={`text-[13px] font-bold ${product.is_active ? "text-[#16A34A]" : "text-[#EF4444]"}`}
+                            className={`text-sm font-bold ${product.is_active ? "text-green-700" : "text-red-600"}`}
                           >
                             {product.is_active ? "Visible" : "Hidden"}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
                           <div
-                            className={`w-2 h-2 rounded-full ${product.is_available ? "bg-[#3B82F6]" : "bg-[#94A3B8]"}`}
+                            className={`w-2 h-2 rounded-full ${product.is_available ? "bg-violet-deep" : "bg-muted"}`}
                           ></div>
                           <span
-                            className={`text-[12px] font-medium ${product.is_available ? "text-[#3B82F6]" : "text-[#64748B]"}`}
+                            className={`text-xs font-medium ${product.is_available ? "text-violet-deep" : "text-muted"}`}
                           >
                             {product.is_available ? "Available" : "Unavailable"}
                           </span>
@@ -323,21 +323,21 @@ const Products = () => {
                       <div className="flex justify-end gap-2">
                         <button
                           onClick={() => handleToggleFeatured(product)}
-                          className={`p-2 rounded-full transition-all ${product.is_featured ? "text-yellow-500 bg-yellow-50" : "text-gray-400 hover:text-yellow-500 hover:bg-yellow-50"}`}
+                          className={`p-2 rounded-full transition-all ${product.is_featured ? "text-yellow-500 bg-yellow-50" : "text-muted hover:text-yellow-500 hover:bg-yellow-50"}`}
                           title={product.is_featured ? "Remove from Featured" : "Mark as Featured"}
                         >
                           <Star size={18} className={product.is_featured ? "fill-current" : ""} />
                         </button>
                         <Link
                           to={`/products/edit/${product.id}`}
-                          className="p-2 text-[#64748B] hover:text-[#050F2A] hover:bg-[#F1F5F9] rounded-full transition-all"
+                          className="p-2 text-muted hover:text-navy hover:bg-surface rounded-full transition-all"
                           title="Edit"
                         >
                           <Edit size={18} />
                         </Link>
                         <button
                           onClick={() => handleDelete(product.id)}
-                          className="p-2 text-[#94A3B8] hover:text-[#EF4444] hover:bg-[#FEF2F2] rounded-full transition-all"
+                          className="p-2 text-muted hover:text-red-600 hover:bg-red-50 rounded-full transition-all"
                           title="Delete"
                         >
                           <Trash2 size={18} />

@@ -1,141 +1,72 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { loginUser } from "../../server/Api";
 import { homePathFor, saveSession } from "../../server/session";
-import { toast, ToastContainer } from "react-toastify";
+import AuthLayout, { Field, SubmitButton } from "./AuthLayout";
 import DemoLogin from "./DemoLogin";
 import GoogleButton from "./GoogleButton";
-import Swal from "sweetalert2";
 
 const Login = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    identifier: "",
-    Password: "",
-  });
+  const [formData, setFormData] = useState({ identifier: "", Password: "" });
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const handleChange = ({ target }) => setFormData({ ...formData, [target.name]: target.value });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setLoading(true);
-
-    Swal.fire({
-      title: 'Logging in...',
-      html: 'Please wait while we verify your credentials.',
-      imageUrl: '/Logo Main.png',
-      imageWidth: 150,
-      imageAlt: 'Loading...',
-      showConfirmButton: false,
-      allowOutsideClick: false,
-      background: '#2D245B',
-      color: '#fff',
-      customClass: {
-        image: 'animate-pulse drop-shadow-2xl'
-      }
-    });
-
     try {
       const response = await loginUser(formData.identifier, formData.Password);
-
       saveSession(response);
-
-      Swal.close();
-      toast.success("Welcome back! Logging in...");
-
-      setTimeout(() => navigate(homePathFor(response.user)), 1000);
+      navigate(homePathFor(response.user));
     } catch (error) {
-      Swal.close();
-      const errorMessage = typeof error === 'string' ? error : (error.message || "Invalid credentials");
-      toast.error(errorMessage);
-    } finally {
+      toast.error(typeof error === "string" ? error : error.message || "Invalid credentials");
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#4A3E85] via-[#2D245B] to-[#0B0915] flex items-center justify-center p-4 sm:p-10 text-white">
-      <ToastContainer theme="dark" />
-      <div className="w-full max-w-6xl flex flex-col md:flex-row items-center gap-12 lg:gap-24">
-        {/* Left Side: Logo & Tagline */}
-        <div className="flex-1 flex flex-col items-center justify-center text-center">
-          <img
-            src="/Logo Main.png"
-            alt="Rently Logo"
-            className="w-full max-w-[450px] object-contain drop-shadow-2xl"
-          />
-        </div>
+    <AuthLayout title="Log in to Rently">
+      <DemoLogin />
 
-        {/* Right Side: Login Form */}
-        <div className="flex-1 w-full max-w-md bg-transparent">
-          <h1 className="text-4xl font-semibold mb-2 tracking-tight">
-            Log in to Rently
-          </h1>
-          <p className="text-gray-400 text-sm mb-8">
-            Enter your details below
-          </p>
-
-          <DemoLogin />
-
-          <form onSubmit={handleSubmit} className="space-y-8">
-            <div className="space-y-6">
-              <input
-                required
-                name="identifier"
-                value={formData.identifier}
-                onChange={handleChange}
-                type="text"
-                placeholder="Email or Phone Number"
-                className="w-full bg-transparent border-b border-gray-600 py-2 focus:outline-none focus:border-white transition-colors placeholder:text-gray-500"
-              />
-              <input
-                required
-                name="Password"
-                value={formData.Password}
-                onChange={handleChange}
-                type="password"
-                placeholder="Password"
-                className="w-full bg-transparent border-b border-gray-600 py-2 focus:outline-none focus:border-white transition-colors placeholder:text-gray-500"
-              />
-            </div>
-
-            <div className="space-y-4 pt-6">
-              <div className="flex items-center justify-between">
-                <button
-                  disabled={loading}
-                  type="submit"
-                  className="bg-[#B1A1FF] text-black font-semibold py-3 px-12 rounded hover:bg-[#9a89f0] transition-all shadow-lg active:scale-[0.98] disabled:opacity-50"
-                >
-                  {loading ? "Logging in..." : "Log In"}
-                </button>
-
-                <Link
-                  to="/forgot-password"
-                  className="text-white text-sm hover:text-gray-300 transition-colors"
-                >
-                  Forget Password?
-                </Link>
-              </div>
-
-              <GoogleButton label="Log in with Google" disabled={loading} />
-            </div>
-
-            <p className="text-center text-sm text-gray-400 mt-10">
-              Don't have an account?{" "}
-              <Link
-                to="/signup"
-                className="text-white underline underline-offset-4 hover:text-gray-200"
-              >
-                Sign Up
-              </Link>
-            </p>
-          </form>
-        </div>
+      <div className="my-8 flex items-center gap-4 text-sm text-slate-300">
+        <span className="h-px flex-1 bg-white/20" />
+        or use your account
+        <span className="h-px flex-1 bg-white/20" />
       </div>
-    </div>
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <Field
+          label="Email or phone number"
+          required
+          name="identifier"
+          autoComplete="username"
+          value={formData.identifier}
+          onChange={handleChange}
+        />
+        <Field
+          label="Password"
+          required
+          type="password"
+          name="Password"
+          autoComplete="current-password"
+          value={formData.Password}
+          onChange={handleChange}
+        />
+        <SubmitButton disabled={loading}>{loading ? "Logging in..." : "Log in"}</SubmitButton>
+        <GoogleButton label="Log in with Google" disabled={loading} />
+        <div className="flex flex-wrap justify-between gap-3 text-sm">
+          <Link to="/signup" className="py-2 underline underline-offset-4 hover:text-violet">
+            Create an account
+          </Link>
+          <Link to="/forgot-password" className="py-2 underline underline-offset-4 hover:text-violet">
+            Forgot your password?
+          </Link>
+        </div>
+      </form>
+    </AuthLayout>
   );
 };
 

@@ -1,1 +1,98 @@
 @import "tailwindcss";
+@import "@fontsource-variable/alexandria";
+
+/* The look of Rently. Pages use these names and never write a colour by hand. */
+@theme {
+  --font-sans: "Alexandria Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #050f2a;
+  --color-navy-soft: #101b3d;
+  /* On navy only. On white it is too pale to read, so use violet-deep there. */
+  --color-violet: #a78bfa;
+  --color-violet-deep: #6d4ae0;
+  --color-violet-pale: #c9bdfb;
+  --color-tint: #efedf8;
+  --color-surface: #f6f5fb;
+  --color-line: #e4e2f0;
+  --color-muted: #526077;
+
+  /* Two corner sizes: 8px for fields and buttons, 16px for cards. */
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1rem;
+  --radius-4xl: 1rem;
+
+  --shadow-sm: 0 1px 2px rgb(5 15 42 / 0.06);
+  --shadow-md: 0 2px 8px rgb(5 15 42 / 0.06);
+  --shadow-lg: 0 6px 20px rgb(5 15 42 / 0.08);
+  --shadow-xl: 0 10px 30px rgb(5 15 42 / 0.1);
+  --shadow-2xl: 0 16px 48px rgb(5 15 42 / 0.16);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    color: var(--color-navy);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* One content column for every section, so their edges line up. */
+@utility page {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Outside a layer on purpose: these win over the classes on each page. */
+button:not(.rounded-full),
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  border-radius: var(--radius-lg);
+}
+
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-violet-deep);
+  outline-offset: 2px;
+}
+
+.on-navy :is(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: var(--color-violet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

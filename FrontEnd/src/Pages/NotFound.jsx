@@ -9,20 +9,20 @@ const NotFound = () => {
       <div className="max-w-6xl w-full flex flex-col-reverse md:flex-row items-center justify-between gap-12">
         {/* Left Content */}
         <div className="flex-1 text-center md:text-left space-y-6">
-          <h1 className="text-5xl md:text-7xl font-black text-[#0B0915] tracking-tight">
+          <h1 className="text-5xl md:text-7xl font-bold text-navy tracking-tight">
             Ooops...
           </h1>
-          <h2 className="text-3xl md:text-5xl font-light text-[#0B0915] opacity-80">
+          <h2 className="text-3xl md:text-5xl font-light text-navy opacity-80">
             Page 404 Found
           </h2>
-          <p className="text-gray-600 text-lg md:text-xl max-w-md leading-relaxed">
+          <p className="text-muted text-lg md:text-xl max-w-md leading-relaxed">
             Sorry, the content you're looking for doesn't exist. Either it was
             removed, or you mistyped the link.
           </p>
 
           <button
             onClick={() => navigate(-1)}
-            className="mt-8 bg-[#0B0915] text-white px-12 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform active:scale-95 shadow-xl"
+            className="mt-8 bg-navy text-white px-12 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform active:scale-95 shadow-xl"
           >
             Go Back
           </button>

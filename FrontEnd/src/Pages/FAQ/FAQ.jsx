@@ -36,7 +36,7 @@ const FAQ = () => {
     <div className="min-h-screen bg-white font-sans pb-20">
       <div className="max-w-4xl mx-auto px-6 pt-8">
         {/* Breadcrumb */}
-        <div className="flex items-center text-[12px] text-gray-500 mb-12 font-medium tracking-wide">
+        <div className="flex items-center text-xs text-muted mb-12 font-medium">
           <Link to="/" className="hover:text-gray-900 transition-colors">
             Home
           </Link>
@@ -46,12 +46,12 @@ const FAQ = () => {
 
         {/* Header */}
         <div className="text-center mb-16">
-           <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+           <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold first-letter:uppercase mb-4">
               <HelpCircle size={14} />
               <span>Help Center</span>
            </div>
-           <h1 className="text-4xl lg:text-5xl font-black text-[#0F172A] mb-6">Frequently Asked Questions</h1>
-           <p className="text-gray-500 max-w-lg mx-auto font-medium">
+           <h1 className="text-4xl lg:text-5xl font-bold text-navy mb-6">Frequently Asked Questions</h1>
+           <p className="text-muted max-w-lg mx-auto font-medium">
               Everything you need to know about renting and listing on Rently. Can't find the answer? Contact our support.
            </p>
         </div>
@@ -61,23 +61,23 @@ const FAQ = () => {
            {faqs.map((faq, idx) => (
              <div 
                key={idx} 
-               className={`border rounded-2xl transition-all duration-300 ${activeIndex === idx ? 'border-indigo-100 bg-indigo-50/30' : 'border-gray-100 bg-white hover:border-gray-200'}`}
+               className={`border rounded-2xl transition-all duration-300 ${activeIndex === idx ? 'border-indigo-100 bg-indigo-50/30' : 'border-line bg-white hover:border-line'}`}
              >
                 <button 
                   onClick={() => setActiveIndex(activeIndex === idx ? -1 : idx)}
                   className="w-full px-6 py-5 flex items-center justify-between text-left"
                 >
-                   <span className={`text-[15px] font-bold ${activeIndex === idx ? 'text-indigo-600' : 'text-[#0F172A]'}`}>
+                   <span className={`text-sm font-bold ${activeIndex === idx ? 'text-indigo-600' : 'text-navy'}`}>
                       {faq.question}
                    </span>
-                   <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${activeIndex === idx ? 'bg-indigo-600 text-white rotate-180' : 'bg-gray-100 text-gray-400'}`}>
+                   <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${activeIndex === idx ? 'bg-indigo-600 text-white rotate-180' : 'bg-tint text-muted'}`}>
                       {activeIndex === idx ? <Minus size={16} /> : <Plus size={16} />}
                    </div>
                 </button>
                 <div 
                   className={`overflow-hidden transition-all duration-300 ease-in-out ${activeIndex === idx ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
                 >
-                   <div className="px-6 pb-6 text-gray-500 text-[14px] leading-relaxed font-medium">
+                   <div className="px-6 pb-6 text-muted text-sm leading-relaxed font-medium">
                       {faq.answer}
                    </div>
                 </div>
@@ -86,17 +86,17 @@ const FAQ = () => {
         </div>
 
         {/* Bottom Banner */}
-        <div className="mt-20 bg-[#0F172A] rounded-[2rem] p-10 text-center relative overflow-hidden group">
+        <div className="mt-20 bg-navy rounded-2xl p-10 text-center relative overflow-hidden group">
            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20 blur-3xl transition-transform group-hover:scale-110"></div>
            <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/5 rounded-full -ml-20 -mb-20 blur-3xl transition-transform group-hover:scale-110"></div>
            
            <h2 className="text-2xl font-bold text-white mb-4">Still have questions?</h2>
-           <p className="text-gray-400 mb-8 max-w-sm mx-auto text-sm">
+           <p className="text-muted mb-8 max-w-sm mx-auto text-sm">
               Can't find the answer you're looking for? Please chat to our friendly team.
            </p>
            <Link 
              to="/contact" 
-             className="inline-flex bg-white text-[#0F172A] px-8 py-3 rounded-full font-bold text-sm hover:bg-gray-100 transition-colors shadow-lg"
+             className="inline-flex bg-white text-navy px-8 py-3 rounded-full font-bold text-sm hover:bg-tint transition-colors shadow-lg"
            >
               Contact Us
            </Link>
