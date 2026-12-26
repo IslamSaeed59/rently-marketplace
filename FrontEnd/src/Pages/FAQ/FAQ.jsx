@@ -8,15 +8,15 @@ const FAQ = () => {
   const faqs = [
     {
       question: "How do I create a rental request?",
-      answer: "To create a rental request, browse the products, select the dates you need, and click on 'Rent Now'. The seller will be notified and can then approve or decline your request."
+      answer: "To create a rental request, browse the products, select the dates you need, and click on 'Request to rent'. The seller will be notified and can then approve or decline your request."
     },
     {
       question: "Is there a security deposit required?",
-      answer: "Some sellers may require a security deposit. This will be clearly stated in the product description. The deposit is held by Rently and returned after the item is safely returned."
+      answer: "Most items have one. You see the amount before you send a request, and it comes back to your wallet when the item is returned."
     },
     {
       question: "What happens if an item is damaged?",
-      answer: "If an item is damaged during the rental period, please report it immediately through the chat system. Rently's protection policy covers various types of damage, and our support team will help mediate the process."
+      answer: "If an item is damaged during the rental period, the owner can report it with photos when the item comes back. The deposit stays on hold until an admin decides who receives it."
     },
     {
       question: "How can I track my rental?",
@@ -24,35 +24,35 @@ const FAQ = () => {
     },
     {
       question: "How do I list my own products for rent?",
-      answer: "Listing is easy! Go to your profile, click on 'Add Product', fill in the details, upload photos, and set your price. Your listing will be reviewed and published within 24 hours."
+      answer: "Listing is easy! Go to your profile, choose 'List an item', fill in the details, upload photos, and set your price. It is visible right away."
     },
     {
       question: "Can I cancel a rental request?",
-      answer: "Yes, you can cancel a request as long as it hasn't been accepted by the seller. Once accepted, cancellation policies apply depending on how close it is to the start date."
+      answer: "Yes, you can cancel a request as long as it hasn't been accepted by the seller."
     }
   ];
 
   return (
     <div className="min-h-screen bg-white font-sans pb-20">
-      <div className="max-w-4xl mx-auto px-6 pt-8">
+      <div className="page pt-8">
         {/* Breadcrumb */}
         <div className="flex items-center text-xs text-muted mb-12 font-medium">
-          <Link to="/" className="hover:text-gray-900 transition-colors">
+          <Link to="/" className="hover:text-navy transition-colors">
             Home
           </Link>
           <ChevronRight size={12} className="mx-1.5 opacity-50" />
-          <span className="text-gray-900 font-semibold">FAQ</span>
+          <span className="text-navy font-semibold">FAQ</span>
         </div>
 
         {/* Header */}
         <div className="text-center mb-16">
-           <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold first-letter:uppercase mb-4">
+           <div className="inline-flex items-center gap-2 px-4 py-2 bg-tint text-violet-deep rounded-full text-xs font-bold mb-4">
               <HelpCircle size={14} />
               <span>Help Center</span>
            </div>
            <h1 className="text-4xl lg:text-5xl font-bold text-navy mb-6">Frequently Asked Questions</h1>
            <p className="text-muted max-w-lg mx-auto font-medium">
-              Everything you need to know about renting and listing on Rently. Can't find the answer? Contact our support.
+              Everything you need to know about renting and listing on Rently.
            </p>
         </div>
 
@@ -61,16 +61,16 @@ const FAQ = () => {
            {faqs.map((faq, idx) => (
              <div 
                key={idx} 
-               className={`border rounded-2xl transition-all duration-300 ${activeIndex === idx ? 'border-indigo-100 bg-indigo-50/30' : 'border-line bg-white hover:border-line'}`}
+               className={`border rounded-2xl transition-all duration-300 ${activeIndex === idx ? 'border-violet bg-tint/30' : 'border-line bg-white hover:border-line'}`}
              >
                 <button 
                   onClick={() => setActiveIndex(activeIndex === idx ? -1 : idx)}
                   className="w-full px-6 py-5 flex items-center justify-between text-left"
                 >
-                   <span className={`text-sm font-bold ${activeIndex === idx ? 'text-indigo-600' : 'text-navy'}`}>
+                   <span className={`text-sm font-bold ${activeIndex === idx ? 'text-violet-deep' : 'text-navy'}`}>
                       {faq.question}
                    </span>
-                   <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${activeIndex === idx ? 'bg-indigo-600 text-white rotate-180' : 'bg-tint text-muted'}`}>
+                   <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${activeIndex === idx ? 'bg-violet-deep text-white rotate-180' : 'bg-tint text-muted'}`}>
                       {activeIndex === idx ? <Minus size={16} /> : <Plus size={16} />}
                    </div>
                 </button>
@@ -88,11 +88,11 @@ const FAQ = () => {
         {/* Bottom Banner */}
         <div className="mt-20 bg-navy rounded-2xl p-10 text-center relative overflow-hidden group">
            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20 blur-3xl transition-transform group-hover:scale-110"></div>
-           <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/5 rounded-full -ml-20 -mb-20 blur-3xl transition-transform group-hover:scale-110"></div>
+           <div className="absolute bottom-0 left-0 w-64 h-64 bg-tint/5 rounded-full -ml-20 -mb-20 blur-3xl transition-transform group-hover:scale-110"></div>
            
            <h2 className="text-2xl font-bold text-white mb-4">Still have questions?</h2>
-           <p className="text-muted mb-8 max-w-sm mx-auto text-sm">
-              Can't find the answer you're looking for? Please chat to our friendly team.
+           <p className="text-slate-300 mb-8 max-w-sm mx-auto text-sm">
+              The contact page shows how a message form works in this demo.
            </p>
            <Link 
              to="/contact" 

@@ -172,14 +172,15 @@ const EditProducts = () => {
         <div
           className="border-2 border-dashed rounded-2xl text-center cursor-pointer mb-6 px-10 py-12 transition-all duration-[220ms] hover:border-violet-deep"
           style={{
-            borderColor: "#6366F1",
+            borderColor: "#6D4AE0",
             background: "rgba(99, 102, 241, 0.04)",
           }}
-          onClick={() => fileInputRef.current.click()}
+          aria-label="Add photos"
+              onClick={() => fileInputRef.current.click()}
         >
           <div
             className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-            style={{ background: "rgba(99, 102, 241, 0.15)", color: "#4F46E5" }}
+            style={{ background: "rgba(99, 102, 241, 0.15)", color: "#6D4AE0" }}
           >
             <CloudUpload size={24} />
           </div>
@@ -216,11 +217,12 @@ const EditProducts = () => {
                 className="w-full h-full object-cover"
               />
               <button
+                aria-label={`Remove photo ${i + 1}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   removeImage(i);
                 }}
-                className="absolute top-1 right-1 bg-white rounded-full p-1 shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute top-1 right-1 bg-white rounded-full p-1 shadow-md "
               >
                 <X size={14} className="text-red-500" />
               </button>
@@ -228,9 +230,10 @@ const EditProducts = () => {
           ))}
           {images.length < 10 && (
             <button
+              aria-label="Add photos"
               onClick={() => fileInputRef.current.click()}
               className="w-[100px] h-[100px] rounded-lg border-2 border-dashed flex items-center justify-center text-xl cursor-pointer bg-white transition-all duration-[220ms] hover:border-violet-deep hover:text-violet-deep"
-              style={{ borderColor: "#CBD5E1", color: "#64748B" }}
+              style={{ borderColor: "#CBD5E1", color: "#526077" }}
             >
               <Plus size={24} />
             </button>
@@ -244,10 +247,10 @@ const EditProducts = () => {
         >
           <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-muted">
+              <label htmlFor="field-product-title" className="block text-sm font-semibold mb-2 text-muted">
                 Product Title
               </label>
-              <input
+              <input id="field-product-title"
                 type="text"
                 name="name"
                 value={formData.name}
@@ -256,10 +259,10 @@ const EditProducts = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-2 text-muted">
+              <label htmlFor="field-category" className="block text-sm font-semibold mb-2 text-muted">
                 Category
               </label>
-              <select
+              <select id="field-category"
                 name="category_id"
                 value={formData.category_id}
                 onChange={handleInputChange}
@@ -276,10 +279,10 @@ const EditProducts = () => {
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-semibold mb-2 text-muted">
+            <label htmlFor="field-description" className="block text-sm font-semibold mb-2 text-muted">
               Description
             </label>
-            <textarea
+            <textarea id="field-description"
               name="description"
               value={formData.description}
               onChange={handleInputChange}
@@ -290,10 +293,10 @@ const EditProducts = () => {
 
           <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-muted">
+              <label htmlFor="field-price-egp" className="block text-sm font-semibold mb-2 text-muted">
                 Price (EGP)
               </label>
-              <input
+              <input id="field-price-egp"
                 type="number"
                 name="price"
                 value={formData.price}
@@ -303,7 +306,7 @@ const EditProducts = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-2 text-muted">
+              <label htmlFor="field-location-pickup" className="block text-sm font-semibold mb-2 text-muted">
                 Location & Pickup
               </label>
               <div className="relative">
@@ -311,7 +314,7 @@ const EditProducts = () => {
                   size={18}
                   className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
                 />
-                <input
+                <input id="field-location-pickup"
                   type="text"
                   name="location"
                   value={formData.location}
@@ -324,10 +327,10 @@ const EditProducts = () => {
 
           <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-muted">
+              <label htmlFor="field-security-deposit-egp" className="block text-sm font-semibold mb-2 text-muted">
                 Security Deposit (EGP)
               </label>
-              <input
+              <input id="field-security-deposit-egp"
                 type="number"
                 name="deposit_amount"
                 value={formData.deposit_amount}
@@ -335,7 +338,7 @@ const EditProducts = () => {
                 className="w-full px-4 py-3 rounded-lg border border-line focus:border-violet-deep outline-none transition-all"
               />
             </div>
-            <div className="flex items-end gap-6 pb-3">
+            <div className="flex flex-wrap items-end gap-6 pb-3">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -367,7 +370,7 @@ const EditProducts = () => {
             <label className="block text-sm font-semibold mb-3 text-muted">
               Rental Price Basis
             </label>
-            <div className="flex gap-8">
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
               {["hourly", "daily", "weekly", "monthly"].map((d) => (
                 <label
                   key={d}

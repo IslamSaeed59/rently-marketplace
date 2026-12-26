@@ -14,6 +14,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
+import Avatar from "../../components/Products/Avatar";
 
 const NAV_ITEMS = [
   { name: "Dashboard", icon: LayoutDashboard, path: "/admin" },
@@ -26,7 +27,7 @@ const NAV_ITEMS = [
   { name: "Store", icon: Store, path: "/" },
 ];
 
-const AdminSidbar = () => {
+const AdminSidbar = ({ onNavigate }) => {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
@@ -37,19 +38,19 @@ const AdminSidbar = () => {
   };
 
   return (
-    <aside className="w-72 h-screen bg-navy flex flex-col border-r border-white/5 sticky top-0 overflow-y-auto">
+    <div className="on-navy flex h-full w-72 flex-col overflow-y-auto bg-navy">
       {/* Brand Section */}
       <div className="p-8">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-violet rounded-xl flex items-center justify-center shadow-lg">
-            <span className="text-white font-bold text-xl italic">R</span>
+            <span className="text-navy font-bold text-xl">R</span>
           </div>
           <div>
-            <h1 className="text-white font-bold text-xl tracking-tight">
-              RENTLY <span className="text-violet">PRO</span>
-            </h1>
-            <p className="text-gray-500 text-xs font-bold first-letter:uppercase">
-              Management Suite
+            <p className="text-white font-bold text-xl tracking-tight">
+              Rently
+            </p>
+            <p className="text-slate-300 text-xs font-bold">
+              Admin
             </p>
           </div>
         </div>
@@ -61,12 +62,14 @@ const AdminSidbar = () => {
           <NavLink
             key={item.name}
             to={item.path}
+            end={item.path === "/admin"}
+            onClick={onNavigate}
             className={({ isActive }) => `
               flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-300 group
               ${
                 isActive
-                  ? "bg-violet text-white shadow-lg"
-                  : "text-gray-400 hover:bg-white/5 hover:text-white"
+                  ? "bg-violet text-navy"
+                  : "text-slate-300 hover:bg-white/5 hover:text-white"
               }
             `}
           >
@@ -86,31 +89,25 @@ const AdminSidbar = () => {
       <div className="p-4 mt-auto">
         <div className="bg-white/5 rounded-2xl p-4 border border-white/5">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-violet to-white/20 p-px">
-              <img
-                src={user.profile_image || "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"}
-                alt="Admin"
-                className="w-full h-full rounded-full bg-navy object-cover"
-              />
-            </div>
+            <Avatar name={`${user.Firstname || ""} ${user.LastName || ""}`} image={user.profile_image} className="h-10 w-10" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-white truncate">
                 {user.Firstname && user.LastName ? `${user.Firstname} ${user.LastName}` : "Admin User"}
               </p>
-              <p className="text-xs text-gray-500 truncate">{user.Email || "admin@rently.com"}</p>
+              <p className="text-xs text-slate-300 truncate">{user.Email || "admin@rently.com"}</p>
             </div>
           </div>
 
           <button 
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 text-gray-400 hover:bg-red-500/10 hover:text-red-500 transition-all duration-300 font-bold text-sm"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 text-slate-300 hover:bg-red-500/10 hover:text-red-500 transition-all duration-300 font-bold text-sm"
           >
             <LogOut size={16} />
             Sign Out
           </button>
         </div>
       </div>
-    </aside>
+    </div>
   );
 };
 

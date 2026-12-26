@@ -77,10 +77,10 @@ const CreatCategories = () => {
           {/* Main Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-2">
-              <label className="text-sm font-bold text-navy flex items-center gap-2">
+              <label htmlFor="field-category-name" className="text-sm font-bold text-navy flex items-center gap-2">
                 <Info size={14} className="text-violet-deep" /> Category Name
               </label>
-              <input
+              <input id="field-category-name"
                 required
                 type="text"
                 name="name"
@@ -92,10 +92,10 @@ const CreatCategories = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-bold text-navy flex items-center gap-2">
+              <label htmlFor="field-url-slug" className="text-sm font-bold text-navy flex items-center gap-2">
                 <LinkIcon size={14} className="text-violet-deep" /> URL Slug
               </label>
-              <input
+              <input id="field-url-slug"
                 required
                 type="text"
                 name="slug"
@@ -107,10 +107,10 @@ const CreatCategories = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-bold text-navy flex items-center gap-2">
+              <label htmlFor="field-lucide-icon-name" className="text-sm font-bold text-navy flex items-center gap-2">
                 <LayoutGrid size={14} className="text-violet-deep" /> Lucide Icon Name
               </label>
-              <input
+              <input id="field-lucide-icon-name"
                 type="text"
                 name="icon"
                 value={formData.icon}
@@ -118,16 +118,16 @@ const CreatCategories = () => {
                 placeholder="Home, Car, Camera..."
                 className="w-full bg-surface border border-line rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-violet/20 focus:bg-white transition-all font-medium"
               />
-              <p className="text-xs text-muted font-bold first-letter:uppercase pl-1">
+              <p className="text-xs text-muted font-bold pl-1">
                 Use any name from Lucide React library
               </p>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-bold text-navy flex items-center gap-2">
+              <label htmlFor="field-parent-category" className="text-sm font-bold text-navy flex items-center gap-2">
                 <LayoutGrid size={14} className="text-violet-deep" /> Parent Category
               </label>
-              <select
+              <select id="field-parent-category"
                 name="parent_id"
                 value={formData.parent_id}
                 onChange={handleChange}

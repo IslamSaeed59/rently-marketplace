@@ -1,3 +1,5 @@
+import PageHeader, { PROFILE_PARENT } from "../PageHeader";
+import { formatMoney } from "../../utils/product";
 import React, { useState, useEffect } from "react";
 import {
   Wallet as WalletIcon,
@@ -10,6 +12,14 @@ import {
 import Swal from "sweetalert2";
 import axios from "axios";
 import { API_URL } from "../../config";
+
+const TYPE_LABELS = {
+  deposit_escrow: "Money in",
+  escrow_release: "Rental income",
+  payment_out: "Rental payment",
+  withdrawal: "Withdrawal",
+  commission_earned: "Commission",
+};
 
 const Wallet = () => {
   const [walletData, setWalletData] = useState(null);
@@ -43,7 +53,7 @@ const Wallet = () => {
         confirmButton:
           "bg-navy text-white rounded-xl font-bold px-8 py-3.5 hover:bg-opacity-90 transition-all outline-none mx-2",
         cancelButton:
-          "bg-tint text-gray-800 rounded-xl font-bold px-8 py-3.5 hover:bg-gray-200 transition-all outline-none mx-2",
+          "bg-tint text-navy rounded-xl font-bold px-8 py-3.5 hover:bg-line transition-all outline-none mx-2",
       },
       buttonsStyling: false,
       html: `
@@ -157,26 +167,26 @@ const Wallet = () => {
       title: "Request Withdrawal",
       html: `
         <div class="space-y-4 text-left">
-          <p class="text-sm text-muted">Available Balance: <span class="font-bold text-black">${walletData?.wallet?.available_balance || 0} EGP</span></p>
+          <p class="text-sm text-muted">Available: <span class="font-bold text-black">${walletData?.wallet?.available_balance || 0} EGP</span></p>
           <div>
-            <label class="block text-sm font-medium text-gray-700">Amount (EGP)</label>
-            <input id="swal-amount" type="number" min="1" max="${walletData?.wallet?.available_balance || 0}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500" placeholder="0.00">
+            <label class="block text-sm font-medium text-navy">Amount (EGP)</label>
+            <input id="swal-amount" type="number" min="1" max="${walletData?.wallet?.available_balance || 0}" class="mt-1 block w-full rounded-md border-line shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500" placeholder="0.00">
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-700">Withdrawal Method</label>
-            <select id="swal-method" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500 mb-3">
+            <label class="block text-sm font-medium text-navy">Withdrawal Method</label>
+            <select id="swal-method" class="mt-1 block w-full rounded-md border-line shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500 mb-3">
               <option value="Vodafone Cash">Vodafone Cash</option>
               <option value="Instapay">Instapay</option>
             </select>
-            <label class="block text-sm font-medium text-gray-700">Account details (simulated, do not enter a real account)</label>
-            <input id="swal-phone" type="text" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500" value="demo-account">
+            <label class="block text-sm font-medium text-navy">Account details (simulated, do not enter a real account)</label>
+            <input id="swal-phone" type="text" class="mt-1 block w-full rounded-md border-line shadow-sm border p-2 focus:border-blue-500 focus:ring-blue-500" value="demo-account">
           </div>
         </div>
       `,
       focusConfirm: false,
       showCancelButton: true,
       confirmButtonText: "Submit Request",
-      confirmButtonColor: "#B1A1FF",
+      confirmButtonColor: "#6D4AE0",
       preConfirm: () => {
         const amountStr = document.getElementById("swal-amount").value;
         const method = document.getElementById("swal-method").value;
@@ -246,19 +256,16 @@ const Wallet = () => {
   const { wallet, transactions, withdrawals } = walletData || {};
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold text-navy mb-8 flex items-center gap-3">
-        <WalletIcon className="text-violet-deep" size={32} />
-        My Wallet
-      </h1>
+    <div className="page py-8">
+      <PageHeader title="Wallet" text="Demo money only. Nothing here charges a real card." parent={PROFILE_PARENT} />
 
       {/* Balances */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
         <div className="bg-white rounded-2xl p-6 border border-line shadow-sm flex flex-col justify-between">
           <div>
-            <p className="text-muted font-medium mb-1">Available Balance</p>
+            <p className="text-muted font-medium mb-1">Available</p>
             <h2 className="text-4xl font-bold text-navy">
-              {wallet?.available_balance || "0.00"} EGP
+              {formatMoney(wallet?.available_balance)}
             </h2>
           </div>
           <div className="flex gap-4 mt-6">
@@ -266,7 +273,7 @@ const Wallet = () => {
               onClick={handleDeposit}
               className="flex-1 bg-violet-deep text-white py-3 px-6 rounded-xl font-bold hover:bg-opacity-90 transition-all shadow-lg"
             >
-              Add Funds
+              Add funds
             </button>
             <button
               onClick={handleWithdrawal}
@@ -279,12 +286,12 @@ const Wallet = () => {
         </div>
 
         <div className="bg-surface rounded-2xl p-6 border border-line flex flex-col justify-center">
-          <div className="flex items-center gap-2 mb-2 text-orange-500">
+          <div className="flex items-center gap-2 mb-2 text-muted">
             <Clock size={20} />
-            <p className="font-medium">Pending Escrow</p>
+            <p className="font-medium">In escrow</p>
           </div>
-          <h2 className="text-3xl font-bold text-gray-800">
-            {wallet?.pending_balance || "0.00"} EGP
+          <h2 className="text-3xl font-bold text-navy">
+            {formatMoney(wallet?.pending_balance)}
           </h2>
           <div className="mt-2 space-y-2">
             <p className="text-sm text-muted">
@@ -293,7 +300,7 @@ const Wallet = () => {
               ends successfully.
             </p>
             <div className="bg-orange-50/50 p-3 rounded-xl border border-orange-100">
-              <p className="text-xs text-orange-700 leading-relaxed font-medium">
+              <p className="text-xs text-orange-900 leading-relaxed font-medium">
                 <strong>Note:</strong> Funds only appear here after the buyer
                 completes the payment for an accepted booking request.
               </p>
@@ -304,11 +311,11 @@ const Wallet = () => {
 
       {/* Transactions History */}
       <h2 className="text-xl font-bold text-navy mb-4">
-        Transaction History
+        History
       </h2>
       <div className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden mb-10">
         {transactions && transactions.length > 0 ? (
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-line">
             {transactions.map((tx) => (
               <div
                 key={tx.id}
@@ -322,8 +329,8 @@ const Wallet = () => {
                         "escrow_release",
                         "commission_earned",
                       ].includes(tx.type)
-                        ? "bg-green-100 text-green-600"
-                        : "bg-red-100 text-red-600"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-red-100 text-red-700"
                     }`}
                   >
                     {[
@@ -337,11 +344,11 @@ const Wallet = () => {
                     )}
                   </div>
                   <div>
-                    <p className="font-bold text-navy capitalize">
-                      {tx.type.replace(/_/g, " ")}
+                    <p className="font-bold text-navy">
+                      {TYPE_LABELS[tx.type] || tx.type.replace(/_/g, " ")}
                     </p>
                     <p className="text-xs text-muted">
-                      {new Date(tx.created_at).toLocaleString()}
+                      {new Date(tx.created_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}
                     </p>
                     <p className="text-sm text-muted">{tx.description}</p>
                   </div>
@@ -353,8 +360,8 @@ const Wallet = () => {
                       "escrow_release",
                       "commission_earned",
                     ].includes(tx.type)
-                      ? "text-green-600"
-                      : "text-red-600"
+                      ? "text-green-800"
+                      : "text-red-700"
                   }`}
                 >
                   {[
@@ -364,7 +371,7 @@ const Wallet = () => {
                   ].includes(tx.type)
                     ? "+"
                     : "-"}
-                  {tx.amount} EGP
+                  {formatMoney(tx.amount)}
                 </div>
               </div>
             ))}
@@ -376,13 +383,13 @@ const Wallet = () => {
         )}
       </div>
 
-      {/* Withdrawal Requests */}
+      {/* Withdrawals */}
       <h2 className="text-xl font-bold text-navy mb-4">
-        Withdrawal Requests
+        Withdrawals
       </h2>
       <div className="bg-white rounded-2xl border border-line shadow-sm overflow-hidden">
         {withdrawals && withdrawals.length > 0 ? (
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-line">
             {withdrawals.map((req) => (
               <div
                 key={req.id}
@@ -390,18 +397,18 @@ const Wallet = () => {
               >
                 <div>
                   <p className="font-bold text-navy">
-                    {req.amount} EGP via {req.method}
+                    {formatMoney(req.amount)} via {req.method}
                   </p>
                   <p className="text-sm text-muted">
                     Details: {req.account_details}
                   </p>
                   <p className="text-xs text-muted">
-                    {new Date(req.created_at).toLocaleString()}
+                    {new Date(req.created_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   {req.status === "pending" && (
-                    <span className="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                    <span className="bg-orange-100 text-orange-900 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
                       <Clock size={14} /> Pending
                     </span>
                   )}

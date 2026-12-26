@@ -94,10 +94,10 @@ const Categories = () => {
           <table className="w-full text-left">
             <thead>
               <tr className="bg-surface border-b border-line">
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase">Category</th>
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase">Slug</th>
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase">Parent</th>
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase text-right">Actions</th>
+                <th className="px-8 py-5 text-sm font-bold text-navy">Category</th>
+                <th className="px-8 py-5 text-sm font-bold text-navy">Slug</th>
+                <th className="px-8 py-5 text-sm font-bold text-navy">Parent</th>
+                <th className="px-8 py-5 text-sm font-bold text-navy text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -124,7 +124,7 @@ const Categories = () => {
                         </div>
                         <div>
                           <p className="font-bold text-navy">{category.name}</p>
-                          <p className="text-xs text-muted font-bold first-letter:uppercase">ID: #{category.id}</p>
+                          <p className="text-xs text-muted font-bold">ID: #{category.id}</p>
                         </div>
                       </div>
                     </td>
@@ -140,18 +140,20 @@ const Categories = () => {
                           {categories.find(c => c.id === category.parent_id)?.name || "Unknown"}
                         </div>
                       ) : (
-                        <span className="text-gray-300 text-xs font-bold first-letter:uppercase italic">Top Level</span>
+                        <span className="text-muted text-sm">Top level</span>
                       )}
                     </td>
                     <td className="px-8 py-5 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <button 
+                          aria-label={`Edit ${category.name}`}
                           onClick={() => navigate(`/admin/categories/edit/${category.id}`)}
                           className="p-2.5 rounded-xl text-muted hover:text-navy hover:bg-white hover:shadow-sm border border-transparent hover:border-line transition-all"
                         >
                           <Edit2 size={18} />
                         </button>
                         <button 
+                          aria-label={`Delete ${category.name}`}
                           onClick={() => handleDelete(category.id)}
                           className="p-2.5 rounded-xl text-muted hover:text-rose-500 hover:bg-rose-50 transition-all"
                         >

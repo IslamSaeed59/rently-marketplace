@@ -73,7 +73,7 @@ const ProductReviews = ({ productId, sellerId }) => {
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#050F2A",
-      cancelButtonColor: "#ef4444",
+      cancelButtonColor: "#B91C1C",
       confirmButtonText: "Delete",
     });
 
@@ -150,7 +150,7 @@ const ProductReviews = ({ productId, sellerId }) => {
             <div className="flex flex-col mt-4 animate-in fade-in slide-in-from-top-2 duration-300">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold text-muted first-letter:uppercase">
+                  <span className="text-xs font-bold text-muted">
                     Rate:
                   </span>
                   {renderStars(newReview.rating, (val) =>
@@ -219,7 +219,7 @@ const ProductReviews = ({ productId, sellerId }) => {
                   </span>
                   {renderStars(review.rating)}
                 </div>
-                <p className="text-sm text-gray-800 leading-normal mb-2 pr-8">
+                <p className="text-sm text-navy leading-normal mb-2 pr-8">
                   {review.comment}
                 </p>
                 <div className="flex items-center gap-4 text-xs font-bold text-muted">
@@ -240,7 +240,7 @@ const ProductReviews = ({ productId, sellerId }) => {
           <div className="py-20 text-center border-y border-line">
             <MessageSquareText
               size={32}
-              className="mx-auto text-gray-200 mb-2"
+              className="mx-auto text-slate-400 mb-2"
             />
             <p className="text-muted text-sm font-medium">
               No reviews yet.

@@ -30,14 +30,14 @@ const TermsOfUse = () => {
 
   return (
     <div className="min-h-screen bg-surface font-sans pb-20">
-      <div className="max-w-4xl mx-auto px-6 pt-8">
+      <div className="page pt-8">
         {/* Breadcrumb */}
         <div className="flex items-center text-xs text-muted mb-10 font-medium">
-          <Link to="/" className="hover:text-gray-900 transition-colors">
+          <Link to="/" className="hover:text-navy transition-colors">
             Home
           </Link>
           <ChevronRight size={12} className="mx-1.5 opacity-50" />
-          <span className="text-gray-900 font-semibold">Terms Of Use</span>
+          <span className="text-navy font-semibold">Terms Of Use</span>
         </div>
 
         {/* Header */}
@@ -48,7 +48,7 @@ const TermsOfUse = () => {
                  <FileText size={24} />
               </div>
               <h1 className="text-3xl lg:text-4xl font-bold text-white mb-4">Terms Of Use</h1>
-              <p className="text-muted font-medium">Last Updated: {lastUpdated}</p>
+              <p className="text-slate-300 font-medium">Last updated: {lastUpdated}</p>
            </div>
         </div>
 

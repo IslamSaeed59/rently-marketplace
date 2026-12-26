@@ -303,18 +303,18 @@ const Profile = () => {
       <div className="max-w-4xl mx-auto px-6 pt-8">
         {/* Breadcrumb */}
         <div className="flex items-center text-xs text-muted mb-8 font-medium">
-          <Link to="/" className="hover:text-gray-900 transition-colors">
+          <Link to="/" className="hover:text-navy transition-colors">
             Home
           </Link>
           <ChevronRight size={12} className="mx-1.5 opacity-50" />
           <Link
             to="/profile"
-            className="hover:text-gray-900 transition-colors cursor-pointer"
+            className="hover:text-navy transition-colors cursor-pointer"
           >
             Profile
           </Link>
           <ChevronRight size={12} className="mx-1.5 opacity-50" />
-          <span className="text-gray-900 font-semibold">Edit Profile</span>
+          <span className="text-navy font-semibold">Edit Profile</span>
         </div>
 
         {/* Header */}
@@ -349,6 +349,7 @@ const Profile = () => {
               <button
                 type="button"
                 onClick={handleUploadPhoto}
+                aria-label="Change your photo"
                 className="absolute bottom-0 right-1 bg-navy text-white p-1.5 rounded-full border-2 border-white shadow-sm hover:scale-105 transition-transform"
               >
                 <Camera size={14} />
@@ -378,60 +379,60 @@ const Profile = () => {
             {/* Personal Information */}
             <div>
               <div className="flex items-center gap-2 mb-5">
-                <User size={18} className="text-indigo-600" />
+                <User size={18} className="text-violet-deep" />
                 <h2 className="text-sm font-bold text-navy">
                   Personal Information
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label className="block text-sm font-bold text-muted mb-1.5">
+                  <label htmlFor="field-first-name" className="block text-sm font-bold text-muted mb-1.5">
                     First Name
                   </label>
-                  <input
+                  <input id="field-first-name"
                     type="text"
                     name="Firstname"
                     value={formData.Firstname}
                     onChange={handleChange}
-                    className={`w-full bg-surface border ${touched.Firstname && !formData.Firstname ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100`}
+                    className={`w-full bg-surface border ${touched.Firstname && !formData.Firstname ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet`}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-muted mb-1.5">
+                  <label htmlFor="field-last-name" className="block text-sm font-bold text-muted mb-1.5">
                     Last Name
                   </label>
-                  <input
+                  <input id="field-last-name"
                     type="text"
                     name="LastName"
                     value={formData.LastName}
                     onChange={handleChange}
-                    className={`w-full bg-surface border ${touched.LastName && !formData.LastName ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100`}
+                    className={`w-full bg-surface border ${touched.LastName && !formData.LastName ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet`}
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label className="block text-sm font-bold text-muted mb-1.5">
+                  <label htmlFor="field-email-address" className="block text-sm font-bold text-muted mb-1.5">
                     Email Address
                   </label>
-                  <input
+                  <input id="field-email-address"
                     type="email"
                     name="Email"
                     value={formData.Email}
                     onChange={handleChange}
-                    className={`w-full bg-surface border ${touched.Email && !formData.Email ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100`}
+                    className={`w-full bg-surface border ${touched.Email && !formData.Email ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet`}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-muted mb-1.5">
+                  <label htmlFor="field-phone-number" className="block text-sm font-bold text-muted mb-1.5">
                     Phone Number
                   </label>
-                  <input
+                  <input id="field-phone-number"
                     type="text"
                     name="PhoneNumber"
                     value={formData.PhoneNumber}
                     onChange={handleChange}
-                    className={`w-full bg-surface border ${touched.PhoneNumber && !isPhoneValid ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100`}
+                    className={`w-full bg-surface border ${touched.PhoneNumber && !isPhoneValid ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet`}
                   />
                   {touched.PhoneNumber && !isPhoneValid && (
                     <p className="text-xs text-red-500 mt-1">
@@ -442,19 +443,20 @@ const Profile = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label className="block text-sm font-bold text-muted mb-1.5">
+                  <label htmlFor="field-date-of-birth" className="block text-sm font-bold text-muted mb-1.5">
                     Date of Birth
                   </label>
                   <div className="relative">
-                    <input
+                    <input id="field-date-of-birth"
                       type="text"
                       readOnly
                       placeholder="DD-MM-YYYY"
                       value={formData.DateofBrith ? formData.DateofBrith.split("-").reverse().join("-") : ""}
-                      className={`w-full bg-surface border ${touched.DateofBrith && !formData.DateofBrith ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100 cursor-pointer`}
+                      className={`w-full bg-surface border ${touched.DateofBrith && !formData.DateofBrith ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet cursor-pointer`}
                     />
                     <input
                       type="date"
+                      aria-label="Date of birth"
                       name="DateofBrith"
                       value={formData.DateofBrith}
                       onChange={handleChange}
@@ -465,31 +467,31 @@ const Profile = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-muted mb-1.5">
+                  <label htmlFor="field-gender" className="block text-sm font-bold text-muted mb-1.5">
                     Gender
                   </label>
-                  <select
+                  <select id="field-gender"
                     name="Gender"
                     value={formData.Gender}
                     onChange={handleChange}
-                    className={`w-full bg-surface border ${touched.Gender && !formData.Gender ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100`}
+                    className={`w-full bg-surface border ${touched.Gender && !formData.Gender ? "border-red-500" : "border-transparent"} focus:border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet`}
                   >
                     <option value="">Select Gender</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-bold text-muted mb-1.5">
+                <label htmlFor="field-bio" className="block text-sm font-bold text-muted mb-1.5">
                   Bio
                 </label>
-                <textarea
+                <textarea id="field-bio"
                   name="bio"
                   value={formData.bio}
                   onChange={handleChange}
-                  className="w-full bg-surface border border-transparent focus:border-line rounded-lg px-4 py-3 h-[100px] resize-none text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100"
+                  className="w-full bg-surface border border-transparent focus:border-line rounded-lg px-4 py-3 h-[100px] resize-none text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet"
                 />
               </div>
             </div>
@@ -497,21 +499,21 @@ const Profile = () => {
             {/* Location */}
             <div>
               <div className="flex items-center gap-2 mb-5">
-                <MapPin size={18} className="text-indigo-600" />
+                <MapPin size={18} className="text-violet-deep" />
                 <h2 className="text-sm font-bold text-navy">
                   Location
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
                 <div className="md:col-span-5">
-                  <label className="block text-sm font-bold text-muted mb-1.5">
+                  <label htmlFor="field-governorate" className="block text-sm font-bold text-muted mb-1.5">
                     Governorate
                   </label>
-                  <select
+                  <select id="field-governorate"
                     name="governorate"
                     value={formData.governorate}
                     onChange={handleChange}
-                    className="w-full bg-surface border border-transparent focus:border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100"
+                    className="w-full bg-surface border border-transparent focus:border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet"
                   >
                     <option value="">Select Governorate</option>
                     {locationsData.governorates.map((gov) => (
@@ -522,15 +524,15 @@ const Profile = () => {
                   </select>
                 </div>
                 <div className="md:col-span-7">
-                  <label className="block text-sm font-bold text-muted mb-1.5">
+                  <label htmlFor="field-city" className="block text-sm font-bold text-muted mb-1.5">
                     City
                   </label>
-                  <select
+                  <select id="field-city"
                     name="city"
                     value={formData.city}
                     onChange={handleChange}
                     disabled={!formData.governorate}
-                    className="w-full bg-surface border border-transparent focus:border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-surface border border-transparent focus:border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <option value="">Select City</option>
                     {availableCities.map((city) => (
@@ -546,7 +548,7 @@ const Profile = () => {
             {/* Security */}
             <div>
               <div className="flex items-center gap-2 mb-5">
-                <Shield size={18} className="text-indigo-600" />
+                <Shield size={18} className="text-violet-deep" />
                 <h2 className="text-sm font-bold text-navy">
                   Security
                 </h2>
@@ -574,7 +576,7 @@ const Profile = () => {
             <div className="pt-8 border-t border-line flex items-center justify-end gap-6 pb-8">
               <Link
                 to="/profile"
-                className="text-sm font-semibold text-muted hover:text-gray-800 transition-colors"
+                className="text-sm font-semibold text-muted hover:text-navy transition-colors"
               >
                 Cancel
               </Link>
@@ -604,7 +606,7 @@ const Profile = () => {
               </h3>
               <button
                 onClick={() => setShowPasswordModal(false)}
-                className="text-muted hover:text-gray-600 transition-colors"
+                className="text-muted hover:text-navy transition-colors"
               >
                 <X size={20} />
               </button>
@@ -612,17 +614,17 @@ const Profile = () => {
 
             <form onSubmit={handlePasswordSubmit} className="p-6 space-y-5">
               <div>
-                <label className="block text-sm font-bold text-muted mb-1.5">
+                <label htmlFor="field-new-password" className="block text-sm font-bold text-muted mb-1.5">
                   New Password
                 </label>
-                <input
+                <input id="field-new-password"
                   type="password"
                   name="password"
                   value={passwordForm.password}
                   onChange={handlePasswordChange}
                   required
                   placeholder="Enter new password"
-                  className="w-full bg-surface border border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100"
+                  className="w-full bg-surface border border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet"
                 />
 
                 {/* Password Requirements Checklist */}
@@ -633,7 +635,7 @@ const Profile = () => {
                     {passwordForm.password.length >= 6 ? (
                       <Check size={16} />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border border-gray-300" />
+                      <div className="w-4 h-4 rounded-full border border-line" />
                     )}
                     <span>At least 6 characters</span>
                   </div>
@@ -643,7 +645,7 @@ const Profile = () => {
                     {/[A-Z]/.test(passwordForm.password) ? (
                       <Check size={16} />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border border-gray-300" />
+                      <div className="w-4 h-4 rounded-full border border-line" />
                     )}
                     <span>At least 1 uppercase letter</span>
                   </div>
@@ -653,7 +655,7 @@ const Profile = () => {
                     {/[a-z]/.test(passwordForm.password) ? (
                       <Check size={16} />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border border-gray-300" />
+                      <div className="w-4 h-4 rounded-full border border-line" />
                     )}
                     <span>At least 1 lowercase letter</span>
                   </div>
@@ -663,7 +665,7 @@ const Profile = () => {
                     {/[0-9]/.test(passwordForm.password) ? (
                       <Check size={16} />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border border-gray-300" />
+                      <div className="w-4 h-4 rounded-full border border-line" />
                     )}
                     <span>At least 1 number</span>
                   </div>
@@ -673,7 +675,7 @@ const Profile = () => {
                     {/[^A-Za-z0-9]/.test(passwordForm.password) ? (
                       <Check size={16} />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border border-gray-300" />
+                      <div className="w-4 h-4 rounded-full border border-line" />
                     )}
                     <span>At least 1 symbol</span>
                   </div>
@@ -681,17 +683,17 @@ const Profile = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-muted mb-1.5">
+                <label htmlFor="field-confirm-new-password" className="block text-sm font-bold text-muted mb-1.5">
                   Confirm New Password
                 </label>
-                <input
+                <input id="field-confirm-new-password"
                   type="password"
                   name="confirmPassword"
                   value={passwordForm.confirmPassword}
                   onChange={handlePasswordChange}
                   required
                   placeholder="Confirm new password"
-                  className="w-full bg-surface border border-line rounded-lg px-4 py-3 text-sm text-gray-800 outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-indigo-100"
+                  className="w-full bg-surface border border-line rounded-lg px-4 py-3 text-sm text-navy outline-none transition-colors focus:bg-white focus:ring-2 focus:ring-violet"
                 />
               </div>
 
@@ -699,7 +701,7 @@ const Profile = () => {
                 <button
                   type="button"
                   onClick={() => setShowPasswordModal(false)}
-                  className="px-4 py-2 text-sm font-semibold text-muted hover:text-gray-800 transition-colors"
+                  className="px-4 py-2 text-sm font-semibold text-muted hover:text-navy transition-colors"
                 >
                   Cancel
                 </button>

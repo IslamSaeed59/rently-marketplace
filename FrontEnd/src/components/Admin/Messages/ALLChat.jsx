@@ -96,7 +96,7 @@ const ALLChat = () => {
             </div>
             <div>
               <h2 className="text-xl font-bold text-navy">Global Monitor</h2>
-              <p className="text-xs font-bold text-muted first-letter:uppercase">Admin View Only</p>
+              <p className="text-xs font-bold text-muted">Admin View Only</p>
             </div>
           </div>
 
@@ -120,7 +120,7 @@ const ALLChat = () => {
               className={`w-full flex flex-col p-4 rounded-2xl transition-all duration-300 ${activeChat?.id === chat.id ? 'bg-navy text-white shadow-lg' : 'hover:bg-surface'}`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold first-letter:uppercase tracking-tighter opacity-60">Conversation #{chat.id}</span>
+                <span className="text-xs font-bold opacity-60">Conversation #{chat.id}</span>
                 <span className="text-xs font-bold opacity-60">
                   {chat.last_message_at ? new Date(chat.last_message_at).toLocaleDateString() : ''}
                 </span>
@@ -130,7 +130,7 @@ const ALLChat = () => {
                   <div className="w-8 h-8 rounded-lg bg-blue-100 border-2 border-white flex items-center justify-center text-xs font-bold text-blue-600">
                     {chat.sender_firstname[0]}
                   </div>
-                  <div className="w-8 h-8 rounded-lg bg-purple-100 border-2 border-white flex items-center justify-center text-xs font-bold text-purple-600">
+                  <div className="w-8 h-8 rounded-lg bg-purple-100 border-2 border-white flex items-center justify-center text-xs font-bold text-violet-deep">
                     {chat.receiver_firstname[0]}
                   </div>
                 </div>
@@ -160,7 +160,7 @@ const ALLChat = () => {
                 </button>
                 <div>
                   <h3 className="font-bold text-navy">Monitoring: {activeChat.sender_firstname} & {activeChat.receiver_firstname}</h3>
-                  <p className="text-xs font-bold text-red-500 first-letter:uppercase">Read Only Mode</p>
+                  <p className="text-xs font-bold text-red-800">Read Only Mode</p>
                 </div>
               </div>
             </div>
@@ -176,11 +176,11 @@ const ALLChat = () => {
                 
                 return (
                   <div key={msg.id || idx} className={`flex flex-col ${isSender ? 'items-start' : 'items-end'}`}>
-                    <span className="text-xs font-bold text-muted first-letter:uppercase mb-1 px-2">{senderName}</span>
+                    <span className="text-xs font-bold text-muted mb-1 px-2">{senderName}</span>
                     <div className={`max-w-[70%] p-4 rounded-2xl text-sm font-medium shadow-sm ${isSender ? 'bg-white text-navy rounded-tl-none border border-line' : 'bg-gray-800 text-white rounded-tr-none'}`}>
                       {msg.message_text}
                     </div>
-                    <span className="mt-1.5 text-xs font-bold text-gray-300">
+                    <span className="mt-1.5 text-xs font-bold text-muted">
                       {new Date(msg.created_at).toLocaleString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
@@ -190,7 +190,7 @@ const ALLChat = () => {
 
             {/* Admin Notice */}
             <div className="p-4 bg-yellow-50 border-t border-yellow-100 text-center">
-              <p className="text-xs font-bold text-yellow-700 first-letter:uppercase">
+              <p className="text-xs font-bold text-yellow-700">
                 Admins can only monitor conversations for safety and compliance.
               </p>
             </div>
@@ -198,7 +198,7 @@ const ALLChat = () => {
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-12">
             <div className="w-24 h-24 bg-surface rounded-3xl flex items-center justify-center mb-6">
-              <MessageSquare size={40} className="text-gray-300" />
+              <MessageSquare size={40} className="text-muted" />
             </div>
             <h3 className="text-xl font-bold text-navy mb-2">Select a Conversation</h3>
             <p className="text-sm text-muted font-bold max-w-xs">

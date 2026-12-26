@@ -57,8 +57,8 @@ const Customers = () => {
       `,
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#ef4444",
-      cancelButtonColor: "#6b7280",
+      confirmButtonColor: "#B91C1C",
+      cancelButtonColor: "#526077",
       confirmButtonText: "Yes, delete everything",
       cancelButtonText: "Cancel",
       background: "#fff",
@@ -141,19 +141,19 @@ const Customers = () => {
           <table className="w-full text-left">
             <thead>
               <tr className="bg-surface border-b border-line">
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase">
+                <th className="px-8 py-5 text-sm font-bold text-navy">
                   User Info
                 </th>
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase">
+                <th className="px-8 py-5 text-sm font-bold text-navy">
                   Contact
                 </th>
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase">
+                <th className="px-8 py-5 text-sm font-bold text-navy">
                   Role
                 </th>
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase">
+                <th className="px-8 py-5 text-sm font-bold text-navy">
                   Joined At
                 </th>
-                <th className="px-8 py-5 text-sm font-bold text-navy first-letter:uppercase text-right">
+                <th className="px-8 py-5 text-sm font-bold text-navy text-right">
                   Actions
                 </th>
               </tr>
@@ -193,7 +193,7 @@ const Customers = () => {
                           <p className="font-bold text-navy">
                             {user.Firstname} {user.LastName}
                           </p>
-                          <p className="text-xs text-muted font-bold first-letter:uppercase">
+                          <p className="text-xs text-muted font-bold">
                             User ID: #{user.id}
                           </p>
                         </div>

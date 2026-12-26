@@ -74,6 +74,10 @@ Open http://localhost:5173. The website looks for the API at http://localhost:90
 npm run db:reset -- --yes
 ```
 
+## Photos
+
+Some of the product photos in `FrontEnd/public/seed` are free CC0 photos from StockSnap and Openverse.
+
 ## Deploy
 
 1. **TiDB Cloud:** create a Starter cluster and copy the host, user and password. The port is 4000 and TLS is required (`DB_SSL=true`).

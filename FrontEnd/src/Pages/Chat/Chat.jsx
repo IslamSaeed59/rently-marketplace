@@ -2,13 +2,11 @@ import React, { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Search,
-  MoreVertical,
   Send,
   Paperclip,
   Image as ImageIcon,
   Info,
   ChevronLeft,
-  Circle,
   MessageSquare,
   Check,
   CheckCheck,
@@ -21,6 +19,7 @@ import {
 } from "../../server/ChatApi";
 import { toast } from "react-toastify";
 import { getImageUrl } from "../../config";
+import Avatar from "../../components/Products/Avatar";
 
 const Chat = () => {
   const location = useLocation();
@@ -111,7 +110,7 @@ const Chat = () => {
       setConversations(data);
 
       // If we came from ProductDetails with a specific conversation ID
-      if (location.state?.conversationId && !activeChat) {
+      if (location.state?.conversationId && !activeChatIdRef.current) {
         const target = data.find((c) => c.id === location.state.conversationId);
         if (target) handleSelectChat(target);
       }
@@ -169,17 +168,14 @@ const Chat = () => {
   );
 
   return (
-    <div className="flex h-screen bg-surface pt-24 pb-6 px-6 md:px-20 overflow-hidden">
+    <div className="page flex h-[calc(100dvh-76px)] min-h-[32rem] py-6">
       {/* Sidebar */}
       <div
         className={`flex-col bg-white rounded-3xl shadow-sm border border-line overflow-hidden w-full md:w-80 lg:w-96 ${activeChat ? "hidden md:flex" : "flex"}`}
       >
         <div className="p-6">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-bold text-navy">Messages</h2>
-            <button className="p-2 hover:bg-surface rounded-xl transition-colors">
-              <MoreVertical size={20} className="text-muted" />
-            </button>
+            <h1 className="text-2xl font-bold text-navy">Messages</h1>
           </div>
 
           <div className="relative mb-6">
@@ -190,6 +186,7 @@ const Chat = () => {
             <input
               type="text"
               placeholder="Search conversations..."
+              aria-label="Search conversations"
               className="w-full bg-surface border-none rounded-2xl py-3.5 pl-12 pr-4 text-sm font-bold text-navy outline-none focus:ring-2 ring-violet/20 transition-all"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -204,16 +201,7 @@ const Chat = () => {
               onClick={() => handleSelectChat(chat)}
               className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 ${activeChat?.id === chat.id ? "bg-violet-deep text-white shadow-lg" : "hover:bg-surface"}`}
             >
-              <div className="relative">
-                <div className="w-14 h-14 rounded-2xl bg-tint overflow-hidden flex-shrink-0">
-                  <img
-                    src={`https://ui-avatars.com/api/?name=${chat.other_user_firstname}+${chat.other_user_lastname}&background=random`}
-                    alt="User"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-4 border-white rounded-full"></div>
-              </div>
+              <Avatar name={`${chat.other_user_firstname} ${chat.other_user_lastname}`} className="h-12 w-12" />
 
               <div className="flex-1 text-left min-w-0">
                 <div className="flex items-center justify-between mb-1">
@@ -223,18 +211,15 @@ const Chat = () => {
                     {chat.other_user_firstname} {chat.other_user_lastname}
                   </span>
                   <span
-                    className={`text-xs font-bold ${activeChat?.id === chat.id ? "text-white/70" : "text-muted"}`}
+                    className={`text-xs font-bold ${activeChat?.id === chat.id ? "text-white" : "text-muted"}`}
                   >
                     {chat.last_message_at
-                      ? new Date(chat.last_message_at).toLocaleTimeString([], {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })
+                      ? new Date(chat.last_message_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })
                       : ""}
                   </span>
                 </div>
                 <p
-                  className={`text-sm font-medium truncate ${activeChat?.id === chat.id ? "text-white/80" : "text-muted"}`}
+                  className={`text-sm font-medium truncate ${activeChat?.id === chat.id ? "text-white" : "text-muted"}`}
                 >
                   {chat.last_message || "No messages yet"}
                 </p>
@@ -258,7 +243,7 @@ const Chat = () => {
 
       {/* Main Chat Area */}
       <div
-        className={`flex-1 flex flex-col bg-white md:ml-8 rounded-3xl shadow-sm border border-line overflow-hidden ${!activeChat ? "hidden md:flex" : "flex"}`}
+        className={`flex-1 flex flex-col bg-white md:ml-6 rounded-3xl shadow-sm border border-line overflow-hidden ${!activeChat ? "hidden md:flex" : "flex"}`}
       >
         {activeChat ? (
           <>
@@ -267,31 +252,17 @@ const Chat = () => {
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setActiveChat(null)}
-                  className="md:hidden p-2 hover:bg-surface rounded-xl"
+                  aria-label="Back to conversations"
+                  className="md:hidden p-2.5 hover:bg-surface"
                 >
                   <ChevronLeft size={24} />
                 </button>
-                <div className="w-12 h-12 rounded-xl bg-tint overflow-hidden">
-                  <img
-                    src={`https://ui-avatars.com/api/?name=${activeChat.other_user_firstname}+${activeChat.other_user_lastname}&background=random`}
-                    alt="User"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <Avatar name={`${activeChat.other_user_firstname} ${activeChat.other_user_lastname}`} />
                 <div>
                   <h3 className="font-bold text-navy">
                     {activeChat.other_user_firstname}{" "}
                     {activeChat.other_user_lastname}
                   </h3>
-                  <div className="flex items-center gap-1.5">
-                    <Circle
-                      size={8}
-                      className="fill-green-500 text-green-500"
-                    />
-                    <span className="text-xs font-bold text-muted first-letter:uppercase">
-                      Active Now
-                    </span>
-                  </div>
                 </div>
               </div>
 
@@ -304,12 +275,9 @@ const Chat = () => {
                     className="bg-navy text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 hover:opacity-90 transition-all"
                   >
                     <ImageIcon size={14} />
-                    Item Details
+                    See item
                   </button>
                 )}
-                <button className="p-2.5 hover:bg-surface rounded-xl transition-colors">
-                  <MoreVertical size={20} className="text-muted" />
-                </button>
               </div>
             </div>
 
@@ -335,8 +303,8 @@ const Chat = () => {
                       <h4 className="font-bold text-navy truncate mb-1">
                         {activeChat.product_name}
                       </h4>
-                      <p className="text-xs font-bold text-muted first-letter:uppercase mb-2">
-                        Reference Item
+                      <p className="text-xs font-bold text-muted mb-2">
+                        You are talking about this item
                       </p>
                       <button
                         onClick={() =>
@@ -344,7 +312,7 @@ const Chat = () => {
                         }
                         className="text-violet-deep text-xs font-bold hover:underline"
                       >
-                        View Product
+                        See item
                       </button>
                     </div>
                   </div>
@@ -405,12 +373,14 @@ const Chat = () => {
                 <input
                   type="text"
                   placeholder="Type your message..."
+                  aria-label="Message"
                   className="flex-1 bg-transparent border-none outline-none py-3 text-sm font-bold text-navy"
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                 />
                 <button
                   type="submit"
+                  aria-label="Send"
                   disabled={!newMessage.trim()}
                   className="w-12 h-12 bg-navy text-white rounded-xl flex items-center justify-center hover:bg-violet-deep transition-all disabled:opacity-50 active:scale-95"
                 >
@@ -425,11 +395,11 @@ const Chat = () => {
               <MessageSquare size={48} className="text-violet-deep" />
             </div>
             <h3 className="text-2xl font-bold text-navy mb-4">
-              Your Inbox
+              Your messages
             </h3>
             <p className="text-muted max-w-sm font-bold">
               Select a conversation to start chatting with buyers or sellers
-              about premium rentals.
+              about an item.
             </p>
           </div>
         )}

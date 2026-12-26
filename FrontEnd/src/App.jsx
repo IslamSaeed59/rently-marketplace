@@ -106,9 +106,7 @@ const App = () => {
               <Route path="customers" element={<Customers />} />
               <Route path="withdrawals" element={<AdminWithdrawals />} />
               <Route path="disputes" element={<AdminDisputes />} />
-              <Route path="analytics" element={<div>Analytics View</div>} />
               <Route path="messages" element={<ALLChat />} />
-              <Route path="settings" element={<div>Admin Settings</div>} />
             </Route>
           </Route>
 

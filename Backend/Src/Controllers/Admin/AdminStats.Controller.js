@@ -4,7 +4,9 @@ const getDashboardStats = async (req, res) => {
   try {
     // 1. Total Products
     const [productCount] = await db.execute(
-      "SELECT COUNT(*) as count FROM products",
+      `SELECT COUNT(*) as count,
+        SUM(CASE WHEN created_at >= DATE_SUB(CURDATE(), INTERVAL 90 DAY) THEN 1 ELSE 0 END) as recent
+       FROM products`,
     );
 
     // 2. Total Users & Status
@@ -95,27 +97,27 @@ const getDashboardStats = async (req, res) => {
     const finalData = {
       stats: [
         {
-          name: "Total Products",
+          name: "Products",
           value: productCount[0].count,
-          trend: "+5%",
+          trend: `${productCount[0].recent || 0} added in the last 90 days`,
           isUp: true,
         },
         {
-          name: "Total Users",
+          name: "Members",
           value: userStats[0].total,
-          trend: `Verified: ${userStats[0].verified}`,
+          trend: `${userStats[0].verified || 0} verified`,
           isUp: true,
         },
         {
-          name: "Platform Fees (10%)",
-          value: `EGP ${platformCommission}`,
-          trend: "Total Earned",
+          name: "Platform fees",
+          value: `${Number(platformCommission).toLocaleString("en-US")} EGP`,
+          trend: "10% of finished rentals",
           isUp: true,
         },
         {
-          name: "Accepted Volume",
-          value: `EGP ${acceptedRevenue}`,
-          trend: "Total Volume",
+          name: "Accepted bookings",
+          value: `${Number(acceptedRevenue).toLocaleString("en-US")} EGP`,
+          trend: "Deposits included",
           isUp: true,
         },
       ],

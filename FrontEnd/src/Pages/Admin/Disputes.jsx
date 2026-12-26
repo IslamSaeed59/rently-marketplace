@@ -183,14 +183,14 @@ const AdminDisputes = () => {
             <div className="bg-white px-6 py-3 rounded-2xl border border-line shadow-sm flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
               <div>
-                <p className="text-xs font-bold text-muted first-letter:uppercase">Active</p>
+                <p className="text-xs font-bold text-muted">Active</p>
                 <p className="text-xl font-bold text-navy leading-none">{stats.active}</p>
               </div>
             </div>
             <div className="bg-white px-6 py-3 rounded-2xl border border-line shadow-sm flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
               <div>
-                <p className="text-xs font-bold text-muted first-letter:uppercase">Resolved</p>
+                <p className="text-xs font-bold text-muted">Resolved</p>
                 <p className="text-xl font-bold text-navy leading-none">{stats.resolved}</p>
               </div>
             </div>
@@ -230,7 +230,7 @@ const AdminDisputes = () => {
           {loading ? (
             <div className="bg-white/50 backdrop-blur-xl p-20 rounded-2xl border border-line flex flex-col items-center justify-center">
               <div className="w-12 h-12 border-4 border-navy/10 border-t-violet rounded-full animate-spin mb-4"></div>
-              <p className="text-muted font-bold first-letter:uppercase text-xs">Loading records...</p>
+              <p className="text-muted font-bold text-xs">Loading records...</p>
             </div>
           ) : filteredDisputes.length > 0 ? (
             <div className={activeTab === "history" ? "grid grid-cols-1 md:grid-cols-2 gap-4" : "space-y-4"}>
@@ -247,14 +247,14 @@ const AdminDisputes = () => {
                   <div className="flex items-start justify-between mb-6">
                     <div className="flex items-center gap-4">
                       <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 duration-500 ${
-                        activeTab === "active" ? "bg-red-50 text-red-500" : "bg-emerald-50 text-emerald-500"
+                        activeTab === "active" ? "bg-red-50 text-red-800" : "bg-emerald-50 text-emerald-800"
                       }`}>
                         {activeTab === "active" ? <AlertTriangle size={28} /> : <CheckCircle size={28} />}
                       </div>
                       <div>
                         <h3 className="font-bold text-navy text-lg leading-tight">{dispute.product_name}</h3>
                         <div className="flex items-center gap-2 mt-1">
-                          <span className="text-xs font-bold text-violet-deep bg-violet/10 px-2 py-0.5 rounded-md first-letter:uppercase">
+                          <span className="text-xs font-bold text-violet-deep bg-violet/10 px-2 py-0.5 rounded-md">
                             Rental ID: #{dispute.rental_id}
                           </span>
                           <span className="text-xs font-medium text-muted flex items-center gap-1">
@@ -266,7 +266,7 @@ const AdminDisputes = () => {
                     </div>
                     <div className="text-right">
                       <p className="text-2xl font-bold text-navy">{dispute.deposit_paid} <span className="text-sm font-bold text-muted">EGP</span></p>
-                      <p className="text-xs font-bold text-muted first-letter:uppercase">Security Deposit</p>
+                      <p className="text-xs font-bold text-muted">Security Deposit</p>
                     </div>
                   </div>
 
@@ -274,14 +274,14 @@ const AdminDisputes = () => {
                     <div className="bg-surface p-4 rounded-2xl border border-line">
                       <div className="flex items-center gap-2 mb-2">
                         <User size={14} className="text-violet-deep" />
-                        <p className="text-xs font-bold text-muted first-letter:uppercase leading-none">Seller (Plaintiff)</p>
+                        <p className="text-xs font-bold text-muted leading-none">Seller (Plaintiff)</p>
                       </div>
                       <p className="text-sm font-bold text-navy">{dispute.seller_name}</p>
                     </div>
                     <div className="bg-surface p-4 rounded-2xl border border-line">
                       <div className="flex items-center gap-2 mb-2">
                         <User size={14} className="text-violet-deep" />
-                        <p className="text-xs font-bold text-muted first-letter:uppercase leading-none">Buyer</p>
+                        <p className="text-xs font-bold text-muted leading-none">Buyer</p>
                       </div>
                       <p className="text-sm font-bold text-navy">{dispute.buyer_name}</p>
                     </div>
@@ -297,8 +297,8 @@ const AdminDisputes = () => {
                           ? "bg-red-50/30 border-red-100/50 group-hover:bg-red-50/50"
                           : "bg-emerald-50/30 border-emerald-100/50"
                       }`}>
-                        <p className={`text-xs font-bold first-letter:uppercase mb-2 flex items-center gap-2 ${
-                          activeTab === "active" ? "text-red-500" : "text-emerald-600"
+                        <p className={`text-xs font-bold mb-2 flex items-center gap-2 ${
+                          activeTab === "active" ? "text-red-800" : "text-emerald-800"
                         }`}>
                           <Info size={14} />
                           {activeTab === "active" ? "Reason for Dispute / سبب الخلاف" : "Resolution Outcome / نتيجة الحل"}
@@ -314,7 +314,7 @@ const AdminDisputes = () => {
                         {/* Evidence images (only for active disputes) */}
                         {activeTab === "active" && images.length > 0 && (
                           <div className="mt-3">
-                            <p className="text-xs font-bold text-red-400 first-letter:uppercase mb-2">📷 Evidence Photos ({images.length})</p>
+                            <p className="text-xs font-bold text-red-800 mb-2">Photos ({images.length})</p>
                             <div className="grid grid-cols-4 gap-2">
                               {images.map((src, i) => (
                                 <a
@@ -340,13 +340,13 @@ const AdminDisputes = () => {
                         {activeTab === "history" && (
                           <div className="mt-4 pt-4 border-t border-emerald-100/50 flex gap-6">
                             <div>
-                              <p className="text-xs font-bold text-muted first-letter:uppercase">To Seller</p>
+                              <p className="text-xs font-bold text-muted">To Seller</p>
                               <p className="text-sm font-bold text-emerald-700">
                                 {sellerAward !== null ? `${sellerAward} EGP` : "—"}
                               </p>
                             </div>
                             <div>
-                              <p className="text-xs font-bold text-muted first-letter:uppercase">To Buyer</p>
+                              <p className="text-xs font-bold text-muted">To Buyer</p>
                               <p className="text-sm font-bold text-emerald-700">
                                 {buyerRefund !== null ? `${buyerRefund} EGP` : "—"}
                               </p>
@@ -362,7 +362,7 @@ const AdminDisputes = () => {
             </div>
           ) : (
             <div className="bg-white border border-dashed border-line rounded-2xl p-24 text-center">
-              <div className="w-24 h-24 bg-surface text-gray-300 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-24 h-24 bg-surface text-slate-400 rounded-full flex items-center justify-center mx-auto mb-6">
                 <ShieldAlert size={48} />
               </div>
               <h3 className="text-2xl font-bold text-navy mb-2">No Disputes Found</h3>
@@ -385,13 +385,13 @@ const AdminDisputes = () => {
               {selectedDispute ? (
                 <div className="space-y-8 relative z-10">
                   <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
-                    <p className="text-xs font-bold text-muted first-letter:uppercase mb-1">Total Available Escrow</p>
+                    <p className="text-xs font-bold text-muted mb-1">Total Available Escrow</p>
                     <p className="text-3xl font-bold text-white">{selectedDispute.deposit_paid} <span className="text-sm text-muted">EGP</span></p>
                   </div>
 
                   <div className="space-y-6">
                     <div>
-                      <label className="text-xs font-bold text-violet-deep first-letter:uppercase mb-3 block">
+                      <label className="text-xs font-bold text-violet-deep mb-3 block">
                         Refund to Buyer / استرداد للمشتري
                       </label>
                       <div className="relative group/input">
@@ -413,7 +413,7 @@ const AdminDisputes = () => {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-violet-deep first-letter:uppercase mb-3 block">
+                      <label className="text-xs font-bold text-violet-deep mb-3 block">
                         Award to Seller / تعويض للبائع
                       </label>
                       <div className="relative group/input">
@@ -435,7 +435,7 @@ const AdminDisputes = () => {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-violet-deep first-letter:uppercase mb-3 block">
+                      <label className="text-xs font-bold text-violet-deep mb-3 block">
                         Admin Notes / ملاحظات الإدارة
                       </label>
                       <textarea 
@@ -460,7 +460,7 @@ const AdminDisputes = () => {
                   <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Filter size={32} className="text-white/20" />
                   </div>
-                  <p className="text-white/40 font-bold first-letter:uppercase text-xs">Select a dispute</p>
+                  <p className="text-slate-300 text-xs">Select a dispute</p>
                   <p className="text-white/60 mt-2">Pick an item from the list to begin the resolution process.</p>
                 </div>
               )}

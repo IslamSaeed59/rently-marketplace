@@ -30,25 +30,25 @@ const PrivacyPolicy = () => {
 
   return (
     <div className="min-h-screen bg-surface font-sans pb-20">
-      <div className="max-w-4xl mx-auto px-6 pt-8">
+      <div className="page pt-8">
         {/* Breadcrumb */}
         <div className="flex items-center text-xs text-muted mb-10 font-medium">
-          <Link to="/" className="hover:text-gray-900 transition-colors">
+          <Link to="/" className="hover:text-navy transition-colors">
             Home
           </Link>
           <ChevronRight size={12} className="mx-1.5 opacity-50" />
-          <span className="text-gray-900 font-semibold">Privacy Policy</span>
+          <span className="text-navy font-semibold">Privacy Policy</span>
         </div>
 
         {/* Header */}
         <div className="bg-white rounded-3xl p-10 mb-8 border border-line shadow-sm overflow-hidden relative group">
-           <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+           <div className="absolute top-0 right-0 w-32 h-32 bg-tint rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
            <div className="relative z-10">
-              <div className="w-12 h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-200">
+              <div className="w-12 h-12 bg-violet-deep text-white rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-200">
                  <Shield size={24} />
               </div>
               <h1 className="text-3xl lg:text-4xl font-bold text-navy mb-4">Privacy Policy</h1>
-              <p className="text-muted font-medium">Last Updated: {lastUpdated}</p>
+              <p className="text-muted font-medium">Last updated: {lastUpdated}</p>
            </div>
         </div>
 
@@ -57,7 +57,7 @@ const PrivacyPolicy = () => {
            {sections.map((section, idx) => (
              <div key={idx} className="space-y-4">
                 <h2 className="text-xl font-bold text-navy flex items-center gap-3">
-                   <span className="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
+                   <span className="w-1.5 h-6 bg-violet-deep rounded-full"></span>
                    {section.title}
                 </h2>
                 <p className="text-muted leading-relaxed font-medium text-sm">
@@ -67,9 +67,9 @@ const PrivacyPolicy = () => {
            ))}
 
            <div className="pt-10 border-t border-line">
-              <div className="bg-indigo-50 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="bg-tint rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-indigo-600 shadow-sm">
+                    <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-violet-deep shadow-sm">
                        <Lock size={20} />
                     </div>
                     <div>
@@ -77,7 +77,7 @@ const PrivacyPolicy = () => {
                        <p className="text-xs text-muted font-medium">Contact our privacy team anytime.</p>
                     </div>
                  </div>
-                 <Link to="/contact" className="bg-indigo-600 text-white px-6 py-2.5 rounded-full font-bold text-xs hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-100">
+                 <Link to="/contact" className="bg-violet-deep text-white px-6 py-2.5 rounded-full font-bold text-xs hover:bg-indigo-700 transition-colors shadow-md shadow-violet">
                     Contact Us
                  </Link>
               </div>

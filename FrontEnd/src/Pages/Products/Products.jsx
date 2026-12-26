@@ -90,7 +90,7 @@ const Products = () => {
     );
 
   return (
-    <div className="py-10 px-8 max-w-[1400px] mx-auto">
+    <div className="">
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <div>
@@ -144,6 +144,7 @@ const Products = () => {
 
         <div className="relative flex-1 w-full">
           <select
+            aria-label="Category"
             name="category_id"
             className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg focus:outline-none focus:border-navy transition-all text-muted appearance-none"
             value={filters.category_id}
@@ -173,25 +174,25 @@ const Products = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-surface border-bottom border-line">
-                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
+                <th className="px-6 py-4 text-sm font-bold text-muted">
                   Product & Seller
                 </th>
-                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
+                <th className="px-6 py-4 text-sm font-bold text-muted">
                   Category
                 </th>
-                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
+                <th className="px-6 py-4 text-sm font-bold text-muted">
                   Rate
                 </th>
-                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
+                <th className="px-6 py-4 text-sm font-bold text-muted">
                   Deposit
                 </th>
-                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
+                <th className="px-6 py-4 text-sm font-bold text-muted">
                   Location
                 </th>
-                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase">
+                <th className="px-6 py-4 text-sm font-bold text-muted">
                   Status
                 </th>
-                <th className="px-6 py-4 text-sm font-bold text-muted first-letter:uppercase text-right">
+                <th className="px-6 py-4 text-sm font-bold text-muted text-right">
                   Actions
                 </th>
               </tr>

@@ -1,21 +1,43 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
-import {
-  Star,
-  Calendar,
-  MessageSquare,
-  CheckCircle,
-  Clock,
-  XCircle,
-  TrendingUp,
-  AlertCircle,
-} from "lucide-react";
+import { CalendarX2, MessageSquare } from "lucide-react";
+import { initiateChat } from "../../server/ChatApi";
 import { getReceivedRequests, updateRequestStatus, confirmReturn, reportIssue } from "../../server/ProductsApi";
 import { getImageUrl } from "../../config";
+import { formatMoney } from "../../utils/product";
+import PageHeader, { PROFILE_PARENT } from "../PageHeader";
+import EmptyState from "../Products/EmptyState";
+import StatusBadge from "../StatusBadge";
+
+const TABS = [
+  { id: "all", label: "All" },
+  { id: "pending", label: "Waiting" },
+  { id: "accepted", label: "Accepted" },
+  { id: "rejected", label: "Declined" },
+];
+
+const OWNER_SHARE = 0.9;
+
+const formatDay = (value) =>
+  new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+const formatMoment = (value) =>
+  new Date(value).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+
+const getStatus = ({ request_status, payment_status, dispute_status }) => {
+  if (request_status === "pending") return { tone: "amber", label: "Waiting for your answer" };
+  if (request_status === "rejected") return { tone: "red", label: "Declined" };
+  if (request_status !== "accepted") return { tone: "gray", label: "Cancelled" };
+  if (dispute_status === "pending") return { tone: "red", label: "Issue reported" };
+  if (payment_status === "held_in_escrow") return { tone: "violet", label: "Paid, in escrow" };
+  if (payment_status === "released_to_lessor") return { tone: "green", label: "Completed" };
+  return { tone: "amber", label: "Accepted, waiting for payment" };
+};
 
 const BookingRequests = () => {
+  const navigate = useNavigate();
   const [requests, setRequests] = useState([]);
   const [filteredRequests, setFilteredRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,8 +53,8 @@ const BookingRequests = () => {
       // Calculate stats
       const pendingCount = data.filter(r => r.request_status === "pending").length;
       const totalEarnings = data
-        .filter(r => r.request_status === "accepted")
-        .reduce((sum, r) => sum + parseFloat(r.total_price), 0);
+        .filter(r => r.payment_status === "released_to_lessor")
+        .reduce((sum, r) => sum + (r.total_price - r.deposit_paid) * OWNER_SHARE, 0);
       
       setStats({ pending: pendingCount, earnings: totalEarnings });
     } catch (error) {
@@ -58,7 +80,7 @@ const BookingRequests = () => {
   const handleStatusUpdate = async (id, status) => {
     try {
       await updateRequestStatus(id, status);
-      toast.success(`Request ${status === 'accepted' ? 'approved' : 'declined'} successfully`);
+      toast.success(`Request ${status === 'accepted' ? 'accepted' : 'declined'}`);
       fetchRequests(); // Refresh the list
     } catch (error) {
       toast.error(error.message || "Failed to update request");
@@ -86,10 +108,8 @@ const BookingRequests = () => {
             display: block;
             font-size: 12px;
             font-weight: 700;
-            color: #6b7280;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 6px;
+            color: #526077;
+                        margin-bottom: 6px;
           }
           #issue-reason {
             width: 100%;
@@ -117,7 +137,7 @@ const BookingRequests = () => {
           }
           .swal2-upload-zone:hover { border-color: #050F2A; background: #f9fafb; }
           .swal2-upload-icon { font-size: 28px; margin-bottom: 6px; }
-          .swal2-upload-text { font-size: 13px; color: #9ca3af; font-weight: 500; }
+          .swal2-upload-text { font-size: 13px; color: #526077; font-weight: 500; }
           .swal2-upload-text strong { color: #050F2A; }
           #issue-images-input { display: none; }
           .swal2-img-preview-grid {
@@ -158,7 +178,7 @@ const BookingRequests = () => {
           .swal2-limit-note {
             margin-top: 8px;
             font-size: 11px;
-            color: #9ca3af;
+            color: #526077;
             text-align: right;
           }
         </style>
@@ -167,7 +187,7 @@ const BookingRequests = () => {
           <textarea id="issue-reason" placeholder="e.g. Item returned with scratches on the body, missing strap..."></textarea>
 
           <div class="swal2-upload-zone" id="upload-zone">
-            <div class="swal2-upload-icon">📷</div>
+            <div class="swal2-upload-icon"></div>
             <p class="swal2-upload-text"><strong>Click to add photos</strong> or drag &amp; drop</p>
             <p class="swal2-upload-text">PNG, JPG, WEBP &mdash; max 4 photos, 5 MB each</p>
             <input type="file" id="issue-images-input" accept="image/*" multiple />
@@ -181,7 +201,7 @@ const BookingRequests = () => {
       confirmButtonText: "Submit Report",
       cancelButtonText: "Cancel",
       confirmButtonColor: "#050F2A",
-      cancelButtonColor: "#6b7280",
+      cancelButtonColor: "#526077",
       width: 540,
       customClass: { popup: "swal2-issue-popup" },
       focusConfirm: false,
@@ -249,7 +269,7 @@ const BookingRequests = () => {
         const zone = document.getElementById("upload-zone");
         const files = zone?._files || [];
         if (!reason) {
-          Swal.showValidationMessage("⚠️ Please describe the issue before submitting.");
+          Swal.showValidationMessage("Please describe the issue before submitting.");
           return false;
         }
         return { reason, files };
@@ -264,8 +284,8 @@ const BookingRequests = () => {
       await reportIssue(rentalId, reason, files);
       Swal.fire({
         icon: "success",
-        title: "<span style='font-size:18px;font-weight:800;color:#050F2A'>Issue Reported!</span>",
-        html: "<p style='font-size:14px;color:#6b7280'>Your rental fee has been released. The security deposit is held pending admin review.</p>",
+        title: "<span style='font-size:18px;font-weight:800;color:#050F2A'>Issue reported</span>",
+        html: "<p style='font-size:14px;color:#526077'>Your rental fee has been released. The security deposit is held pending admin review.</p>",
         confirmButtonColor: "#050F2A",
         confirmButtonText: "Got it",
         width: 440,
@@ -274,268 +294,155 @@ const BookingRequests = () => {
     } catch (error) {
       Swal.fire({
         icon: "error",
-        title: "<span style='font-size:18px;font-weight:800;color:#dc2626'>Failed to Report</span>",
-        html: `<p style='font-size:14px;color:#6b7280'>${error.message || "Something went wrong. Please try again."}</p>`,
-        confirmButtonColor: "#dc2626",
+        title: "<span style='font-size:18px;font-weight:800;color:#B91C1C'>Failed to Report</span>",
+        html: `<p style='font-size:14px;color:#526077'>${error.message || "Something went wrong. Please try again."}</p>`,
+        confirmButtonColor: "#B91C1C",
         confirmButtonText: "Close",
         width: 440,
       });
     }
   };
 
-  const getStatusBadge = (status) => {
-    switch (status) {
-      case "pending":
-        return (
-          <div className="flex items-center gap-1.5 px-2 py-1 bg-yellow-50 text-yellow-600 rounded-full text-xs font-bold">
-            <Clock size={12} />
-            PENDING APPROVAL
-          </div>
-        );
-      case "accepted":
-        return (
-          <div className="flex items-center gap-1.5 px-2 py-1 bg-green-50 text-green-600 rounded-full text-xs font-bold">
-            <CheckCircle size={12} />
-            APPROVED
-          </div>
-        );
-      case "rejected":
-        return (
-          <div className="flex items-center gap-1.5 px-2 py-1 bg-red-50 text-red-600 rounded-full text-xs font-bold">
-            <XCircle size={12} />
-            DECLINED
-          </div>
-        );
-      default:
-        return null;
+  const handleMessage = async (request) => {
+    try {
+      const { conversationId } = await initiateChat({
+        receiver_id: request.buyer_id,
+        product_id: request.product_id,
+      });
+      navigate("/chat", {
+        state: { conversationId, receiverId: request.buyer_id, productId: request.product_id },
+      });
+    } catch {
+      toast.error("Failed to open the chat");
     }
   };
-
-  const getPaymentStatusBadge = (request) => {
-    if (request.request_status !== "accepted") return null;
-
-    if (request.payment_status === "held_in_escrow") {
-      return (
-        <div className="flex items-center gap-1.5 px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-bold border border-blue-100">
-          <CheckCircle size={12} />
-          PAID & IN ESCROW
-        </div>
-      );
-    }
-
-    if (request.payment_status === "released_to_lessor") {
-      return (
-        <div className="flex items-center gap-1.5 px-2 py-1 bg-purple-50 text-purple-600 rounded-full text-xs font-bold border border-purple-100">
-          <TrendingUp size={12} />
-          FUNDS RELEASED
-        </div>
-      );
-    }
-
-    return (
-      <div className="flex items-center gap-1.5 px-2 py-1 bg-orange-50 text-orange-600 rounded-full text-xs font-bold border border-orange-100 animate-pulse">
-        <Clock size={12} />
-        AWAITING PAYMENT
-      </div>
-    );
-  };
-
-  if (loading && requests.length === 0) {
-    return (
-      <div className="min-h-[400px] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-navy/10 border-t-navy rounded-full animate-spin"></div>
-      </div>
-    );
-  }
 
   return (
-    <div className="max-w-[1100px] mx-auto px-6 py-10">
-      {/* Breadcrumbs */}
-      <div className="flex items-center gap-2 text-sm text-muted font-medium mb-8">
-        <Link to="/" className="hover:text-gray-600">Home</Link>
-        <span>/</span>
-        <Link to="/profile" className="hover:text-gray-600">Profile</Link>
-        <span>/</span>
-        <span className="text-navy font-bold">Booking Requests</span>
-      </div>
+    <div className="min-h-screen bg-surface">
+      <div className="page py-8">
+        <PageHeader title="Booking requests" text="People who want to rent your items." parent={PROFILE_PARENT}>
+          <dl className="flex gap-3">
+            {[
+              ["Waiting for you", stats.pending],
+              ["Earned after fees", formatMoney(stats.earnings)],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-2xl border border-line bg-white px-5 py-3">
+                <dt className="text-sm text-muted">{label}</dt>
+                <dd className="text-xl font-bold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </PageHeader>
 
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
-        <div>
-          <h1 className="text-3xl font-bold text-navy mb-2">Booking Requests</h1>
-          <p className="text-muted text-sm font-medium">Manage incoming rental inquiries for your gear.</p>
-        </div>
-
-        <div className="flex gap-4">
-          <div className="bg-white border border-line shadow-sm rounded-2xl p-4 flex items-center gap-4 min-w-[160px]">
-            <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
-              <Clock size={20} />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-muted first-letter:uppercase">Pending</p>
-              <p className="text-xl font-bold text-navy">{stats.pending}</p>
-            </div>
-          </div>
-          <div className="bg-white border border-line shadow-sm rounded-2xl p-4 flex items-center gap-4 min-w-[160px]">
-            <div className="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center text-green-600">
-              <TrendingUp size={20} />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-muted first-letter:uppercase">Earnings</p>
-              <p className="text-xl font-bold text-navy">{stats.earnings} EGP</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Filter Tabs */}
-      <div className="flex bg-white border border-line p-1 rounded-xl w-fit mb-10">
-        {[
-          { id: "all", label: "All Requests" },
-          { id: "pending", label: "Pending" },
-          { id: "accepted", label: "Approved" },
-          { id: "rejected", label: "Declined" },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${
-              activeTab === tab.id
-                ? "bg-navy text-white shadow-md"
-                : "text-muted hover:text-navy hover:bg-surface"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Requests List */}
-      <div className="space-y-4">
-        {filteredRequests.length > 0 ? (
-          filteredRequests.map((request) => (
-            <div
-              key={request.id}
-              className="bg-white border border-line rounded-2xl p-5 flex flex-col lg:flex-row items-center gap-8 hover:border-line transition-all group"
+        <div role="group" aria-label="Filter requests" className="mb-6 flex flex-wrap gap-2">
+          {TABS.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={activeTab === id}
+              onClick={() => setActiveTab(id)}
+              className={`h-11 border px-5 text-sm font-medium ${
+                activeTab === id ? "border-navy bg-navy text-white" : "border-line bg-white hover:border-violet"
+              }`}
             >
-              {/* Product Info */}
-              <div className="flex items-center gap-5 flex-1 w-full">
-                <div className="w-24 h-24 bg-surface rounded-xl overflow-hidden flex-shrink-0">
-                  <img
-                    src={getImageUrl(request.primary_image)}
-                    alt={request.product_name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-bold text-navy text-base mb-2">{request.product_name}</h3>
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    {getStatusBadge(request.request_status)}
-                    {getPaymentStatusBadge(request)}
-                    <span className="text-xs text-muted font-medium self-center">• Requested {new Date(request.created_at).toLocaleDateString()}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-navy">{request.buyer_name}</span>
-                    <div className="flex items-center text-yellow-400 gap-0.5">
-                      <Star size={12} className="fill-current" />
-                      <span className="text-xs text-muted font-bold ml-0.5">4.9</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              {label}
+            </button>
+          ))}
+        </div>
 
-              {/* Rental Dates & Times */}
-              <div className="flex items-center gap-4 bg-surface px-5 py-3 rounded-xl border border-line min-w-[240px]">
-                <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-purple-600 shadow-sm">
-                  <Calendar size={16} />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-muted first-letter:uppercase mb-0.5">Rental Duration</p>
-                  <p className="text-xs font-bold text-navy">
-                    {new Date(request.start_datetime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}
-                    <span className="mx-1 text-gray-300">@</span>
-                    {new Date(request.start_datetime).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
-                  </p>
-                  <p className="text-xs font-bold text-navy">
-                    {new Date(request.end_datetime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}
-                    <span className="mx-1 text-gray-300">@</span>
-                    {new Date(request.end_datetime).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
-                  </p>
-                </div>
-              </div>
-
-              {/* Price & Actions */}
-              <div className="flex flex-col sm:flex-row lg:flex-row items-center gap-6 w-full lg:w-auto">
-                <div className="text-right flex-shrink-0 min-w-[100px]">
-                  <p className="text-2xl font-bold text-navy">{request.total_price} EGP</p>
-                  <p className="text-xs text-muted font-medium">Total for rental</p>
-                </div>
-                
-                <div className="flex items-center gap-3 w-full sm:w-auto">
-                  <button className="p-2.5 bg-white border border-line text-muted rounded-xl hover:text-navy hover:border-line transition-all shadow-sm">
-                    <MessageSquare size={20} />
-                  </button>
-                  
-                  {request.request_status === "pending" ? (
-                    <>
-                      <button 
-                        onClick={() => handleStatusUpdate(request.id, 'rejected')}
-                        className="px-6 py-2.5 text-muted font-bold text-sm hover:text-red-600 transition-colors"
-                      >
-                        Decline
-                      </button>
-                      <button 
-                        onClick={() => handleStatusUpdate(request.id, 'accepted')}
-                        className="px-8 py-2.5 bg-navy text-white font-bold text-sm rounded-xl hover:opacity-90 transition-all shadow-lg"
-                      >
-                        Approve
-                      </button>
-                    </>
-                  ) : (
-                    <div className="flex flex-col gap-2">
-                      <button className="px-8 py-2.5 bg-tint text-navy font-bold text-sm rounded-xl hover:bg-gray-200 transition-all min-w-[140px]">
-                        Manage Booking
-                      </button>
-                      {request.payment_status === "held_in_escrow" && request.delivery_status === "confirmed" && (
-                        <button 
-                          onClick={() => handleConfirmReturn(request.rental_id)}
-                          className="px-8 py-2.5 bg-green-600 text-white font-bold text-sm rounded-xl hover:bg-green-700 transition-all shadow-lg shadow-green-600/20"
-                        >
-                          Confirm Return
-                        </button>
-                      )}
-                      {request.payment_status === "held_in_escrow" && request.delivery_status === "confirmed" && (
-                        <button 
-                          onClick={() => handleReportIssue(request.rental_id)}
-                          className="px-8 py-2.5 bg-red-50 text-red-600 font-bold text-sm rounded-xl hover:bg-red-100 transition-all"
-                        >
-                          Report Issue
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))
+        {loading && requests.length === 0 ? (
+          <p className="py-16 text-center text-muted">Loading requests...</p>
+        ) : filteredRequests.length === 0 ? (
+          <EmptyState
+            icon={CalendarX2}
+            title="No requests here"
+            text="When someone asks to rent one of your items, it shows up on this page."
+          />
         ) : (
-          <div className="bg-white border border-dashed border-line rounded-3xl p-20 flex flex-col items-center justify-center text-center">
-            <div className="w-20 h-20 bg-surface rounded-full flex items-center justify-center text-gray-300 mb-6">
-              <AlertCircle size={40} />
-            </div>
-            <h3 className="text-xl font-bold text-navy mb-2">No requests found</h3>
-            <p className="text-muted max-w-xs mx-auto">There are currently no booking requests matching your filter.</p>
-          </div>
+          <ul className="space-y-4">
+            {filteredRequests.map((request) => {
+              const status = getStatus(request);
+              const canClose =
+                request.payment_status === "held_in_escrow" && request.delivery_status === "confirmed";
+              return (
+                <li
+                  key={request.id}
+                  className="grid items-center gap-x-6 gap-y-4 rounded-2xl border border-line bg-white p-5 lg:grid-cols-[minmax(0,1fr)_11rem_9rem_19rem]"
+                >
+                  <div className="flex min-w-0 items-center gap-4">
+                    <img
+                      src={getImageUrl(request.primary_image)}
+                      alt=""
+                      className="h-20 w-20 shrink-0 rounded-lg border border-line object-contain p-1"
+                    />
+                    <div className="min-w-0">
+                      <h2 className="font-semibold">{request.product_name}</h2>
+                      <p className="mb-2 text-sm text-muted">
+                        <bdi>{request.buyer_name}</bdi>, asked {formatDay(request.created_at)}
+                      </p>
+                      <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
+                    </div>
+                  </div>
+                  <p className="text-sm">
+                    <span className="block text-muted">From {formatMoment(request.start_datetime)}</span>
+                    <span className="block text-muted">to {formatMoment(request.end_datetime)}</span>
+                  </p>
+                  <p>
+                    <span className="block text-lg font-bold">{formatMoney(request.total_price)}</span>
+                    <span className="block text-sm text-muted">with the deposit</span>
+                  </p>
+                  <div className="flex flex-wrap gap-2 lg:justify-end">
+                    <button
+                      type="button"
+                      aria-label={`Message ${request.buyer_name}`}
+                      onClick={() => handleMessage(request)}
+                      className="flex h-11 w-11 items-center justify-center border border-line hover:border-violet"
+                    >
+                      <MessageSquare size={18} aria-hidden="true" />
+                    </button>
+                    {request.request_status === "pending" && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleStatusUpdate(request.id, "rejected")}
+                          className="h-11 border border-line px-5 text-sm font-semibold hover:border-red-600 hover:text-red-700"
+                        >
+                          Decline
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleStatusUpdate(request.id, "accepted")}
+                          className="h-11 bg-navy px-6 text-sm font-semibold text-white hover:bg-navy-soft"
+                        >
+                          Accept
+                        </button>
+                      </>
+                    )}
+                    {canClose && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleReportIssue(request.rental_id)}
+                          className="h-11 border border-line px-4 text-sm font-semibold hover:border-red-600 hover:text-red-700"
+                        >
+                          Report issue
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleConfirmReturn(request.rental_id)}
+                          className="h-11 bg-navy px-4 text-sm font-semibold text-white hover:bg-navy-soft"
+                        >
+                          Confirm return
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
-
-      {filteredRequests.length > 0 && (
-        <div className="mt-12 flex justify-center">
-          <button className="px-10 py-4 bg-navy text-white font-bold text-sm rounded-2xl hover:opacity-90 transition-all shadow-xl">
-            Load more requests
-          </button>
-        </div>
-      )}
     </div>
   );
 };

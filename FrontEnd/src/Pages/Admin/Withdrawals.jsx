@@ -1,3 +1,5 @@
+import Avatar from "../../components/Products/Avatar";
+import { formatMoney } from "../../utils/product";
 import React, { useState, useEffect, useCallback } from "react";
 import { 
   CheckCircle2, 
@@ -11,9 +13,7 @@ import {
   Wallet, 
   TrendingUp, 
   ArrowUpRight, 
-  MoreHorizontal,
   ChevronRight,
-  Download,
   AlertCircle
 } from "lucide-react";
 import axios from "axios";
@@ -58,7 +58,7 @@ const AdminWithdrawals = () => {
       showCancelButton: true,
       confirmButtonText: 'Yes, Mark as Paid',
       confirmButtonColor: '#10B981',
-      cancelButtonColor: '#EF4444',
+      cancelButtonColor: '#B91C1C',
       background: '#fff',
       customClass: {
         popup: 'rounded-3xl border-0 shadow-2xl',
@@ -128,11 +128,11 @@ const AdminWithdrawals = () => {
   const getStatusBadge = (status) => {
     switch (status) {
       case 'approved':
-        return <span className="px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs font-bold first-letter:uppercase flex items-center gap-1 w-fit"><CheckCircle2 size={12}/> Approved</span>;
+        return <span className="px-3 py-1 bg-green-50 text-green-800 rounded-full text-xs font-bold flex items-center gap-1 w-fit"><CheckCircle2 size={12}/> Approved</span>;
       case 'rejected':
-        return <span className="px-3 py-1 bg-red-50 text-red-600 rounded-full text-xs font-bold first-letter:uppercase flex items-center gap-1 w-fit"><XCircle size={12}/> Rejected</span>;
+        return <span className="px-3 py-1 bg-red-50 text-red-800 rounded-full text-xs font-bold flex items-center gap-1 w-fit"><XCircle size={12}/> Rejected</span>;
       default:
-        return <span className="px-3 py-1 bg-amber-50 text-amber-600 rounded-full text-xs font-bold first-letter:uppercase flex items-center gap-1 w-fit"><Clock size={12}/> Pending</span>;
+        return <span className="px-3 py-1 bg-amber-50 text-amber-900 rounded-full text-xs font-bold flex items-center gap-1 w-fit"><Clock size={12}/> Pending</span>;
     }
   };
 
@@ -144,7 +144,7 @@ const AdminWithdrawals = () => {
       icon: Clock, 
       color: "amber",
       bg: "bg-amber-50",
-      text: "text-amber-600"
+      text: "text-amber-900"
     },
     { 
       label: "Completed", 
@@ -153,7 +153,7 @@ const AdminWithdrawals = () => {
       icon: CheckCircle2, 
       color: "green",
       bg: "bg-green-50",
-      text: "text-green-600"
+      text: "text-green-800"
     },
     { 
       label: "Rejected", 
@@ -162,12 +162,12 @@ const AdminWithdrawals = () => {
       icon: XCircle, 
       color: "red",
       bg: "bg-red-50",
-      text: "text-red-600"
+      text: "text-red-800"
     }
   ];
 
   return (
-    <div className="p-4 md:p-8 bg-surface min-h-screen">
+    <div className="">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <div>
@@ -179,10 +179,6 @@ const AdminWithdrawals = () => {
           </h1>
           <p className="text-muted mt-2 font-medium">Manage and verify payout requests from lessors</p>
         </div>
-        <button className="flex items-center gap-2 bg-white border border-line text-gray-700 px-5 py-3 rounded-2xl font-bold hover:bg-surface transition-all shadow-sm">
-          <Download size={20} />
-          Export Reports
-        </button>
       </div>
 
       {/* Stats Grid */}
@@ -193,17 +189,13 @@ const AdminWithdrawals = () => {
               <div className={`p-4 ${stat.bg} ${stat.text} rounded-2xl`}>
                 <stat.icon size={24} />
               </div>
-              <div className="flex items-center gap-1 text-green-500 bg-green-50 px-2 py-1 rounded-lg text-xs font-bold">
-                <TrendingUp size={12} />
-                <span>+12%</span>
-              </div>
             </div>
-            <p className="text-muted font-bold text-sm first-letter:uppercase">{stat.label}</p>
+            <p className="text-muted font-bold text-sm">{stat.label}</p>
             <div className="flex items-baseline gap-2 mt-1">
-              <h3 className="text-3xl font-bold text-gray-900">{stat.value}</h3>
+              <h3 className="text-3xl font-bold text-navy">{stat.value}</h3>
               <span className="text-muted font-bold text-sm">Requests</span>
             </div>
-            <p className="text-muted text-sm mt-1 font-medium">Total: <span className="text-gray-900 font-bold">{stat.amount} EGP</span></p>
+            <p className="text-muted text-sm mt-1 font-medium">Total: <span className="text-navy font-bold">{formatMoney(stat.amount)}</span></p>
           </div>
         ))}
       </div>
@@ -221,7 +213,7 @@ const AdminWithdrawals = () => {
                 className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all capitalize ${
                   activeTab === tab 
                   ? "bg-white text-navy shadow-md scale-105" 
-                  : "text-muted hover:text-gray-700"
+                  : "text-muted hover:text-navy"
                 }`}
               >
                 {tab}
@@ -251,7 +243,7 @@ const AdminWithdrawals = () => {
             </div>
           ) : withdrawals.length === 0 ? (
             <div className="p-32 text-center flex flex-col items-center">
-              <div className="w-24 h-24 bg-surface rounded-2xl flex items-center justify-center text-gray-200 mb-6 rotate-12 group-hover:rotate-0 transition-transform">
+              <div className="w-24 h-24 bg-surface rounded-2xl flex items-center justify-center text-slate-400 mb-6 rotate-12 group-hover:rotate-0 transition-transform">
                 <AlertCircle size={48} />
               </div>
               <h3 className="text-2xl font-bold text-navy">No records found</h3>
@@ -267,11 +259,11 @@ const AdminWithdrawals = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-surface border-b border-line">
-                  <th className="px-8 py-5 text-xs font-bold text-muted first-letter:uppercase">Lessor Details</th>
-                  <th className="px-8 py-5 text-xs font-bold text-muted first-letter:uppercase">Amount</th>
-                  <th className="px-8 py-5 text-xs font-bold text-muted first-letter:uppercase">Payment Method</th>
-                  <th className="px-8 py-5 text-xs font-bold text-muted first-letter:uppercase">Date & Status</th>
-                  <th className="px-8 py-5 text-xs font-bold text-muted first-letter:uppercase">Actions</th>
+                  <th className="px-8 py-5 text-xs font-bold text-muted">Lessor Details</th>
+                  <th className="px-8 py-5 text-xs font-bold text-muted">Amount</th>
+                  <th className="px-8 py-5 text-xs font-bold text-muted">Payment Method</th>
+                  <th className="px-8 py-5 text-xs font-bold text-muted">Date & Status</th>
+                  <th className="px-8 py-5 text-xs font-bold text-muted">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -279,9 +271,7 @@ const AdminWithdrawals = () => {
                   <tr key={req.id} className="hover:bg-blue-50/30 transition-all group">
                     <td className="px-8 py-6">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform">
-                          {req.Firstname?.[0]}{req.LastName?.[0]}
-                        </div>
+                        <Avatar name={`${req.Firstname} ${req.LastName}`} className="h-11 w-11" />
                         <div>
                           <p className="font-bold text-navy text-lg leading-tight">{req.Firstname} {req.LastName}</p>
                           <div className="flex items-center gap-2 mt-1 text-muted text-sm font-medium">
@@ -293,18 +283,17 @@ const AdminWithdrawals = () => {
                     </td>
                     <td className="px-8 py-6">
                       <div className="flex flex-col">
-                        <span className="text-xl font-bold text-gray-900 leading-none">{req.amount}</span>
-                        <span className="text-xs font-bold text-muted first-letter:uppercase mt-1">EGP Currency</span>
+                        <span className="text-xl font-bold text-navy leading-none whitespace-nowrap">{formatMoney(req.amount)}</span>
                       </div>
                     </td>
                     <td className="px-8 py-6">
                       <div className="inline-flex items-center gap-3 bg-surface px-4 py-2 rounded-xl group-hover:bg-white transition-colors border border-transparent group-hover:border-line">
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${req.method === 'Instapay' ? 'bg-purple-100 text-purple-600' : 'bg-red-600/10 text-red-600'}`}>
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${req.method === 'Instapay' ? 'bg-purple-100 text-violet-deep' : 'bg-red-600/10 text-red-800'}`}>
                           <Phone size={16} />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-muted first-letter:uppercase tracking-tighter">{req.method || 'Vodafone Cash'}</p>
-                          <p className="text-sm font-bold text-gray-700 font-mono">{req.account_details}</p>
+                          <p className="text-xs font-bold text-muted">{req.method || 'Vodafone Cash'}</p>
+                          <p className="text-sm font-bold text-navy font-mono">{req.account_details}</p>
                         </div>
                       </div>
                     </td>
@@ -318,17 +307,17 @@ const AdminWithdrawals = () => {
                     </td>
                     <td className="px-8 py-6">
                       {req.status === 'pending' ? (
-                        <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-4 group-hover:translate-x-0 transition-transform duration-300">
+                        <div className="flex items-center gap-2 ">
                           <button 
                             onClick={() => handleApprove(req.id)}
-                            className="bg-green-500 text-white p-3 rounded-xl shadow-lg shadow-green-100 hover:bg-green-600 transition-all hover:scale-110 active:scale-95"
-                            title="Approve & Pay"
+                            className="bg-green-700 text-white p-3 rounded-xl shadow-lg shadow-green-100 hover:bg-green-800 transition-all hover:scale-110 active:scale-95"
+                            title="Approve and pay"
                           >
                             <CheckCircle2 size={20} />
                           </button>
                           <button 
                             onClick={() => handleReject(req.id)}
-                            className="bg-red-500 text-white p-3 rounded-xl shadow-lg shadow-red-100 hover:bg-red-600 transition-all hover:scale-110 active:scale-95"
+                            className="bg-red-700 text-white p-3 rounded-xl shadow-lg shadow-red-100 hover:bg-red-800 transition-all hover:scale-110 active:scale-95"
                             title="Reject Request"
                           >
                             <XCircle size={20} />
@@ -336,7 +325,7 @@ const AdminWithdrawals = () => {
                         </div>
                       ) : (
                         <div className="flex flex-col gap-1">
-                           <p className="text-xs font-bold text-gray-300 first-letter:uppercase italic">Admin Logged</p>
+                           <p className="text-xs font-bold text-muted">Recorded by an admin</p>
                            {req.admin_notes && (
                              <p className="text-xs text-muted truncate max-w-[150px] font-medium" title={req.admin_notes}>
                                "{req.admin_notes}"
@@ -356,9 +345,6 @@ const AdminWithdrawals = () => {
         <div className="p-6 bg-surface border-t border-line flex justify-between items-center">
           <p className="text-sm text-muted font-medium italic">Showing {withdrawals.length} transaction entries</p>
           <div className="flex gap-2">
-             <button className="p-2 rounded-lg bg-white border border-line text-muted hover:text-gray-600 transition-colors disabled:opacity-50" disabled>
-               <MoreHorizontal size={20} />
-             </button>
           </div>
         </div>
       </div>
