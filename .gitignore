@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+client_secret*.json
+
+# Build
+dist/
+build/
+.cache/
+.vercel/
+
+# User uploads
+uploads/
+
+# Logs
+logs/
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local DB dump with real personal data (schema.sql + seed.sql replace it)
+/mysql.sql
+
+# Local notes, replaced by README.md
+/INSTRUCTIONS.md
+/Test README*.md
+Backend/scratch/
+
+# Unused OCR models (EasyOCR downloads its own)
+*.traineddata
